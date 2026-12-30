@@ -4,482 +4,81 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>주보 안내</title>
-  <link rel="stylesheet" href="/style/style.css">
-  <link rel="stylesheet" href="/style/page.css">
-  <link rel="stylesheet" href="/style/sermon.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/style/style.css?v=20261230">
+  <link rel="stylesheet" href="/style/page.css?v=20261230">
+  <link rel="stylesheet" href="/style/sermon.css?v=20261230">
+  <link rel="stylesheet" href="/style/bulletin.css?v=20261230">
 </head>
-<body>  
+<body>
   <div id="header"></div>
   <main>
     <section class="bulletin">
       <h2>교회 주보</h2>
       <div class="bulletin-content">
-        <!-- 연도별 섹션들이 자동으로 여기에 생성됩니다 -->
+        <!-- 연도별 목록이 자동으로 여기에 생성됩니다 -->
         <div id="bulletin-years">
           <p>주보 데이터를 불러오는 중...</p>
         </div>
 
-        <p style="margin-top: 2rem; color: #666; font-size: 0.9rem;">
+        <p class="bulletin-note">
           💡 주간/월간 교회 주보를 PDF로 확인하실 수 있습니다. <br>
           💡 주보가 보이지 않으시면 브라우저에서 PDF 뷰어를 활성화해주세요.
         </p>
       </div>
-
-      <script>
-        fetch('/header.html')
-          .then(res => res.text())
-          .then(data => { document.getElementById('header').innerHTML = data; });
-        fetch('/footer.html')
-          .then(res => res.text())
-          .then(data => { document.getElementById('footer').innerHTML = data; });
-
-        // 주보 데이터 로드 (GitHub Actions로 자동 업데이트된 JSON 사용)
-        async function loadBulletinData() {
-          try {
-            const res = await fetch('/bulletins.json');
-            if (!res.ok) {
-              throw new Error(`주보 데이터 로드 실패: ${res.status}`);
-            }
-            return await res.json();
-          } catch (error) {
-            console.error('주보 데이터 로드 실패:', error.message);
-            return [];
-          }
-        }
-
-        // "YYYY.MM.DD" → Date
-        function toDateSafe(dateStr, fallbackCreatedTime) {
-          try {
-            const d = new Date((dateStr || '').replace(/\./g, '-'));
-            if (!isNaN(d.getTime())) return d;
-          } catch (e) {}
-          return new Date(fallbackCreatedTime || 0);
-        }
-
-        // bulletin.date에서 연도 추출
-        function getYear(bulletin) {
-          // date가 "2026.02.15" 형태라서 앞 4자리면 충분
-          const y = (bulletin?.date || '').slice(0, 4);
-          return /^\d{4}$/.test(y) ? y : '기타';
-        }
-
-        function bulletinCardHTML(bulletin) {
-          return `
-            <div class="bulletin-card">
-              <div class="bulletin-date">${bulletin.date}</div>
-              <h3 class="bulletin-title">${bulletin.name}</h3>
-              <div class="bulletin-actions">
-                <a href="${bulletin.viewLink}" target="_blank" class="bulletin-btn view-btn">📖 보기</a>
-                <a href="${bulletin.downloadLink}" target="_blank" class="bulletin-btn download-btn">📥 다운로드</a>
-              </div>
-            </div>
-          `;
-        }
-
-        function attachToggleBehavior(grid, btn) {
-          const cards = grid.querySelectorAll('.bulletin-card');
-          let expanded = false;
-
-          function getCardHeight(n) {
-            if (cards.length === 0) return 0;
-            const card = cards[0];
-            const style = window.getComputedStyle(grid);
-            const gap = parseFloat(style.gap) || 0;
-
-            const cardsPerRow = Math.floor(grid.offsetWidth / card.offsetWidth) || 1;
-            const rowCount = Math.ceil(n / cardsPerRow);
-
-            const cardHeight = card.offsetHeight || 250;
-            return rowCount * cardHeight + (rowCount - 1) * gap + 20;
-          }
-
-          function updateView() {
-            if (expanded) {
-              grid.style.maxHeight = getCardHeight(cards.length) + 'px';
-            } else {
-              grid.style.maxHeight = getCardHeight(4) + 'px'; // 기본 4개만
-            }
-            btn.setAttribute('aria-label', expanded ? '접기' : '더보기');
-            btn.classList.toggle('open', expanded);
-          }
-
-          btn.addEventListener('click', () => {
-            expanded = !expanded;
-            updateView();
-          });
-
-          window.addEventListener('resize', updateView);
-
-          // 카드가 4개 이하면 버튼 숨김
-          if (cards.length <= 4) {
-            btn.style.display = 'none';
-            grid.style.maxHeight = 'none';
-            return;
-          }
-
-          updateView();
-        }
-
-        loadBulletinData().then(bulletins => {
-          const container = document.getElementById('bulletin-years');
-
-          if (!bulletins || bulletins.length === 0) {
-            container.innerHTML = '<p>등록된 주보가 없습니다.</p>';
-            return;
-          }
-
-          // 전체 최신순 정렬 (기존 로직 유지)
-          bulletins.sort((a, b) => {
-            const dateA = toDateSafe(a.date, a.createdTime);
-            const dateB = toDateSafe(b.date, b.createdTime);
-
-            if (dateA.getTime() === dateB.getTime() && a.createdTime && b.createdTime) {
-              return new Date(b.createdTime) - new Date(a.createdTime);
-            }
-            return dateB - dateA;
-          });
-
-          // 연도별 그룹핑
-          const byYear = new Map();
-          for (const b of bulletins) {
-            const y = getYear(b);
-            if (!byYear.has(y)) byYear.set(y, []);
-            byYear.get(y).push(b);
-          }
-
-          // 연도 정렬: 최신 연도(큰 숫자)부터, '기타'는 마지막
-          const years = Array.from(byYear.keys()).sort((a, b) => {
-            if (a === '기타') return 1;
-            if (b === '기타') return -1;
-            return Number(b) - Number(a);
-          });
-
-          // 섹션 HTML 생성
-          container.innerHTML = years.map(year => {
-            const safeYear = String(year).replace(/[^\w가-힣-]/g, '');
-            const sectionId = `bulletin-section-${safeYear}`;
-            const gridId = `bulletin-list-${safeYear}`;
-            const btnId = `toggle-bulletin-${safeYear}`;
-            const arrowId = `arrow-${safeYear}`;
-
-            return `
-              <div id="${sectionId}" class="bulletin-year-section">
-                <div class="sermon-section-title-wrap" style="display:flex;align-items:center;justify-content:space-between;">
-                  <div class="sermon-section-title">${year}년 주보</div>
-                  <button id="${btnId}" class="bulletin-toggle-btn" style="background:none;border:none;cursor:pointer;font-size:2rem;line-height:1;outline:none;padding:0 0.5rem;" aria-label="더보기">
-                    <span id="${arrowId}" class="bulletin-arrow-icon">▼</span>
-                  </button>
-                </div>
-                <hr class="section-divider">
-                <div id="${gridId}" class="bulletin-grid"></div>
-              </div>
-            `;
-          }).join('');
-
-          // 각 섹션에 카드 렌더링 + 토글 기능 연결
-          for (const year of years) {
-            const safeYear = String(year).replace(/[^\w가-힣-]/g, '');
-            const grid = document.getElementById(`bulletin-list-${safeYear}`);
-            const btn = document.getElementById(`toggle-bulletin-${safeYear}`);
-
-            const list = byYear.get(year) || [];
-            grid.innerHTML = list.map(bulletinCardHTML).join('');
-
-            attachToggleBehavior(grid, btn);
-          }
-
-        }).catch(error => {
-          console.error('주보 데이터 로드 실패:', error);
-          document.getElementById('bulletin-years').innerHTML =
-            '<p>주보 데이터를 불러올 수 없습니다. 잠시 후 다시 시도해주세요.</p>';
-        });
-      </script>
-
-      <style>
-        /* 기존 bulletin-grid 등 스타일은 그대로 두되, 더보기 버튼/화살표는 "클래스 기반"으로 수정 */
-
-        .bulletin-toggle-btn {
-          color: #666;
-          transition: transform 0.3s ease, color 0.2s ease;
-        }
-        .bulletin-toggle-btn:hover { color: #333; }
-
-        .bulletin-arrow-icon {
-          display: inline-block;
-          transition: transform 0.3s ease;
-        }
-
-        /* 버튼에 open 붙으면 안의 화살표 회전 */
-        .bulletin-toggle-btn.open .bulletin-arrow-icon {
-          transform: rotate(180deg);
-        }
-      </style>
-
-  <style>
-    .bulletin-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.2rem;
-      margin-top: 1.5rem;
-      overflow: hidden;
-      transition: max-height 0.4s ease-in-out;
-      max-height: 600px; /* 초기 높이 설정 */
+    </section>
+  </main>
+  <div id="footer"></div>
+  <script src="/main.js?v=20261230"></script>
+  <script src="/js/toggle-list.js?v=20261230"></script>
+  <script>
+    function bulletinCardHTML(bulletin) {
+      return `
+        <div class="bulletin-card">
+          <div class="bulletin-date">${bulletin.date}</div>
+          <h3 class="bulletin-title">${bulletin.name}</h3>
+          <div class="bulletin-actions">
+            <a href="${bulletin.viewLink}" target="_blank" class="bulletin-btn view-btn">📖 보기</a>
+            <a href="${bulletin.downloadLink}" target="_blank" class="bulletin-btn download-btn">📥 다운로드</a>
+          </div>
+        </div>
+      `;
     }
 
-    .bulletin-card {
-      background: #f0f4ff;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    async function loadBulletins() {
+      const container = document.getElementById('bulletin-years');
+      const res = await fetch('/bulletins.json');
+      if (!res.ok) throw new Error(`주보 데이터 로드 실패: ${res.status}`);
+      const bulletins = await res.json(); // 최신순으로 정렬되어 있음
+
+      if (bulletins.length === 0) {
+        container.innerHTML = '<p>등록된 주보가 없습니다.</p>';
+        return;
+      }
+
+      // "2026.02.15"의 앞 네 자리로 연도별로 묶는다
+      const years = [...new Set(bulletins.map(bulletin => bulletin.date.slice(0, 4)))];
+      container.innerHTML = years
+        .map(year => `<div>${toggleListHTML(`${year}년 주보`, 'bulletin-grid')}</div>`)
+        .join('');
+
+      const grids = container.querySelectorAll('.bulletin-grid');
+      const buttons = container.querySelectorAll('.toggle-btn');
+      years.forEach((year, i) => {
+        grids[i].innerHTML = bulletins
+          .filter(bulletin => bulletin.date.startsWith(year))
+          .map(bulletinCardHTML)
+          .join('');
+        setupToggleList(grids[i], buttons[i]);
+      });
     }
 
-    .bulletin-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-    }
-
-    .bulletin-date {
-      color: #666;
-      font-size: 0.9rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .bulletin-title {
-      color: #2c3e50;
-      font-size: 1.1rem;
-      margin-bottom: 1rem;
-      font-weight: 600;
-    }
-
-    .bulletin-actions {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .bulletin-btn {
-      display: inline-block;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: background 0.2s;
-    }
-
-    .view-btn {
-      background: #5a6fd8;
-      color: white;
-    }
-
-    .view-btn:hover {
-      background: #222567;
-    }
-
-    .download-btn {
-      background: #95a5a6;
-      color: white;
-    }
-
-    .download-btn:hover {
-      background: #222567;
-      color: white;
-    }
-
-    /* 설교 페이지와 동일한 더보기 버튼 스타일 */
-    #toggle-bulletin-list {
-      color: #666;
-      transition: transform 0.3s ease;
-    }
-
-    #toggle-bulletin-list:hover {
-      color: #333;
-    }
-
-    #toggle-bulletin-list.open #arrow-icon {
-      transform: rotate(180deg);
-    }
-
-    #arrow-icon {
-      transition: transform 0.3s ease;
-    }
-
-    @media (max-width: 1200px) {
-      .bulletin-grid {
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      }
-    }
-
-    @media (max-width: 768px) {
-      .bulletin-grid {
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 1rem;
-      }
-      
-      .bulletin-actions {
-        flex-direction: column;
-      }
-      
-      .bulletin-btn {
-        text-align: center;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .bulletin-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    
-    /* sermon.css와 동일한 모바일 반응형 스타일 추가 */
-    @media (max-width: 1024px) {
-      .sermon-section-title {
-        font-size: 1.6rem;
-        margin: 1.8rem 0 1rem 0;
-      }
-      
-      .bulletin-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.8rem;
-      }
-      
-      .bulletin-card {
-        padding: 1.2rem;
-      }
-      
-      .bulletin-title {
-        font-size: 1rem;
-      }
-      
-      .bulletin-btn {
-        font-size: 0.95rem;
-        padding: 0.5em 1.2em;
-      }
-      
-      #toggle-bulletin-list {
-        font-size: 1.5rem;
-      }
-      
-      .bulletin-content p {
-        font-size: 0.8rem;
-      }
-    }
-    
-    @media (max-width: 600px) {
-      .bulletin-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem;
-      }
-      
-      .bulletin-card {
-        padding: 1rem;
-        min-height: auto !important;
-        min-width: auto !important;
-      }
-      
-      .bulletin-title {
-        font-size: 0.9rem;
-        margin-bottom: 0.8rem;
-      }
-      
-      .bulletin-date {
-        font-size: 0.8rem;
-      }
-      
-      .bulletin-btn {
-        font-size: 0.85rem;
-        padding: 0.4em 0.8em;
-      }
-      
-      #toggle-bulletin-list {
-        font-size: 1.8rem;
-      }
-      
-      .bulletin-content p {
-        font-size: 0.8rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .sermon-section-title {
-        font-size: 1rem !important;
-        margin: 0.8rem 0 0.5rem 0 !important;
-      }
-      
-      .bulletin-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.2rem !important;
-      }
-      
-      .bulletin-card {
-        padding: 1rem !important;
-        min-height: auto !important;
-        min-width: auto !important;
-      }
-      
-      .bulletin-title {
-        font-size: 0.9rem;
-        margin-bottom: 0.5rem !important;
-      }
-      
-      .bulletin-date {
-        font-size: 0.8rem !important;
-      }
-      
-      .bulletin-btn {
-        font-size: 0.8rem !important;
-        padding: 0.3em 0.6em !important;
-      }
-      
-      #toggle-bulletin-list {
-        font-size: 1.6rem !important;
-      }
-      
-      .bulletin-content p {
-        font-size: 0.7rem !important;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .sermon-section-title {
-        font-size: 1rem !important;
-        margin: 0.8rem 0 0.5rem 0 !important;
-      }
-      
-      .bulletin-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.2rem;
-      }
-      
-      .bulletin-card {
-        padding: 0.5rem !important;
-        min-height: auto !important;
-        min-width: auto !important;
-      }
-      
-      .bulletin-title {
-        font-size: 0.8rem !important;
-        margin-bottom: 0.5rem !important;
-      }
-      
-      .bulletin-date {
-        font-size: 0.7rem !important;
-      }
-      
-      .bulletin-btn {
-        font-size: 0.75rem !important;
-        padding: 0.3em 0.6em !important;
-      }
-      
-      #toggle-bulletin-list {
-        font-size: 1.5rem !important;
-      }
-      
-      .bulletin-content p {
-        font-size: 0.7rem !important;
-      }
-    }
-  </style>
+    loadBulletins().catch(error => {
+      console.error(error);
+      document.getElementById('bulletin-years').innerHTML =
+        '<p>주보 데이터를 불러올 수 없습니다. 잠시 후 다시 시도해주세요.</p>';
+    });
+  </script>
 </body>
-</html> 
+</html>

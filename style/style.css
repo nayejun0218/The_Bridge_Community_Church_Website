@@ -9,7 +9,6 @@ body {
   font-family: 'Noto Sans KR', sans-serif;
   line-height: 1.6;
   color: #333;
-  word-break: keep-all;
   font-size: 16px; /* 기본 폰트 크기 설정 */
 }
 
@@ -144,50 +143,9 @@ footer a:hover {
   nav {
     padding: 1rem 3%;
   }
-  
+
   section {
     padding: 3.5rem 3%;
-  }
-  
-  .welcome-section {
-    padding: 2rem 3%;
-  }
-  
-  .guide-section,
-  .bible-series-section,
-  .bridge-social-section {
-    margin: 5rem auto 2rem auto;
-  }
-  
-  .guide-cards {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.8rem;
-  }
-  
-  .bridge-social-cards {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.8rem;
-  }
-  
-  .home-hero {
-    margin-top: 3.5rem;
-    padding: 4.5rem 0;
-  }
-  
-  .home-hero h1 {
-    font-size: 2.2rem;
-  }
-  
-  .hero-sub {
-    font-size: 1.1rem;
-  }
-  
-  .welcome-text h2 {
-    font-size: 1.8rem;
-  }
-  
-  .welcome-text p {
-    font-size: 1rem;
   }
 }
 
@@ -195,196 +153,21 @@ footer a:hover {
   .nav-links li {
     margin-left: 1.5rem;
   }
-  
+
   .logo {
     font-size: 1.3rem;
   }
-  
+
   .logo img {
     height: 42px;
   }
-  
+
   h2 {
     font-size: 1.8rem;
   }
-  
+
   .nav-links a {
     font-size: 0.95rem;
-  }
-  
-  .guide-section .bible-series-title,
-  .bible-series-section .bible-series-title,
-  .bridge-social-section .bible-series-title {
-    font-size: 1.9rem;
-  }
-  
-  .guide-cards {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-  
-  .welcome-bridge-message {
-    font-size: 1rem;
-  }
-  
-  .home-hero {
-    padding: 4rem 0;
-  }
-  
-  .home-hero h1 {
-    font-size: 2rem;
-  }
-  
-  .hero-sub {
-    font-size: 1rem;
-  }
-  
-  .welcome-section {
-    padding: 2.5rem 3%;
-  }
-  
-  .welcome-text h2 {
-    font-size: 1.6rem;
-  }
-  
-  .welcome-text p {
-    font-size: 0.95rem;
-  }
-  
-  .welcome-image img {
-    max-width: 300px;
-  }
-  
-  .bridge-summary-card {
-    padding: 2rem 2rem 1.5rem 2rem;
-    max-width: 380px;
-  }
-  
-  .bridge-summary-card h2 {
-    font-size: 1.2rem;
-  }
-  
-  .bridge-summary-card li {
-    font-size: 0.95rem;
-  }
-  
-  .bible-series-slider-wrapper .slider-prev,
-  .bible-series-slider-wrapper .slider-next {
-    display: none !important;
-  }
-  .bible-series-slider {
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; /* Firefox */
-  }
-  .bible-series-slider::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Opera */
-  }
-  .bible-series-slider-track {
-    display: flex !important;
-    gap: 1rem;
-    min-width: max-content;
-  }
-  .sermon-card-link {
-    flex: 0 0 48vw;
-    max-width: 260px;
-  }
-}
-
-@media (max-width: 900px) {
-  .bridge-social-cards {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.2rem;
-  }
-  .guide-section,
-  .bible-series-section,
-  .bridge-social-section {
-    margin: 4rem auto 1.5rem auto;
-  }
-  .guide-section .bible-series-title,
-  .bible-series-section .bible-series-title,
-  .bridge-social-section .bible-series-title {
-    font-size: 1.7rem;
-  }
-  .welcome-bridge-message {
-    font-size: 0.9rem !important;
-  }
-  .contact-info-cards {
-    max-width: 100%;
-    gap: 1.5rem;
-  }
-  .location-cards {
-    grid-template-columns: 1fr;
-    max-width: 100%;
-    gap: 1.5rem;
-  }
-  .quote-block {
-    font-size: 1.1rem;
-    margin: 3rem auto 2rem auto;
-  }
-  .contact-info-text {
-    font-size: 1rem;
-  }
-  .contact-info-text.blue {
-    font-size: 0.95rem;
-  }
-  .home-bridge-summary, .home-contact-summary {
-    margin-bottom: 2rem;
-  }
-  .bridge-summary-card {
-    padding: 1.8rem 1.8rem 1.3rem 1.8rem;
-    max-width: 350px;
-  }
-  .home-worship-cards, .home-quick-links {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.2rem;
-  }
-  .welcome-section {
-    padding: 2rem 3%;
-    flex-direction: column;
-    gap: 2rem;
-  }
-  .welcome-image img {
-    max-width: 280px;
-  }
-  .home-bridge-row {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .parking-card {
-    max-width: 100%;
-  }
-  .banner-slider { 
-    margin-bottom: 2rem;
-  }
-  .home-hero {
-    margin-top: 3rem;
-    padding: 3.5rem 0;
-  }
-  .home-hero h1 {
-    font-size: 1.8rem;
-  }
-  .hero-sub {
-    font-size: 0.95rem;
-  }
-  .welcome-text h2 {
-    font-size: 1.5rem;
-  }
-  .welcome-text p {
-    font-size: 0.9rem;
-  }
-  .guide-card {
-    max-width: 100%;
-    font-size: 0.95rem;
-  }
-  .bridge-social-text {
-    font-size: 0.95rem;
-  }
-  .bridge-summary-card h2 {
-    font-size: 1.1rem;
-  }
-  .bridge-summary-card li {
-    font-size: 0.9rem;
   }
 }
 
@@ -393,7 +176,6 @@ footer a:hover {
   .hamburger-menu {
     display: flex;
   }
-  
   /* 모바일 메뉴 오버레이 */
   .mobile-menu-overlay {
     position: fixed;
@@ -407,12 +189,11 @@ footer a:hover {
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
   }
-  
+
   .mobile-menu-overlay.active {
     opacity: 1;
     visibility: visible;
   }
-  
   /* 네비게이션 링크 모바일 스타일 */
   .nav-links {
     position: fixed;
@@ -431,18 +212,18 @@ footer a:hover {
     z-index: 1001;
     display: flex !important; /* 강제로 표시 */
   }
-  
+
   .nav-links.active {
     right: 0 !important;
     display: flex !important;
     flex-direction: column;
   }
-  
+
   .nav-links li {
     margin: 0 0 1.5rem 0;
     width: 100%;
   }
-  
+
   .nav-links a {
     font-size: 1.1rem;
     padding: 0.8rem 0;
@@ -450,7 +231,7 @@ footer a:hover {
     width: 100%;
     border-bottom: 1px solid #e9ecef;
   }
-  
+
   .dropdown-menu {
     position: static !important;
     background: #ffffff !important;
@@ -458,558 +239,119 @@ footer a:hover {
     border: none !important;
     padding: 0 0 0 1.5rem !important;
     margin: 0.2rem 0 0.7rem 0 !important;
-    display: block;
     max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
-    border-radius: 0 0 12px 12px;
   }
-  
+
   .dropdown.active .dropdown-menu {
     max-height: 500px;
     transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1);
   }
-  
+
   .dropdown-menu a {
     font-size: 0.97rem !important;
     padding: 0.6rem 0 0.6rem 1.2rem !important;
     color: #2c3e50 !important;
     background: none !important;
     border-bottom: none !important;
-    border-radius: 8px;
     margin-left: 0.2rem;
     margin-bottom: 0.1rem;
-    display: block;
-    transition: background 0.2s;
   }
-  
+
   .dropdown-menu a:hover {
     background: #eaf2fa !important;
     color: #1976d2 !important;
-    transform: none !important;
   }
-  
+
   .dropdown > a {
     cursor: pointer;
   }
-  
+
   nav {
     padding: 1rem 1.5rem;
   }
-  
+
   .logo {
     font-size: 1.2rem;
   }
-  
+
   .logo img {
     height: 38px;
   }
-  
+
   main {
     margin-top: 70px;
   }
-  
+
   section {
     padding: 2.5rem 1.5rem;
   }
-  
+
   h2 {
-    font-size: 1.6rem;
+    font-size: 1.5rem !important;
+    padding-left: 10px !important;
   }
-  
+
   footer {
     padding: 1.5rem;
     margin-top: 3rem;
     font-size: 0.8rem !important;
     line-height: 1.5;
   }
-  
+
   footer a {
     font-size: 0.8rem !important;
   }
-  
-  .guide-cards {
-    display: grid !important;
-    width: 100% !important;
-    max-width: 100vw !important;
-    min-width: 0 !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    grid-auto-flow: row !important;
-    gap: 1rem !important;
-  }
-  
+
   .bridge-social-cards {
     grid-template-columns: 1fr !important;
     gap: 0.5rem !important;
   }
-  
-  .guide-section,
-  .bible-series-section,
-  .bridge-social-section {
-    margin: 3rem auto 1rem auto;
-  }
-  
-  .guide-section .bible-series-title,
-  .bible-series-section .bible-series-title,
-  .bridge-social-section .bible-series-title {
-    font-size: 1.6rem;
-  }
-  
-  .welcome-bridge-message {
-    font-size: 0.9rem !important;
-  }
-  
-  .slider-prev, .slider-next {
-    font-size: 2.5rem;
-  }
-  
-  .contact-info-cards {
-    gap: 1rem;
-    margin: 2rem auto 1.5rem auto;
-  }
-  
-  .location-cards {
-    gap: 1rem;
-    margin: 2rem auto 0 auto;
-  }
-  
-  .quote-block {
-    font-size: 1rem;
-    margin: 2.5rem auto 2rem auto;
-  }
-  
-  .contact-info-text {
-    font-size: 0.95rem;
-  }
-  
-  .contact-info-text.blue {
-    font-size: 0.9rem;
-  }
-  
-  .contact-info-text.small {
-    font-size: 0.9rem;
-  }
-  
-  .home-hero {
-    margin-top: 2.5rem;
-    padding: 3rem 0;
-  }
-  
-  .home-hero h1 {
-    font-size: 1.6rem;
-  }
-  
-  .hero-sub {
-    font-size: 0.9rem;
-  }
-  
-  .welcome-section {
-    padding: 2rem 1.5rem;
-  }
-  
-  .welcome-text h2 {
-    font-size: 1.4rem;
-  }
-  
-  .welcome-text p {
-    font-size: 0.85rem;
-  }
-  
-  .banner-slider {
-    margin-bottom: 1.5rem;
-  }
-  
-  .banner-dots {
-    bottom: 1rem;
-  }
-  
-  .banner-dots .dot {
-    width: 8px;
-    height: 8px;
-    margin: 0 4px;
-  }
-  
-  .guide-card {
-    padding: 0.7em 0.3em;
-    min-height: 70px;
-    font-size: 0.95rem;
-  }
-  
-  .bridge-social-text {
-    font-size: 0.9rem;
-  }
-  
-  .bridge-summary-card h2 {
-    font-size: 1rem;
-  }
-  
-  .bridge-summary-card li {
-    font-size: 0.85rem;
-  }
-
-  /* 제목 폰트 크기 줄이기 */
-  .bible-series-title,
-  .guide-section .bible-series-title,
-  .bible-series-section .bible-series-title,
-  .bridge-social-section .bible-series-title,
-  h2 {
-    font-size: 1.5rem !important;
-    padding-left: 10px !important; /* 모바일에서도 간격 조정 */
-  }
-
-  /* 제목 아래 밑줄 간격 줄이기 */
-  .guide-section hr,
-  .bible-series-section hr,
-  .bridge-social-section hr {
-    margin-top: 0.3em !important;
-    margin-bottom: 1em !important;
-  }
 }
 
 @media (max-width: 600px) {
-  .welcome-section {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 0.3rem !important;
-    padding: 0.3rem 0.1rem !important;
-    width: 100% !important;
-    max-width: 100vw !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-  }
-  .welcome-text {
-    flex: 1 1 0;
-    min-width: 0;
-    text-align: left !important;
-    word-break: keep-all;
-  }
-  .welcome-text h2 {
-    font-size: 1.1rem !important;
-    margin-bottom: 0.5em !important;
-  }
-  .welcome-text p {
-    font-size: 0.7rem !important;
-  }
-  .welcome-image {
-    flex: 0 0 80px;
-    min-width: 60px !important;
-    max-width: 35vw !important;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-  }
-  .welcome-image img {
-    width: 100%;
-    max-width: 80px;
-    min-width: 50px;
-    border-radius: 10px;
-  }
-  .guide-section,
-  .bible-series-section,
-  .bridge-social-section {
-    margin: 2.5rem auto 1rem auto;
-  }
-  
-  .guide-section .bible-series-title,
-  .bible-series-section .bible-series-title,
-  .bridge-social-section .bible-series-title {
-    font-size: 1.5rem;
-  }
-  
-  .welcome-bridge-message {
-    font-size: 0.8rem !important;
-  }
-  
-  .slider-prev, .slider-next {
-    font-size: 2rem;
-  }
-  
-  .contact-info-cards {
-    gap: 0.7rem !important;
-    padding: 0.5rem 0.2rem !important;
-  }
-  .contact-info-card {
-    padding: 0.7rem 0.7rem !important;
-    border-radius: 12px !important;
-    font-size: 0.92rem !important;
-  }
   .contact-info-text {
     font-size: 0.95rem !important;
-  }
-  .contact-info-text.small,
-  .contact-info-text.blue {
-    font-size: 0.85rem !important;
-  }
-
-  .location-cards {
-    gap: 0.8rem;
-    margin: 1.5rem auto 0 auto;
-  }
-  
-  .quote-block {
-    font-size: 0.9rem;
-    margin: 2rem auto 1.5rem auto;
-  }
-
-  .social-card-link { 
-    max-width: 98%; 
-  }
-  
-  .social-card { 
-    padding: 1rem 0.7rem; 
-  }
-  
-  .social-logo { 
-    width: 36px; 
-    height: 36px; 
-    padding: 4px; 
-  }
-  
-  .home-hero {
-    margin-top: 2rem;
-    padding: 2.5rem 0;
-  }
-  
-  .home-hero h1 {
-    font-size: 1.4rem;
-  }
-  
-  .hero-sub {
-    font-size: 0.85rem;
-  }
-  
-  .welcome-section {
-    padding: 1.5rem 1rem;
-  }
-  
-  .welcome-text h2 {
-    font-size: 1.3rem;
-  }
-  
-  .welcome-text p {
-    font-size: 0.8rem;
-  }
-  
-  .banner-slider {
-    margin-bottom: 1rem;
-  }
-  
-  .banner-dots {
-    bottom: 0.8rem;
-  }
-  
-  .banner-dots .dot {
-    width: 6px;
-    height: 6px;
-    margin: 0 3px;
-  }
-  
-  .bridge-social-logo {
-    width: 40px;
-    height: 40px;
-    padding: 4px;
-  }
-  
-  .bridge-social-text {
-    font-size: 0.85rem;
-  }
-  
-  .guide-card {
-    padding: 0.7em 0.3em;
-    min-height: 70px;
-    font-size: 0.95rem;
-  }
-  
-  .bridge-summary-card h2 {
-    font-size: 0.95rem;
-  }
-  
-  .bridge-summary-card li {
-    font-size: 0.8rem;
   }
 }
 
 @media (max-width: 480px) {
-  .nav-links {
-    width: 70%;
-    right: -70%;
-  }
-  
   .nav-links a {
     font-size: 1rem;
     padding: 1rem 0;
   }
-  
-  .dropdown-menu a {
-    font-size: 0.95rem;
-    padding: 0.7rem 0;
-  }
-  
+
   nav {
     padding: 1rem 1rem;
   }
-  
+
   .logo {
     font-size: 1.1rem;
   }
-  
+
   .logo img {
     height: 34px;
   }
-  
+
   main {
     margin-top: 65px;
   }
-  
+
   section {
     padding: 2rem 1rem;
   }
-  
-  h2 {
-    font-size: 1.4rem;
-  }
-  
+
   footer {
     padding: 1rem;
     margin-top: 2rem;
     font-size: 0.6rem !important;
   }
-  
+
   footer a {
     font-size: 0.6rem !important;
   }
-  
-  .guide-section,
-  .bible-series-section,
-  .bridge-social-section {
-    margin: 2rem auto 0.5rem auto;
-  }
-  
-  .guide-section .bible-series-title,
-  .bible-series-section .bible-series-title,
-  .bridge-social-section .bible-series-title {
-    font-size: 1.5rem;
-  }
-  
-  .welcome-bridge-message {
-    font-size: 0.7rem !important;
-  }
-  
-  .slider-prev, .slider-next {
-    font-size: 1.8rem;
-  }
-  
-  .contact-info-cards {
-    gap: 0.6rem;
-    margin: 1rem auto 0.8rem auto;
-    min-height: 60px !important;
-  }
-  
-  .location-cards {
-    gap: 0.6rem;
-    margin: 1rem auto 0 auto;
-  }
-  
-  .quote-block {
-    font-size: 0.8rem;
-    margin: 1.5rem auto 1rem auto;
-  }
-  
-  .contact-info-text {
-    font-size: 0.85rem;
-  }
-  
-  .contact-info-text.blue {
-    font-size: 0.8rem;
-  }
-  
-  .contact-info-text.small {
-    font-size: 0.8rem;
-  }
-  
-  .home-hero {
-    margin-top: 1.5rem;
-    padding: 2rem 0;
-  }
-  
-  .home-hero h1 {
-    font-size: 1.2rem;
-  }
-  
-  .hero-sub {
-    font-size: 0.8rem;
-  }
-  
-  .welcome-section {
-    padding: 1.5rem 0.8rem;
-  }
-  
-  .welcome-text h2 {
-    font-size: 1.1rem;
-  }
-  
-  .welcome-text p {
-    font-size: 0.75rem;
-  }
-  
-  .banner-slider {
-    margin-bottom: 0.8rem;
-  }
-  
-  .banner-dots {
-    bottom: 0.6rem;
-  }
-  
-  .banner-dots .dot {
-    width: 5px;
-    height: 5px;
-    margin: 0 2px;
-  }
-  
+
   .bridge-social-card {
-    padding: 0.8rem 0.5rem;
     min-height: 60px !important;
-  }
-  
-  .bridge-social-logo {
-    width: 36px;
-    height: 36px;
-    padding: 3px;
-  }
-  
-  .bridge-social-text {
-    font-size: 0.8rem;
-  }
-  
-  .guide-cards {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 0.5rem !important;
-  }
-  
-  .guide-card {
-    padding: 0.7em 0.3em;
-    min-height: 60px !important;
-    font-size: 0.9rem;
-  }
-  
-  .social-card {
-    padding: 0.8rem 1rem;
-  }
-  
-  .social-logo {
-    width: 32px;
-    height: 32px;
-    padding: 3px;
-  }
-  
-  .bridge-summary-card h2 {
-    font-size: 0.9rem;
-  }
-  
-  .bridge-summary-card li {
-    font-size: 0.75rem;
   }
 }
 
@@ -1033,7 +375,6 @@ footer a:hover {
   border: 1px solid rgba(52,152,219,0.1);
   overflow: hidden; /* 내부 하이라이트가 밖으로 새는 것 방지 */
   clip-path: inset(0 round 12px);
-  
   /* 페이드인 + 슬라이드다운 + 스케일 + 바운스 + 그라데이션 효과 */
   opacity: 0;
   visibility: hidden;
@@ -1089,324 +430,21 @@ footer a:hover {
   transform: translateY(0) scale(1);
 }
 
-
-/* 타이핑 효과 */
-.typing-effect, #typing-text {
-  word-break: keep-all;
-  line-height: 1.8;
-}
-.typing-cursor { animation: blink 1s steps(1) infinite; }
-@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
-
-/* 탭/아코디언 */
-.about-tabs { margin-top: 2.2rem; }
-.tab-buttons { display: flex; justify-content: center; gap: 1.2rem; margin-bottom: 1.2rem; }
-.tab-btn {
-  background: #f4f8fc;
-  border: none;
-  border-radius: 8px 8px 0 0;
-  padding: 0.7rem 1.5rem;
-  font-size: 1rem;
-  color: #3498db;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-.tab-btn.active, .tab-btn:hover { background: #3498db; color: #fff; }
-.tab-contents { background: #f8f9fa; border-radius: 0 0 12px 12px; padding: 1.2rem 1.5rem; min-height: 2.5em; text-align: center; }
-.tab-content { display: none; }
-.tab-content.active { display: block; }
-
-/* 스크롤 프로그레스 바 */
-#scroll-progress {
-  position: fixed; top: 0; left: 0; height: 4px; width: 0%;
-  background: linear-gradient(90deg, #3498db, #6ec6ff);
-  z-index: 2000;
-  transition: width 0.2s;
-}
-
 /* 로딩 인트로 */
-#loader {
-  position: fixed; z-index: 3000; left: 0; top: 0; width: 100vw; height: 100vh;
-  background: #fff; display: flex; align-items: center; justify-content: center;
-  transition: opacity 0.5s;
-}
-#loader img { width: 90px; animation: loader-spin 1.2s linear infinite; }
-@keyframes loader-spin { 100% { transform: rotate(360deg); } }
-
-#loader { pointer-events: all; }
-body.loaded #loader { opacity: 0; pointer-events: none; transition: opacity 0.5s; }
-
-body, p, li {
+body,
+p,
+li {
   word-break: keep-all;
-} 
-
-/* 배너 슬라이드 */
-.banner-slider {
-  position: relative;
-  width: 100vw;
-  max-width: 100%;
-  height: 500px;
-  overflow: hidden;
-  margin: 0 auto 0.5rem auto;
-  margin-top: 80px;
-}
-
-.banner-img {
-  position: absolute;
-  left: 0; top: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 1.2s;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.banner-img.active {
-  opacity: 1;
-  z-index: 2;
-  pointer-events: auto;
-}
-
-.banner-dots {
-  position: absolute;
-  left: 50%; bottom: 18px;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 0.7rem;
-  z-index: 10;
-}
-
-.banner-dots .dot {
-  width: 13px; height: 13px;
-  border-radius: 50%;
-  background: #fff;
-  border: 2px solid #3498db;
-  opacity: 0.6;
-  cursor: pointer;
-  transition: background 0.2s, opacity 0.2s;
-}
-
-.banner-dots .dot.active {
-  background: #3498db;
-  opacity: 1;
-}
-
-.welcome-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3rem;
-  max-width: 1200px;
-  margin: 2.5rem auto 2.5rem auto;
-  padding: 2.5rem 5%;
-}
-
-.welcome-text {
-  flex: 1.2;
-  min-width: 240px;
-}
-
-.welcome-text h2 {
-  font-size: 2.2rem;
-  color: #2c3e50;
-  margin-bottom: 1.5rem;
-  line-height: 1.3;
-  text-align: left;
-}
-
-.welcome-text p {
-  font-size: 1.1rem;
-  color: #444;
-  line-height: 1.8;
-}
-
-.welcome-image {
-  flex: 1;
-  min-width: 220px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 4/3;
-  height: auto;
-}
-
-.welcome-image img {
-  width: 100%;
-  max-width: 420px;
-  border-radius: 16px;
-  height: auto;
-  aspect-ratio: 4/3;
-  box-shadow: 0 2px 12px rgba(44,62,80,0.10);
-  object-fit: cover;
-}
-
-.guide-section {
-  max-width: 1200px;
-  margin: 6rem auto 2.5rem auto;
-}
-
-.guide-section .bible-series-title {
-  font-size: 2rem;
-  color: #2c3e50;
-  text-align: left;
-  margin-bottom: 0.7em;
-  font-weight: 700;
-  letter-spacing: -1px;
-  position: relative;
-  padding-left: 20px;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
-}
-
-.guide-section .bible-series-title::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: linear-gradient(135deg, #565ab1 0%, #222567 100%);
-  border-radius: 2px;
-}
-
-.guide-section hr {
-  border: none;
-  border-top: 2px solid #ddd;
-  margin-bottom: 2.2rem;
-}
-
-.guide-cards {
-  display: grid;
-  width: 100%;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 2.2rem;
-}
-
-/* 성경 강해 시리즈 섹션 */
-.bible-series-section {
-  max-width: 1200px;
-  margin: 6rem auto 2.5rem auto;
-}
-
-.bible-series-section .bible-series-title {
-  font-size: 2rem;
-  color: #2c3e50;
-  text-align: left;
-  margin-bottom: 0.7em;
-  font-weight: 700;
-  letter-spacing: -1px;
-  cursor: pointer;
-  position: relative;
-  padding-left: 20px;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
-}
-
-.bible-series-section .bible-series-title::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: linear-gradient(135deg, #565ab1 0%, #222567 100%);
-  border-radius: 2px;
-}
-
-.bible-series-section hr {
-  border: none;
-  border-top: 2px solid #ddd;
-  margin-bottom: 2.2rem;
-}
-
-.bible-series-slider-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.bible-series-slider {
-  flex: 1 1 0;
-  overflow: hidden;
-  position: relative;
-}
-
-.slider-prev, .slider-next {
-  font-size: 3rem;
 }
 
 /* 브릿지 소셜 섹션 */
-.bridge-social-section {
-  max-width: 1200px;
-  margin: 6rem auto 2.5rem auto;
-}
-
-.bridge-social-section .bible-series-title {
-  font-size: 2rem;
-  color: #2c3e50;
-  text-align: left;
-  margin-bottom: 0.7em;
-  font-weight: 700;
-  letter-spacing: -1px;
-  position: relative;
-  padding-left: 20px;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
-}
-
-.bridge-social-section .bible-series-title::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: linear-gradient(135deg, #565ab1 0%, #222567 100%);
-  border-radius: 2px;
-}
-
-.bridge-social-section hr {
-  border: none;
-  border-top: 2px solid #ddd;
-  margin-bottom: 2.2rem;
-}
-
 .bridge-social-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2.2rem;
 }
 
-/* 홈 브릿지 요약 */
-.home-bridge-summary {
-  margin-top: 2rem;
-}
-
-.welcome-bridge-message {
-  margin-top: 2rem;
-  font-size: 1.08rem;
-  color: #18262f;
-  line-height: 1.7;
-  text-align: center;
-}
-
 /* 추가 공통 스타일 */
-.welcome-bridge-message.blue {
-  color: #3498db;
-}
-
-.contact-info-cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.2rem;
-  max-width: 480px;
-  margin: 2.5rem auto 2rem auto;
-}
-
-.contact-info-card {
-  pointer-events: none;
-  cursor: default;
-}
-
 .contact-info-content {
   display: flex;
   flex-direction: column;
@@ -1417,111 +455,6 @@ body, p, li {
 .contact-info-text {
   font-weight: 700;
   font-size: 1.1rem;
-}
-
-.contact-info-text.blue {
-  color: #1976d2;
-  font-size: 1.05rem;
-}
-
-.contact-info-text.small {
-  font-size: 0.98rem;
-  color: #555;
-}
-
-.contact-info-text.margin-top {
-  margin-top: 1.2rem;
-}
-
-.contact-info-text.margin-bottom {
-  margin-bottom: 2.5rem;
-}
-
-.quote-block {
-  text-align: center;
-  font-size: 1.2rem;
-  color: #8c8682;
-  font-style: italic;
-  margin: 3.5rem auto 2.5rem auto;
-  max-width: 900px;
-}
-
-.quote-author {
-  display: inline-block;
-  margin-top: 1.2rem;
-  font-size: 0.8rem;
-  color: #6ca77a;
-  font-style: normal;
-}
-
-.location-cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2.2rem;
-  max-width: 600px;
-  margin: 2.5rem auto 0 auto;
-}
-
-.sermon-section-title-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-#toggle-sermon-list {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 2rem;
-  line-height: 1;
-  outline: none;
-  padding: 0 0.5rem;
-}
-
-.sermon-section-title.margin-top {
-  margin-top: 2.5rem;
-}
-
-h2.no-margin-top {
-  margin-top: 0;
-}
-
-/* 가이드 카드 스타일 */
-.guide-card-link {
-  text-decoration: none;
-  color: inherit;
-  display: block;
-  cursor: pointer;
-}
-
-.guide-card-link:visited {
-  text-decoration: none;
-  color: inherit;
-}
-
-.guide-card {
-  background: #f0f4ff;
-  border-radius: 18px;
-  box-shadow: 0 2px 16px rgba(44,62,80,0.07);
-  overflow: hidden;
-  min-height: 110px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5em;
-  padding: 1.2em 0.5em;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #000000;
-  transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
-}
-
-.guide-card:hover {
-  box-shadow: 0 6px 32px rgba(44,62,80,0.13);
-  background: #565ab1;
-  color: #ffffff;
-  transform: translateY(-3px) scale(1.015);
 }
 
 /* 브릿지 소셜 카드 스타일 */
@@ -1566,10 +499,6 @@ h2.no-margin-top {
   color: #ffffff;
 }
 
-.bridge-social-card:hover .bridge-social-logo img {
-  filter: brightness(0) invert(1);
-}
-
 .bridge-social-logo {
   width: 50px;
   height: 50px;
@@ -1588,440 +517,44 @@ h2.no-margin-top {
   word-break: keep-all;
 }
 
-/* 소셜 카드 스타일 */
-.social-card-link {
-  width: 100%;
-  max-width: 480px;
-  display: block;
-  border-radius: 16px;
-  box-shadow: 0 2px 16px rgba(44,62,80,0.07);
-  background: #f0f4ff;
-  margin: 0 auto;
-  transition: box-shadow 0.2s, transform 0.2s;
-  text-align: left;
-}
-
-.social-card-link:hover {
-  box-shadow: 0 6px 24px rgba(44,62,80,0.13);
-  transform: translateY(-2px) scale(1.025);
-  background: #565ab1;
-  color: #ffffff;
-}
-
-.social-card {
-  display: flex;
-  align-items: center;
-  padding: 1.1rem 1.5rem;
-  border-radius: 16px;
-}
-
-.social-logo {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  object-fit: contain;
-  background: #f0f4ff;
-  box-shadow: 0 1px 4px rgba(44,62,80,0.06);
-  padding: 6px;
-}
-
-/* 메인(홈) 전용 스타일 */
-.home-hero {
-  width: 100vw;
-  background: #f8f9fa;
-  text-align: center;
-  margin-top: 4rem;
-  margin-bottom: 1.5rem;
-  padding: 5.5rem 0 5.5rem 0;
-  box-shadow: 0 2px 12px rgba(44,62,80,0.03);
-}
-
-.home-hero h1 {
-  font-size: 2.5rem;
-  color: #2c3e50;
-  margin-bottom: 1.2rem;
-}
-
-.hero-sub {
-  font-size: 1.2rem;
-  color: #555;
-}
-
-.bridge-summary-card {
-  background: #f0f4ff;
-  border-radius: 20px;
-  box-shadow: 0 4px 24px rgba(44, 62, 80, 0.06);
-  padding: 2.2rem 2.5rem 2rem 2.5rem;
-  max-width: 420px;
-  text-align: center;
-}
-
-.bridge-summary-card h2 {
-  font-size: 1.3rem;
-  color: #2c3e50;
-  margin-bottom: 1.2rem;
-}
-
-.bridge-summary-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.bridge-summary-card li {
-  font-size: 1rem;
-  color: #222;
-  margin-bottom: 0.7rem;
-  word-break: keep-all;
-}
-
 /* 반응형 디자인 - 홈페이지 전용 */
-@media (max-width: 1200px) {
-  .home-hero {
-    padding: 4.5rem 0 4.5rem 0;
-  }
-  
-  .home-hero h1 {
-    font-size: 2.2rem;
-  }
-  
-  .hero-sub {
-    font-size: 1.1rem;
-  }
-  
-  .welcome-text h2 {
-    font-size: 2rem;
-  }
-  
-  .welcome-text p {
-    font-size: 1.05rem;
-  }
-}
-
-@media (max-width: 1024px) {
-  .home-hero {
-    padding: 4rem 0 4rem 0;
-  }
-  
-  .home-hero h1 {
-    font-size: 2rem;
-  }
-  
-  .hero-sub {
-    font-size: 1rem;
-  }
-  
-  .welcome-section {
-    gap: 2.5rem;
-    padding: 2rem 3%;
-  }
-  
-  .welcome-text h2 {
-    font-size: 1.8rem;
-  }
-  
-  .welcome-text p {
-    font-size: 1rem;
-  }
-  
-  .welcome-image img {
-    max-width: 380px;
-  }
-}
-
 @media (max-width: 900px) {
-  .home-bridge-summary, .home-contact-summary {
-    flex-direction: column;
-    align-items: center;
-  }
-  .bridge-summary-card {
-    max-width: 100%;
-    padding: 1.2rem 0.5rem 1.2rem 0.5rem;
-  }
-  .home-worship-cards, .home-quick-links {
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-  }
-  .welcome-section {
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 1.2rem 2%;
-  }
-  .welcome-image img {
-    max-width: 100%;
-    height: auto;
-  }
-  .home-bridge-row {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .parking-card {
-    max-width: 100%;
-    padding: 1.2rem 0.5rem 1.2rem 0.5rem;
-  }
-  .banner-slider { 
-    height: 180px; 
-    margin-top: 60px; 
-  }
-  
-  .home-hero {
-    padding: 3.5rem 0 3.5rem 0;
-    margin-top: 3rem;
-  }
-  
-  .home-hero h1 {
-    font-size: 1.8rem;
-  }
-  
-  .hero-sub {
-    font-size: 0.95rem;
-  }
-  
-  .welcome-text h2 {
-    font-size: 1.6rem;
-    text-align: center;
-  }
-  
-  .welcome-text p {
-    font-size: 0.95rem;
-    text-align: center;
-  }
-  
-  .guide-card {
-    font-size: 0.95rem;
-  }
-  
   .bridge-social-text {
-    font-size: 0.95rem;
-  }
-  
-  .bridge-summary-card h2 {
-    font-size: 1.2rem;
-  }
-  
-  .bridge-summary-card li {
     font-size: 0.95rem;
   }
 }
 
 @media (max-width: 768px) {
-  .home-hero {
-    padding: 3rem 0 3rem 0;
-    margin-top: 2.5rem;
-  }
-  
-  .home-hero h1 {
-    font-size: 1.6rem;
-    margin-bottom: 1rem;
-  }
-  
-  .hero-sub {
-    font-size: 0.9rem;
-  }
-  
-  .welcome-section {
-    padding: 1rem 4%;
-    margin: 2rem auto 2rem auto;
-  }
-  
-  .welcome-text h2 {
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
-  }
-  
-  .welcome-text p {
-    font-size: 0.9rem;
-  }
-  
-  .banner-slider {
-    height: 160px;
-    margin-top: 50px;
-  }
-  
-  .banner-dots {
-    bottom: 12px;
-  }
-  
-  .banner-dots .dot {
-    width: 10px;
-    height: 10px;
-  }
-  
-  .guide-card {
-    padding: 0.7em 0.3em;
-    min-height: 70px;
-    font-size: 0.95rem;
-  }
-  
   .bridge-social-text {
-    font-size: 0.9rem;
-  }
-  
-  .bridge-summary-card h2 {
-    font-size: 1.1rem;
-  }
-  
-  .bridge-summary-card li {
     font-size: 0.9rem;
   }
 }
 
 @media (max-width: 600px) {
-  .social-card-link { max-width: 98%; }
-  .social-card { padding: 1rem 0.7rem; }
-  .social-logo { width: 36px; height: 36px; padding: 4px; }
-  
-  .home-hero {
-    padding: 2.5rem 0 2.5rem 0;
-    margin-top: 2rem;
-  }
-  
-  .home-hero h1 {
-    font-size: 1.4rem;
-    margin-bottom: 0.8rem;
-  }
-  
-  .hero-sub {
-    font-size: 0.85rem;
-  }
-  
-  .welcome-section {
-    padding: 0.8rem 5%;
-    margin: 1.5rem auto 1.5rem auto;
-  }
-  
-  .welcome-text h2 {
-    font-size: 1.2rem;
-    margin-bottom: 0.8rem;
-  }
-  
-  .welcome-text p {
-    font-size: 0.85rem;
-  }
-  
-  .banner-slider {
-    height: 140px;
-    margin-top: 45px;
-  }
-  
-  .banner-dots {
-    bottom: 10px;
-    gap: 0.5rem;
-  }
-  
-  .banner-dots .dot {
-    width: 8px;
-    height: 8px;
-  }
-  
   .bridge-social-logo {
     width: 42px;
     height: 42px;
     padding: 5px;
   }
-  
+
   .bridge-social-text {
-    font-size: 0.85rem;
-  }
-  
-  .guide-card {
-    padding: 0.7em 0.3em;
-    min-height: 70px;
-    font-size: 0.95rem;
-  }
-  
-  .bridge-summary-card h2 {
-    font-size: 1rem;
-  }
-  
-  .bridge-summary-card li {
     font-size: 0.85rem;
   }
 }
 
 @media (max-width: 480px) {
-  .home-hero {
-    padding: 2rem 0 2rem 0;
-    margin-top: 1.5rem;
-  }
-  
-  .home-hero h1 {
-    font-size: 1.2rem;
-    margin-bottom: 0.6rem;
-  }
-  
-  .hero-sub {
-    font-size: 0.8rem;
-  }
-  
-  .welcome-section {
-    padding: 0.6rem 5%;
-    margin: 1rem auto 1rem auto;
-  }
-  
-  .welcome-text h2 {
-    font-size: 1.1rem;
-    margin-bottom: 0.6rem;
-  }
-  
-  .welcome-text p {
-    font-size: 0.8rem;
-  }
-  
-  .banner-slider {
-    height: 120px;
-    margin-top: 40px;
-  }
-  
-  .banner-dots {
-    bottom: 8px;
-    gap: 0.4rem;
-  }
-  
-  .banner-dots .dot {
-    width: 7px;
-    height: 7px;
-  }
-  
   .bridge-social-card {
     padding: 0.5em 0.5em;
     gap: 0.5em;
   }
-  
+
   .bridge-social-logo {
     width: 38px;
     height: 38px;
     padding: 4px;
   }
-  
+
   .bridge-social-text {
-    font-size: 0.8rem;
-  }
-  
-  .guide-card {
-    padding: 0.6em 0.3em;
-    min-height: 70px;
-    font-size: 0.8rem;
-    padding: 0.8em 0.3em;
-    min-height: 100px;
-  }
-  
-  .social-card {
-    padding: 0.8rem 1rem;
-  }
-  
-  .social-logo {
-    width: 32px;
-    height: 32px;
-    padding: 3px;
-  }
-  
-  .bridge-summary-card h2 {
-    font-size: 0.9rem;
-  }
-  
-  .bridge-summary-card li {
     font-size: 0.8rem;
   }
 }
@@ -2029,498 +562,444 @@ h2.no-margin-top {
 /* 데스크탑에서 호버 드롭다운 완전히 제거 */
 @media (min-width: 769px) {
   .dropdown {
-    position: relative;
     padding-bottom: 0.5rem;
   }
+
   .dropdown-menu {
-    top: 100%;
-    left: 0;
     margin-top: 0;
-  }
-  .dropdown-menu {
     display: none;
   }
+
   .dropdown:hover > .dropdown-menu {
     display: block;
   }
 }
 
-/* FAQ 페이지 스타일 */
-.faq-hero {
-  background: linear-gradient(135deg, #565ab1 0%, #222567 100%);
+/* 전화번호·이메일 자동 링크의 색과 밑줄 방지 */
+a[href^="tel:"],
+a[href^="sms:"],
+a[href^="mailto:"] {
+  color: inherit !important;
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== 푸터 상세 ===== */
+/* 푸터 전화번호/계좌번호 자동 링크 방지 */
+.footer-contact p {
+  color: inherit !important;
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.footer {
+  background: linear-gradient(135deg, #222567 0%, #2a2d7a 100%);
   color: white;
-  padding: 6rem 5% 4rem 5%;
-  margin-top: 80px;
+  padding: 60px 0 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ffffff, #ffffff, #ffffff);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 20px;
+}
+
+.footer-info h3 {
+  color: #fff;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.church-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 1rem;
+}
+
+.church-title h3 {
+  margin-bottom: 0;
+  align-items: center;
+}
+
+.denomination-logo {
+  height: 40px;
+  width: auto;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+
+.denomination-logo:hover {
+  opacity: 1;
+}
+
+.footer-info {
   text-align: center;
 }
 
-.faq-hero-content h1 {
-  font-size: 2.5rem;
-  font-weight: 700;
+.footer-info p {
+  color: #e0e6ed;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.footer-contact h4,
+.footer-social h4 {
+  color: #fff;
   margin-bottom: 1rem;
-  letter-spacing: -1px;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
-.faq-hero-content p {
-  font-size: 1.2rem;
-  opacity: 0.9;
-  max-width: 600px;
-  margin: 0 auto;
-  line-height: 1.6;
+.footer-contact p {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  text-align: center;
 }
 
-.faq-section {
-  padding: 4rem 5%;
-  max-width: 1000px;
-  margin: 0 auto;
+/* 아이콘의 고정 폭을 주어 다음 줄과 시작점을 맞출 수 있도록 함 */
+.footer-contact p i {
+  width: 20px;
+  text-align: center;
 }
 
-.faq-container {
+/* 위 줄의 아이콘(20px) + gap(10px) 만큼 들여쓰기 */
+.footer-contact .bank-holder {
+  padding-left: 30px;
+  margin-top: -10px; /* 위쪽 간격 살짝 줄여 계좌명과 더 가깝게 */
+}
+
+.social-links {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 12px;
+  margin-bottom: 1.5rem;
 }
 
-.faq-category {
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-  overflow: hidden;
-  border: 1px solid #f1f3f4;
-}
-
-.faq-category-title {
-  background: linear-gradient(135deg, #565ab1 0%, #222567 100%);
-  color: white;
-  padding: 1.5rem 2rem;
-  margin: 0;
-  font-size: 1.3rem;
-  font-weight: 600;
+.social-link {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-}
-
-.category-icon {
-  font-size: 1.5rem;
-}
-
-.faq-item {
-  border-bottom: 1px solid #f1f3f4;
-  transition: all 0.3s ease;
-}
-
-.faq-item:last-child {
-  border-bottom: none;
-}
-
-.faq-question {
-  padding: 1.5rem 2rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  transition: all 0.3s ease;
-  background: #fff;
-}
-
-.faq-question:hover {
-  background: #f8f9fa;
-}
-
-.question-number {
-  background:#565ab1;
-  color: white;
-  padding: 0.4rem 0.8rem;
-  border-radius: 20px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  flex-shrink: 0;
-}
-
-.question-text {
-  flex: 1;
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: #2c3e50;
-  line-height: 1.4;
-}
-
-.faq-toggle {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #565ab1;
-  transition: transform 0.3s ease;
-  flex-shrink: 0;
-  width: 30px;
-  text-align: center;
-}
-
-.faq-item.active .faq-toggle {
-  transform: rotate(180deg);
-}
-
-.faq-answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s ease, padding 0.4s ease;
-  background: #f8f9fa;
-  border-radius: 0 0 12px 12px;
-  border-left: 4px solid #565ab1;
-  border-right: 4px solid #565ab1;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-
-.faq-item.active .faq-answer {
-  max-height: 1000px;
-  padding: 2rem;
-}
-
-.faq-answer p {
-  color: #2c3e50;
-  line-height: 1.8;
-  margin-bottom: 1.2rem;
-  font-size: 1.05rem;
-  word-break: keep-all;
-  max-width: 100%;
-}
-
-.faq-answer p:last-child {
-  margin-bottom: 0;
-}
-
-.faq-answer h4 {
-  color: #222567;
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin: 1.8rem 0 1rem 0;
-  line-height: 1.4;
-}
-
-.faq-answer h4:first-child {
-  margin-top: 0;
-}
-
-.faq-answer strong {
-  color: #222567;
-  font-weight: 700;
-}
-
-.bridge-types {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-  margin: 1.5rem 0;
-}
-
-.bridge-type {
-  background: white;
-  padding: 1.5rem;
-  border-radius: 12px;
-  border-left: 4px solid #565ab1;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.bridge-type:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
-}
-
-.bridge-type strong {
-  color: #222567;
-  font-size: 1.1rem;
-  font-weight: 700;
-  display: block;
-  margin-bottom: 0.8rem;
-}
-
-.bridge-type p {
-  color: #2c3e50;
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.timeline-section {
-  margin: 0;
-}
-
-.timeline-section h4 {
-  background: #565ab1;
-  color: white;
-  padding: 0.8rem 1.2rem;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 8px;
-  margin: 1.8rem 0 1rem 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.timeline-section h4:first-child {
-  margin-top: 0;
-}
-
-.timeline-section p {
-  margin-left: 0;
-  color: #2c3e50;
-  font-size: 1rem;
-  line-height: 1.7;
-  margin-bottom: 1rem;
-}
-
-.faq-contact {
-  margin-top: 4rem;
-}
-
-.contact-card {
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  border-radius: 20px;
-  padding: 3rem 2rem;
-  text-align: center;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
-  border: 1px solid #e9ecef;
-}
-
-.contact-card h3 {
-  color: #2c3e50;
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-}
-
-.contact-card p {
-  color: #5a6c7d;
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
-  line-height: 1.6;
-}
-
-.contact-buttons {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.contact-btn {
-  padding: 0.8rem 2rem;
-  border-radius: 25px;
   text-decoration: none;
-  font-weight: 500;
+  color: #e0e6ed;
   transition: all 0.3s ease;
-  display: inline-block;
+  font-size: 0.95rem;
 }
 
-.contact-btn.primary {
-  background: #565ab1;
-  color: white;
+.social-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(5px);
 }
 
-.contact-btn.primary:hover {
-  background: #222567;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(86, 89, 177, 0.3);
+.social-link.youtube:hover {
+  background: rgba(255, 0, 0, 0.2);
+  color: #ff4444;
 }
 
-.contact-btn.secondary {
-  background: white;
-  color: #565ab1;
-  border: 2px solid #565ab1;
+.social-link.instagram:hover {
+  background: rgba(225, 48, 108, 0.2);
+  color: #e1306c;
 }
 
-.contact-btn.secondary:hover {
-  background: #565ab1;
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(86, 89, 177, 0.3);
+.social-link.naver:hover {
+  background: rgba(3, 199, 90, 0.2);
+  color: #03c75a;
+}
+
+.social-link i {
+  font-size: 1.2rem;
+  width: 20px;
+  text-align: center;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 20px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.footer-bottom-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-bottom p {
+  color: #ccc;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-bottom-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.footer-bottom-links a:hover {
+  color: #ffd700;
 }
 
 /* 반응형 디자인 */
-@media (max-width: 1200px) {
-  .faq-hero {
-    padding: 5rem 3% 3rem 3%;
-  }
-  
-  .faq-section {
-    padding: 3rem 3%;
-  }
-  
-  .faq-hero-content h1 {
-    font-size: 2.2rem;
-  }
-  
-  .faq-hero-content p {
-    font-size: 1.1rem;
-  }
-}
-
 @media (max-width: 768px) {
-  .faq-hero {
-    padding: 4rem 5% 2.5rem 5%;
+  .footer {
+    padding: 30px 0 15px;
   }
-  
-  .faq-section {
-    padding: 2.5rem 5%;
-  }
-  
-  .faq-container {
-    gap: 2rem;
-  }
-  
-  .faq-hero-content h1 {
-    font-size: 1.8rem;
-  }
-  
-  .faq-hero-content p {
-    font-size: 1rem;
-  }
-  
-  .faq-category-title {
-    padding: 1.2rem 1.5rem;
-    font-size: 1.1rem;
-  }
-  
-  .faq-question {
-    padding: 1.2rem 1.5rem;
-    flex-direction: row;
-    align-items: center;
-    gap: 0.8rem;
-  }
-  
-  .question-text {
-    font-size: 1rem;
-  }
-  
-  .faq-item.active .faq-answer {
-    padding: 1.5rem;
-  }
-  
-  .faq-answer p {
-    font-size: 1rem;
-    line-height: 1.7;
-  }
-  
-  .faq-answer h4 {
-    font-size: 1.05rem;
-    padding: 0.6rem 1rem;
-  }
-  
-  .bridge-types {
+
+  .footer-content {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 25px;
+    padding: 0 15px;
+    margin-bottom: 25px;
   }
-  
-  .bridge-type {
-    padding: 1.2rem;
-  }
-  
-  .bridge-type strong {
-    font-size: 1rem;
-  }
-  
-  .bridge-type p {
-    font-size: 0.95rem;
-  }
-  
-  .timeline-section p {
-    font-size: 0.95rem;
-  }
-  
-  .contact-card {
-    padding: 2rem 1.5rem;
-  }
-  
-  .contact-card h3 {
+
+  .footer-info h3 {
     font-size: 1.3rem;
   }
-  
-  .contact-card p {
+
+  .footer-contact h4,
+  .footer-social h4 {
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-contact p {
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .footer-bottom {
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-top: 15px;
+  }
+
+  .footer-bottom-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .footer-bottom p {
+    font-size: 0.85rem;
+  }
+
+  .footer-bottom-links {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .footer-bottom-links a {
+    font-size: 0.85rem;
+  }
+
+  .social-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .social-link {
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: 0.8rem;
+    text-align: center;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .social-link span {
+    font-size: 0.7rem;
+  }
+
+  .social-link i {
     font-size: 1rem;
   }
-  
-  .contact-buttons {
-    flex-direction: column;
-    align-items: center;
+  /* 아이콘의 고정 폭을 주어 다음 줄과 시작점을 맞출 수 있도록 함 */
+  .footer-contact p i {
+    width: 15px;
   }
-  
-  .contact-btn {
-    width: 200px;
-    text-align: center;
+  /* 위 줄의 아이콘(20px) + gap(10px) 만큼 들여쓰기 */
+  .footer-contact .bank-holder {
+    padding-left: 20px;
+    margin-top: -8px; /* 위쪽 간격 살짝 줄여 계좌명과 더 가깝게 */
   }
 }
 
 @media (max-width: 480px) {
-  .faq-hero {
-    padding: 3rem 5% 2rem 5%;
+  .footer {
+    padding: 25px 0 12px;
   }
-  
-  .faq-section {
-    padding: 2rem 5%;
+
+  .footer-content {
+    gap: 20px;
+    padding: 0 12px;
+    margin-bottom: 20px;
   }
-  
-  .faq-hero-content h1 {
-    font-size: 1.5rem;
+
+  .footer-info h3 {
+    font-size: 1.0rem;
   }
-  
-  .faq-hero-content p {
+
+  .footer-info p {
+    font-size: 0.8rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .footer-contact h4,
+  .footer-social h4 {
+    font-size: 0.8rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .footer-contact p {
+    font-size: 0.7rem;
+    margin-bottom: 0.3rem;
+    gap: 8px;
+  }
+
+  .footer-contact p i {
+    font-size: 0.7rem;
+  }
+
+  .footer-bottom {
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 12px;
+  }
+
+  .footer-bottom-content {
+    gap: 12px;
+  }
+
+  .footer-bottom p {
+    font-size: 0.8rem;
+  }
+
+  .footer-bottom-links {
+    gap: 12px;
+  }
+
+  .footer-bottom-links a {
+    font-size: 0.8rem;
+  }
+
+  .social-links {
+    gap: 6px;
+  }
+
+  .social-link {
+    padding: 6px 4px;
+    font-size: 0.6rem;
+    gap: 3px;
+  }
+
+  .social-link span {
+    font-size: 0.5rem;
+  }
+
+  .social-link i {
+    font-size: 0.7rem;
+    width: 16px;
+  }
+
+  .church-title {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .denomination-logo {
+    height: 30px;
+  }
+}
+
+@media (max-width: 360px) {
+  .footer {
+    padding: 20px 0 10px;
+  }
+
+  .footer-content {
+    gap: 18px;
+    padding: 0 10px;
+    margin-bottom: 18px;
+  }
+
+  .footer-contact h4,
+  .footer-social h4 {
     font-size: 0.9rem;
+    margin-bottom: 0.6rem;
   }
-  
-  .faq-category-title {
-    padding: 1rem 1.2rem;
-    font-size: 1rem;
+
+  .footer-contact p {
+    font-size: 0.6rem;
+    gap: 6px;
   }
-  
-  .faq-question {
-    padding: 1rem 1.2rem;
+
+  .footer-bottom {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 10px;
   }
-  
-  .question-text {
-    font-size: 0.9rem;
+
+  .footer-bottom p {
+    font-size: 0.6rem;
   }
-  
-  .faq-item.active .faq-answer {
-    padding: 1.2rem;
+
+  .footer-bottom-links a {
+    font-size: 0.6rem;
   }
-  
-  .faq-answer p {
-    font-size: 0.95rem;
-    line-height: 1.6;
+
+  .social-links {
+    gap: 4px;
   }
-  
-  .faq-answer h4 {
-    font-size: 1rem;
-    padding: 0.5rem 0.8rem;
+
+  .social-link {
+    padding: 4px 2px;
+    gap: 2px;
   }
-  
-  .bridge-type {
-    padding: 1rem;
+
+  .social-link i {
+    width: 14px;
   }
-  
-  .bridge-type strong {
-    font-size: 0.95rem;
+
+  .denomination-logo {
+    height: 25px;
   }
-  
-  .bridge-type p {
-    font-size: 0.9rem;
-    line-height: 1.5;
-  }
-  
-  .timeline-section p {
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-  
-  .contact-card {
-    padding: 1.5rem 1rem;
-  }
-  
-  .contact-card h3 {
-    font-size: 1.2rem;
-  }
-  
-  .contact-card p {
-    font-size: 0.9rem;
-  }
-} 
+}

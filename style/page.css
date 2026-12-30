@@ -7,16 +7,6 @@
   padding: 4rem 5%;
 }
 
-
-.preview-hero-img {
-  flex: 0 0 40%; /* 오른쪽에 40% 고정 폭 */
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 4/3;
-  border-radius: 16px;
-  object-fit: cover;
-}
-
 .preview-hero-text {
   flex: 1;
 }
@@ -78,13 +68,6 @@
   border: none;
   border-top: 2px solid #e5e8ec;
   margin: 0.7em 0 2.2rem 0;
-}
-
-.preview-flex {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 2.2rem;
-  align-items: center;
 }
 
 .preview-desc {
@@ -153,76 +136,57 @@
   padding-left: 0.5rem;
 }
 
-.preview-hero-title-bg {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 80px;
-  font-size: 2rem;
-  font-weight: 800;
-  text-align: center;
-  margin-bottom: 2.5rem;
-  border-radius: 10px;
-  box-shadow: none;
-}
-
 /* 반응형 디자인 */
 @media (max-width: 1200px) {
   .preview-hero {
     gap: 40px;
     padding: 3.5rem 3%;
   }
-  
+
   .preview-section {
     padding: 3.5rem 3%;
   }
-  
+
   .preview-hero-text h1 {
     font-size: 1.8rem;
     margin-bottom: 2rem;
   }
-  
+
   .preview-hero-text p {
     font-size: 1rem;
   }
-  
+
   .preview-section h2 {
     font-size: 1.6rem;
   }
-  
+
   .preview-section p {
     font-size: 1rem;
   }
-  
+
   .preview-desc {
     font-size: 0.95rem;
   }
-  
+
   .preview-invite {
     padding: 2.2rem 2.2rem 1.8rem 2.2rem;
   }
-  
+
   .preview-invite h2 {
     font-size: 1.4rem;
   }
-  
+
   .preview-invite p {
     font-size: 1rem;
   }
-  
+
   .preview-twocol {
     gap: 2rem;
     margin-bottom: 2rem;
   }
-  
+
   .preview-twocol-desc {
     font-size: 0.95rem;
-  }
-  
-  .preview-hero-title-bg {
-    font-size: 1.8rem;
-    margin-bottom: 2rem;
   }
 }
 
@@ -231,231 +195,194 @@
     gap: 32px;
     padding: 3rem 3%;
   }
-  
+
   .preview-section {
     padding: 3rem 3%;
   }
-  
+
   .preview-hero-text h1 {
     font-size: 1.6rem;
     margin-bottom: 1.8rem;
   }
-  
+
   .preview-hero-text p {
     font-size: 0.95rem;
   }
-  
+
   .preview-section h2 {
     font-size: 1.5rem;
   }
-  
+
   .preview-section p {
     font-size: 0.95rem;
   }
-  
+
   .preview-desc {
     font-size: 0.9rem;
   }
-  
+
   .preview-invite {
     padding: 2rem 2rem 1.5rem 2rem;
   }
-  
+
   .preview-invite h2 {
     font-size: 1.3rem;
   }
-  
+
   .preview-invite p {
     font-size: 0.95rem;
   }
-  
+
   .preview-twocol {
     gap: 1.8rem;
     margin-bottom: 1.8rem;
   }
-  
+
   .preview-twocol-desc {
     font-size: 0.9rem;
-  }
-  
-  .preview-hero-title-bg {
-    font-size: 1.6rem;
-    margin-bottom: 1.8rem;
   }
 }
 
 @media (max-width: 900px) {
-  .preview-hero, .preview-section {
+  .preview-hero,
+  .preview-section {
     padding: 3rem 5%;
   }
-  
+
   .preview-hero {
     flex-direction: column;
     gap: 2rem;
     text-align: center;
   }
-  
-  .preview-hero-img {
-    flex: none;
-    width: 100%;
-    max-width: 500px;
-  }
-  
+
   .preview-hero-text h1 {
     font-size: 1.5rem;
     margin-bottom: 1.5rem;
-    text-align: center;
   }
-  
+
   .preview-hero-text p {
     font-size: 0.9rem;
     text-align: center;
   }
-  
+
   .preview-section h2 {
     font-size: 1.4rem;
-    text-align: center;
   }
-  
+
   .preview-section p {
     font-size: 0.9rem;
     text-align: center;
   }
-  
-  .preview-flex {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-  }
-  
+
   .preview-desc {
     font-size: 0.85rem;
     text-align: center;
   }
-  
+
   .preview-img-set {
     max-width: 100%;
     max-height: 320px;
   }
-  
+
   .preview-invite {
     padding: 1.8rem 1.8rem 1.5rem 1.8rem;
     margin: 3rem auto 0 auto;
   }
-  
+
   .preview-invite h2 {
     font-size: 1.2rem;
   }
-  
+
   .preview-invite p {
     font-size: 0.9rem;
   }
-  
+
   .preview-twocol {
     grid-template-columns: 1fr;
     gap: 1.2rem;
   }
-  
+
   .preview-twocol-img {
     justify-content: center;
     max-width: 100%;
   }
-  
+
   .preview-twocol-desc {
     padding-left: 0;
     text-align: center;
     font-size: 0.85rem;
   }
-  
-  .preview-hero-title-bg {
-    font-size: 1.4rem;
-    margin-bottom: 1.5rem;
-    min-height: 70px;
-    padding: 0.5rem 0.5rem;
-  }
 }
 
 @media (max-width: 768px) {
-  .preview-hero, .preview-section {
+  .preview-hero,
+  .preview-section {
     padding: 2.5rem 4%;
   }
-  
+
   .preview-hero {
     gap: 1.5rem;
   }
-  
-  .preview-hero-img {
-    max-width: 100%;
-  }
-  
+
   .preview-hero-text h1 {
-    font-size: 1.5rem;
     margin-bottom: 1.2rem;
   }
-  
+
   .preview-hero-text p {
     font-size: 0.85rem;
   }
-  
+
   .preview-section h2 {
     font-size: 1.2rem;
     margin-bottom: 0.5em;
     margin-top: -2rem;
   }
-  
+
   .preview-section p {
     font-size: 0.85rem;
   }
-  
-  .preview-flex {
-    gap: 1rem;
-  }
-  
+
   .preview-desc {
     font-size: 0.8rem;
   }
-  
+
   .preview-img-set {
     max-height: 280px;
   }
-  
+
   .preview-invite {
     padding: 1.5rem 1.5rem 1.2rem 1.5rem;
     margin: 2.5rem auto 0 auto;
   }
-  
+
   .preview-invite h2 {
     font-size: 1.1rem;
   }
-  
+
   .preview-invite p {
     font-size: 0.85rem;
   }
-  
+
   .preview-twocol {
     gap: 1rem;
     margin-bottom: 1.5rem;
   }
-  
+
   .preview-twocol-img {
     gap: 1rem;
   }
-  
+
   .preview-twocol-desc {
     font-size: 0.8rem;
-  }
-  
-  .preview-hero-title-bg {
-    font-size: 1.2rem;
-    margin-bottom: 1.2rem;
-    min-height: 60px;
   }
 }
 
 @media (max-width: 600px) {
-  .preview-hero, .preview-section {
+  .preview-hero,
+  .preview-section {
     padding: 2rem 5%;
   }
-  
+
   .preview-hero {
     gap: 1.2rem;
   }
@@ -464,54 +391,50 @@
     font-size: 0.8rem !important;
     text-align: left !important;
   }
-  
+
   .preview-hero-text h1 {
     font-size: 1.5rem !important;
     margin-bottom: 0.7rem !important;
     text-align: left !important;
   }
-  
+
   .preview-hero-text p {
     font-size: 0.8rem;
   }
-  
+
   .preview-section h2 {
     font-size: 1.3rem !important;
     margin-bottom: 0.3em !important;
     margin-top: 0.5em !important;
   }
-  
+
   .preview-section p {
     font-size: 0.9rem !important;
     text-align: left !important;
     margin-left: 1rem !important;
   }
-  
-  .preview-flex {
-    gap: 0.8rem;
-  }
-  
+
   .preview-desc {
     font-size: 0.75rem;
   }
-  
+
   .preview-img-set {
     max-height: 240px;
   }
-  
+
   .preview-invite {
     padding: 1.2rem 1.2rem 1rem 1.2rem;
     margin: 2rem auto 0 auto;
   }
-  
+
   .preview-invite h2 {
     font-size: 1.2rem !important;
   }
-  
+
   .preview-invite p {
     font-size: 0.8rem !important;
   }
-  
+
   .preview-twocol {
     display: flex !important;
     flex-direction: row !important;
@@ -523,23 +446,22 @@
     box-sizing: border-box !important;
     overflow: hidden !important;
   }
-  
+
   .preview-twocol-img {
     flex: 0 0 140px !important;
     min-width: 100px !important;
     max-width: 60vw !important;
-    display: flex;
     align-items: center;
     justify-content: flex-start;
   }
-  
+
   .preview-twocol-img img {
     width: 100%;
     max-width: 140px;
     min-width: 100px;
     border-radius: 10px;
   }
-  
+
   .preview-twocol-desc {
     flex: 1 1 0;
     min-width: 0;
@@ -548,7 +470,7 @@
     padding-left: 0.5rem !important;
     word-break: keep-all;
   }
-  
+
   .preview-twocol-desc h2 {
     font-size: 1.2rem !important;
     margin-top: 0 !important;
@@ -563,87 +485,55 @@
 
   .offering-quote {
     font-size: 0.8rem !important;
-    margin: 2rem auto 1.2rem auto;
     padding: 0 0.2rem;
   }
 
   .offering-quote-author {
     font-size: 0.7rem !important;
-    margin-top: 0.7rem;
   }
 }
 
 @media (max-width: 480px) {
-  .preview-hero, .preview-section {
+  .preview-hero,
+  .preview-section {
     padding: 1.5rem 5%;
   }
-  
+
   .preview-hero {
     gap: 1rem;
   }
-  
-  .preview-hero-text h1 {
-    font-size: 1.5rem !important;
-    margin-bottom: 0.8rem;
-  }
-  
+
   .preview-hero-text p {
     font-size: 0.75rem;
   }
-  
+
   .preview-section h2 {
     font-size: 1.2rem !important;
-    margin-bottom: 0.3em;
-    margin-top: -0.5rem;
   }
-  
+
   .preview-section p {
     font-size: 0.8rem !important;
   }
-  
-  .preview-flex {
-    gap: 0.6rem;
-  }
-  
+
   .preview-desc {
     font-size: 0.7rem !important;
   }
-  
+
   .preview-img-set {
     max-height: 200px;
   }
-  
+
   .preview-invite {
     padding: 1rem 1rem 0.8rem 1rem;
     margin: 1.5rem auto 0 auto;
   }
-  
-  .preview-invite h2 {
-    font-size: 0.9rem;
-  }
-  
-  .preview-invite p {
-    font-size: 0.75rem;
-  }
-  
+
   .preview-twocol {
-    gap: 0.6rem;
     margin-bottom: 1rem;
   }
-  
+
   .preview-twocol-img {
     gap: 0.6rem;
-  }
-  
-  .preview-twocol-desc {
-    font-size: 0.7rem;
-  }
-  
-  .preview-hero-title-bg {
-    font-size: 0.9rem;
-    margin-bottom: 0.8rem;
-    min-height: 45px;
-    padding: 0.3rem 0.3rem;
   }
 }
 
@@ -749,20 +639,51 @@
   .career-timeline {
     padding-left: 20px;
   }
-  
+
   .career-item {
     padding-left: 20px;
   }
-  
+
   .career-year {
     font-size: 1rem;
   }
-  
+
   .career-item.highlight .career-year {
     font-size: 1.1rem;
   }
-  
+
   .career-content strong {
     font-size: 1rem;
   }
+}
+
+/* 헌금 안내 */
+.offering p {
+  color: inherit !important;
+}
+
+.preview-section .offering-guide {
+  margin-bottom: 2.5rem;
+}
+
+.offering-cards {
+  grid-template-columns: 1fr;
+  max-width: 480px;
+  margin: 2.5rem auto 2rem auto;
+}
+
+.account-number {
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+.bridge-social-card-link:hover .account-number {
+  color: #4CAF50 !important;
+}
+
+/* 오시는 길: 지도 바로가기 */
+.map-cards {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 600px;
+  margin: 2.5rem auto 0 auto;
 }

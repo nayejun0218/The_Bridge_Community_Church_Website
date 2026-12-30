@@ -4,12 +4,87 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>교회 역사</title>
-  <link rel="stylesheet" href="/style/style.css">
-  <link rel="stylesheet" href="/style/page.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/style/style.css?v=20261230">
+  <link rel="stylesheet" href="/style/page.css?v=20261230">
+  <style>
+    /* 교회 역사 페이지 전용 모바일 스타일 */
+    @media (max-width: 900px) {
+      .preview-twocol {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1rem !important;
+      }
+
+      .preview-twocol-img {
+        order: 1 !important; /* 이미지를 위로 */
+        display: flex !important;
+        flex-direction: row !important; /* 사진 2장을 좌우로 나란히 */
+        gap: 0.5rem !important;
+        justify-content: center !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      .preview-twocol-desc {
+        order: 2 !important; /* 설명을 아래로 */
+        padding-left: 0 !important;
+        text-align: left !important;
+        font-size: 0.9rem !important;
+        width: 100% !important;
+      }
+
+      .preview-img-set {
+        flex: 1 !important; /* 각 사진이 동일한 크기로 */
+        max-width: calc(50% - 0.25rem) !important;
+        max-height: 200px !important;
+        width: 100% !important;
+        object-fit: cover !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .preview-twocol {
+        gap: 0.8rem !important;
+      }
+
+      .preview-twocol-img {
+        gap: 0.4rem !important;
+      }
+
+      .preview-twocol-desc {
+        font-size: 0.85rem !important;
+        line-height: 1.6 !important;
+      }
+
+      .preview-img-set {
+        max-height: 180px !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .preview-twocol {
+        gap: 0.6rem !important;
+      }
+
+      .preview-twocol-img {
+        gap: 0.3rem !important;
+      }
+
+      .preview-twocol-desc {
+        font-size: 0.8rem !important;
+        line-height: 1.5 !important;
+      }
+
+      .preview-img-set {
+        max-height: 160px !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <div id="header"></div>
-  <div id="breadcrumb"></div>
   <main class="preview-main">
     <section class="preview-hero">
       <div class="preview-hero-text">
@@ -27,19 +102,19 @@
         <div class="preview-twocol-desc">
           <p>
             <br><br>
-            더브릿지커뮤니티교회는 2023년 7월 9일, 하나님께서 주신 마음에 순종하여 한 가정의 거실에서 조용히 시작되었습니다. 
+            더브릿지커뮤니티교회는 2023년 7월 9일, 하나님께서 주신 마음에 순종하여 한 가정의 거실에서 조용히 시작되었습니다.
             예배당을 마련할 형편이 되지 않았지만, 하나님께서는 "일단 시작하라"는 분명한 음성을 주셨습니다.
             더브릿지커뮤니티교회는 그 말씀에 순종하여 가정의 거실을 성전으로 삼았습니다.<br><br>
 
-            예배를 드리기 전, 가족들은 거실을 깨끗이 청소하고 정결하게 준비했습니다. 
+            예배를 드리기 전, 가족들은 거실을 깨끗이 청소하고 정결하게 준비했습니다.
             그 공간이 하나님 앞에 드려지는 거룩한 예배의 장소가 되도록 마음을 다해 정성으로 채웠습니다.
             소박했지만, 그 안에는 하나님을 향한 진실한 예배와 사랑이 가득했습니다.<br><br>
 
-            우리 교회의 시작은 단순히 예배의 공간이 아닌, 믿음의 결단에서 비롯된 여정이었습니다. 
-            목사님께서 평일에는 일을 하시며 교회의 재정적 필요를 채우셨습니다. 
+            우리 교회의 시작은 단순히 예배의 공간이 아닌, 믿음의 결단에서 비롯된 여정이었습니다.
+            목사님께서 평일에는 일을 하시며 교회의 재정적 필요를 채우셨습니다.
             교회의 재정이 넘치지는 않았지만, 부족하지 않도록 하나님께서 늘 필요한 만큼 채워주셨습니다.<br><br>
 
-            더브릿지커뮤니티교회는 교인 하나 없이 시작했기에, 먼저 선교사님들을 후원하는 사역을 중심으로 세워졌습니다. 
+            더브릿지커뮤니티교회는 교인 하나 없이 시작했기에, 먼저 선교사님들을 후원하는 사역을 중심으로 세워졌습니다.
             우리 안에 갇히지 않고, 복음이 흘러가야 할 곳으로 흘러가기를 바라며 기도하고 섬겼습니다.<br><br>
 
             이처럼 더브릿지커뮤니티교회는 믿음으로 한 걸음 내디딘 작은 순종에서 시작되어, 지금까지 하나님의 인도하심을 따라 성장해왔습니다.
@@ -58,7 +133,7 @@
         <div class="preview-twocol-desc">
           <p>
             <br><br>
-            더브릿지커뮤니티교회는 2023년 한 가정의 거실에서 시작된 예배 공동체였습니다. 
+            더브릿지커뮤니티교회는 2023년 한 가정의 거실에서 시작된 예배 공동체였습니다.
             그리고 하나님께서는 우리의 기도와 순종의 걸음을 통해 마침내 예배당이라는 공간을 허락해 주셨습니다.<br><br>
 
             2024년 5월 25일, 우리는 세종 아름동의 한 상가 건물 지하층에서 새로운 예배 공간을 얻게 되었고, 그 날을 기념하여 하나님께 교회 설립 감사예배를 드릴 수 있었습니다.
@@ -96,89 +171,6 @@
     </section>
   </main>
   <div id="footer"></div>
-  <script src="/main.js"></script>
-  <script>
-    fetch('/header.html')
-      .then(res => res.text())
-      .then(data => { document.getElementById('header').innerHTML = data; });
-    fetch('/footer.html')
-      .then(res => res.text())
-      .then(data => { document.getElementById('footer').innerHTML = data; });
-  </script>
-  
-  <style>
-    /* 교회 역사 페이지 전용 모바일 스타일 */
-    @media (max-width: 900px) {
-      .preview-twocol {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 1rem !important;
-      }
-      
-      .preview-twocol-img {
-        order: 1 !important; /* 이미지를 위로 */
-        display: flex !important;
-        flex-direction: row !important; /* 사진 2장을 좌우로 나란히 */
-        gap: 0.5rem !important;
-        justify-content: center !important;
-        max-width: 100% !important;
-        width: 100% !important;
-      }
-      
-      .preview-twocol-desc {
-        order: 2 !important; /* 설명을 아래로 */
-        padding-left: 0 !important;
-        text-align: left !important;
-        font-size: 0.9rem !important;
-        width: 100% !important;
-      }
-      
-      .preview-img-set {
-        flex: 1 !important; /* 각 사진이 동일한 크기로 */
-        max-width: calc(50% - 0.25rem) !important;
-        max-height: 200px !important;
-        width: 100% !important;
-        object-fit: cover !important;
-      }
-    }
-    
-    @media (max-width: 600px) {
-      .preview-twocol {
-        gap: 0.8rem !important;
-      }
-      
-      .preview-twocol-img {
-        gap: 0.4rem !important;
-      }
-      
-      .preview-twocol-desc {
-        font-size: 0.85rem !important;
-        line-height: 1.6 !important;
-      }
-      
-      .preview-img-set {
-        max-height: 180px !important;
-      }
-    }
-    
-    @media (max-width: 480px) {
-      .preview-twocol {
-        gap: 0.6rem !important;
-      }
-      
-      .preview-twocol-img {
-        gap: 0.3rem !important;
-      }
-      
-      .preview-twocol-desc {
-        font-size: 0.8rem !important;
-        line-height: 1.5 !important;
-      }
-      
-      .preview-img-set {
-        max-height: 160px !important;
-      }
-    }
-  </style>
+  <script src="/main.js?v=20261230"></script>
 </body>
-</html> 
+</html>

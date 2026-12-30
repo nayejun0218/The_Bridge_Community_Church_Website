@@ -4,19 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>찾아오시는 길</title>
-  
+
   <!-- SEO 메타 태그 -->
   <meta name="description" content="더브릿지커뮤니티교회 찾아오시는 길 안내입니다. 세종특별자치시 아름동 1089 B1호 위치와 교통편, 주차 정보를 확인하실 수 있습니다.">
   <meta name="keywords" content="교회 위치, 찾아오시는 길, 더브릿지커뮤니티교회, 세종시 아름동, 교통편">
-  
+
   <!-- Open Graph 메타 태그 -->
   <meta property="og:title" content="찾아오시는 길 - 더브릿지커뮤니티교회">
   <meta property="og:description" content="세종특별자치시 아름동 1089 B1호 위치와 교통편, 주차 정보를 확인하실 수 있습니다.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tbcc.or.kr/page/contact/location.html">
   <meta property="og:image" content="https://tbcc.or.kr/images/preview/bridge_entrance.jpg">
-  <link rel="stylesheet" href="/style/style.css">
-  <link rel="stylesheet" href="/style/page.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/style/style.css?v=20261230">
+  <link rel="stylesheet" href="/style/page.css?v=20261230">
 </head>
 <body>
   <div id="header"></div>
@@ -30,18 +32,7 @@
     <section class="preview-section">
       <h2>교회 위치 안내</h2>
         <p>주소: 세종특별자치시 아름동 1089 B1호</p>
-        <!-- <div class="map-wrap" style="margin:2rem 0; width:100%; max-width:600px;">
-          <iframe 
-            src="https://naver.me/GtJmLm21" 
-            width="100%" 
-            height="400" 
-            frameborder="0" 
-            style="border:0;" 
-            allowfullscreen 
-            loading="lazy">
-          </iframe>
-        </div> -->
-        <div class="bridge-social-cards" style="display:grid; grid-template-columns:repeat(2,1fr); gap:2.2rem; max-width:600px; margin:2.5rem auto 0 auto;">
+        <div class="bridge-social-cards map-cards">
           <a href="https://naver.me/FOZPjsht" target="_blank" class="bridge-social-card-link">
             <div class="bridge-social-card">
               <img src="/images/logo/Naver_map.png" alt="네이버 지도" class="bridge-social-logo">
@@ -64,14 +55,6 @@
     </section>
   </main>
   <div id="footer"></div>
-  <script src="/main.js"></script>
-  <script>
-    fetch('/header.html')
-      .then(res => res.text())
-      .then(data => { document.getElementById('header').innerHTML = data; });
-    fetch('/footer.html')
-      .then(res => res.text())
-      .then(data => { document.getElementById('footer').innerHTML = data; });
-  </script>
+  <script src="/main.js?v=20261230"></script>
 </body>
-</html> 
+</html>

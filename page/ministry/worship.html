@@ -5,19 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="format-detection" content="telephone=no">
   <title>예배시간 안내</title>
-  
+
   <!-- SEO 메타 태그 -->
   <meta name="description" content="더브릿지커뮤니티교회 예배시간 안내입니다. 주일예배 오전 11시, 금요예배, 새벽기도회 등 다양한 예배 시간을 확인하실 수 있습니다.">
   <meta name="keywords" content="예배시간, 주일예배, 금요예배, 새벽기도회, 더브릿지커뮤니티교회">
-  
+
   <!-- Open Graph 메타 태그 -->
   <meta property="og:title" content="예배시간 안내 - 더브릿지커뮤니티교회">
   <meta property="og:description" content="주일예배 오전 11시, 금요예배, 새벽기도회 등 다양한 예배 시간을 확인하실 수 있습니다.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tbcc.or.kr/page/ministry/worship.html">
   <meta property="og:image" content="https://tbcc.or.kr/images/preview/bridge_entrance.jpg">
-  <link rel="stylesheet" href="/style/style.css">
-  <link rel="stylesheet" href="/style/page.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/style/style.css?v=20261230">
+  <link rel="stylesheet" href="/style/page.css?v=20261230">
+  <link rel="stylesheet" href="/style/ministry.css?v=20261230">
 </head>
 <body>
   <div id="header"></div>
@@ -32,26 +35,26 @@
     <!-- 2. 예배시간 안내 -->
     <section class="preview-section">
       <h2>예배와 기도회 시간 안내</h2>
-      <div class="worship-times">
-        <div class="worship-item">
+      <div class="ministry-cards">
+        <div class="ministry-card">
           <h3>주일 예배</h3>
-          <div class="worship-time-desc">
-            <p class="worship-time">오전 11:00</p>
-            <p class="worship-desc">매주 일요일 함께 드리는 주일예배</p>
+          <div class="card-text">
+            <p class="card-main">오전 11:00</p>
+            <p class="card-sub">매주 일요일 함께 드리는 주일예배</p>
           </div>
         </div>
-        <div class="worship-item">
+        <div class="ministry-card">
           <h3>새벽 자율 기도</h3>
-          <div class="worship-time-desc">
-            <p class="worship-time">오전 6:00</p>
-            <p class="worship-desc">화요일~금요일 새벽 자율 기도</p>
+          <div class="card-text">
+            <p class="card-main">오전 6:00</p>
+            <p class="card-sub">화요일~금요일 새벽 자율 기도</p>
           </div>
         </div>
-        <div class="worship-item">
+        <div class="ministry-card">
           <h3>금요 기도회</h3>
-          <div class="worship-time-desc">
-            <p class="worship-time">오후 9:00</p>
-            <p class="worship-desc">매주 금요일 저녁 기도회</p>
+          <div class="card-text">
+            <p class="card-main">오후 9:00</p>
+            <p class="card-sub">매주 금요일 저녁 기도회</p>
           </div>
         </div>
       </div>
@@ -64,15 +67,15 @@
         <div class="preview-twocol-desc">
           <h3>🚗 오시는 길</h3>
           <p>세종특별자치시 아름동에 위치한 저희 교회는 대중교통과 자가용 모두 편리하게 오실 수 있습니다.</p><br>
-          
+
           <h3>👔 복장 안내</h3>
           <p>편안한 복장으로 오시면 됩니다. 하나님 앞에 나아가는 정성된 마음이 가장 중요합니다.</p><br>
-          
+
           <h3>👨‍👩‍👧‍👦 가족적인 예배</h3>
           <p>모든 세대가 함께 드리는 예배로, 어린이부터 어르신까지 모두 환영합니다.</p><br>
         </div>
         <div class="preview-twocol-img">
-          <div class="worship-welcome-box">
+          <div class="welcome-box">
             <h3>처음 오시는 분들을 위해</h3>
             <ul>
               <li>✅ 예배 시간 10분 전 도착</li>
@@ -90,311 +93,6 @@
     </section>
   </main>
   <div id="footer"></div>
-  <script src="/main.js"></script>
-  <script>
-    fetch('/header.html')
-      .then(res => res.text())
-      .then(data => { document.getElementById('header').innerHTML = data; });
-    fetch('/footer.html')
-      .then(res => res.text())
-      .then(data => { document.getElementById('footer').innerHTML = data; });
-  </script>
-
-  <style>
-    /* 전화번호 자동 링크 방지 */
-    .contact-info p {
-      color: inherit !important;
-      text-decoration: none !important;
-      -webkit-tap-highlight-color: transparent;
-    }
-    
-    a[href^="tel:"], a[href^="sms:"] {
-      color: inherit !important;
-      text-decoration: none !important;
-      -webkit-tap-highlight-color: transparent;
-    }
-    
-    /* 예배시간 카드 그리드 */
-    .worship-times {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-      margin: 2rem 0;
-    }
-
-    .worship-item {
-      background: #f0f4ff;
-      border-radius: 16px;
-      padding: 2rem;
-      text-align: center;
-      box-shadow: 0 2px 16px rgba(44,62,80,0.07);
-      transition: all 0.3s ease;
-      border: 1px solid rgba(0,0,0,0.05);
-    }
-
-    .worship-item:hover {
-      transform: translateY(-3px) scale(1.015);
-      box-shadow: 0 6px 32px rgba(44,62,80,0.13);
-      background: #565ab1;
-    }
-
-    .worship-item:hover h3,
-    .worship-item:hover .worship-time,
-    .worship-item:hover .worship-desc {
-      color: white !important;
-    }
-
-    .worship-item h3 {
-      color: #000000;
-      font-size: 1.4rem;
-      margin-bottom: 0.5rem;
-      font-weight: 600;
-    }
-
-    .worship-time {
-      font-size: 1.5rem !important;
-      font-weight: 700;
-      color: #e74c3c;
-      margin: 1rem 0;
-    }
-
-    .worship-desc {
-      color: #666;
-      font-size: 0.95rem;
-      line-height: 1.4;
-    }
-
-    /* 환영 박스 스타일 */
-    .worship-welcome-box {
-      background: linear-gradient(135deg, #565ab1 0%, #222567 100%);
-      color: white;
-      padding: 2rem;
-      border-radius: 16px;
-      box-shadow: 0 6px 25px rgba(86,89,177,0.3);
-    }
-
-    .worship-welcome-box h3 {
-      color: white;
-      margin-bottom: 1.5rem;
-      font-size: 1.3rem;
-    }
-
-    .worship-welcome-box ul {
-      list-style: none;
-      padding: 0;
-      margin-bottom: 1.5rem;
-    }
-
-    .worship-welcome-box li {
-      margin-bottom: 0.8rem;
-      font-size: 1rem;
-      line-height: 1.4;
-    }
-
-    .contact-info {
-      background: linear-gradient(135deg, #222567 0%, #565ab1 100%);
-      padding: 1rem;
-      border-radius: 8px;
-      margin-top: 1rem;
-    }
-
-    .contact-info p {
-      margin: 0.5rem 0;
-      font-size: 0.95rem;
-      color: white;
-    }
-
-    /* 반응형 디자인 */
-    @media (max-width: 1024px) {
-      .worship-times {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem;
-      }
-      
-      .worship-item {
-        padding: 1.5rem;
-      }
-      
-      .worship-item h3 {
-        font-size: 1.2rem;
-      }
-      
-      .worship-time {
-        font-size: 1.3rem !important;
-      }
-      
-      .worship-desc {
-        font-size: 0.9rem;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .worship-times {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-      }
-      
-      .worship-item {
-        padding: 1rem;
-        text-align: left;
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-      }
-      
-      .worship-item h3 {
-        font-size: 1rem;
-        margin-bottom: 0;
-        flex-shrink: 0;
-        width: 80px;
-        text-align: center;
-      }
-      
-      .worship-time-desc {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.3rem;
-      }
-      
-      .worship-time {
-        font-size: 1rem !important;
-        margin: 0;
-        text-align: center;
-        font-weight: 700;
-      }
-      
-      .worship-desc {
-        font-size: 0.8rem;
-        margin: 0;
-        text-align: center;
-      }
-      
-      .preview-twocol {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 1.5rem !important;
-      }
-      
-      .preview-twocol-desc {
-        order: 1 !important;
-        width: 100% !important;
-        max-width: none !important;
-        padding-left: 0 !important;
-        margin: 0 !important;
-      }
-      
-      .preview-twocol-img {
-        order: 2 !important;
-        width: 100% !important;
-        max-width: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      
-      .preview-twocol-img .worship-welcome-box {
-        margin-top: 1.5rem !important;
-        padding: 1.5rem 1rem !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-      }
-      
-      .worship-welcome-box h3 {
-        font-size: 1.1rem;
-        padding-left: 1rem;
-      }
-      
-      .worship-welcome-box ul {
-        padding-left: 1rem;
-      }
-      
-      .worship-welcome-box li {
-        font-size: 0.9rem;
-      }
-      
-      .contact-info p {
-        font-size: 0.85rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .worship-times {
-        gap: 0.8rem;
-      }
-      
-      .worship-item {
-        padding: 0.8rem;
-        gap: 0.8rem;
-      }
-      
-      .worship-item h3 {
-        font-size: 0.9rem;
-        width: 70px;
-        text-align: center;
-      }
-      
-      .worship-time-desc {
-        gap: 0.2rem;
-      }
-      
-      .worship-time {
-        font-size: 0.9rem !important;
-        text-align: center;
-      }
-      
-      .worship-desc {
-        font-size: 0.75rem;
-        text-align: center;
-      }
-      
-      .preview-twocol {
-        gap: 1.2rem !important;
-      }
-      
-      .preview-twocol-desc {
-        width: 100% !important;
-        max-width: none !important;
-        padding-left: 0 !important;
-      }
-      
-      .preview-twocol-img {
-        width: 100% !important;
-        max-width: none !important;
-      }
-      
-      .preview-twocol-img .worship-welcome-box {
-        padding: 1.2rem 0.8rem !important;
-        margin-top: 0 !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-      }
-      
-      .worship-welcome-box h3 {
-        font-size: 1rem;
-        padding-left: 1rem;
-      }
-      
-      .worship-welcome-box ul {
-        padding-left: 1rem;
-      }
-      
-      .worship-welcome-box li {
-        font-size: 0.85rem;
-      }
-      
-      .contact-info {
-        padding: 0.8rem;
-      }
-      
-      .contact-info p {
-        font-size: 0.8rem;
-      }
-    }
-  </style>
+  <script src="/main.js?v=20261230"></script>
 </body>
-</html> 
+</html>

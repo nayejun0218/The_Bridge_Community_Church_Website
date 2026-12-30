@@ -1,0 +1,183 @@
+/* ===== 주보 페이지 (제목과 펼치기 버튼은 sermon.css) ===== */
+
+.bulletin .toggle-btn {
+  color: #666;
+}
+
+.bulletin .toggle-btn:hover {
+  color: #333;
+}
+
+.bulletin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
+  max-height: 600px; /* 목록을 불러오기 전 초기 높이 */
+  margin-top: 1.5rem;
+  overflow: hidden;
+  transition: max-height 0.4s ease-in-out;
+}
+
+.bulletin-card {
+  padding: 1.5rem;
+  background: #f0f4ff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.bulletin-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.bulletin-date {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.bulletin-title {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.bulletin-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.bulletin-btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.view-btn {
+  background: #5a6fd8;
+}
+
+.download-btn {
+  background: #95a5a6;
+}
+
+.bulletin-btn:hover {
+  background: #222567;
+}
+
+.bulletin-note {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* ===== 반응형 ===== */
+
+@media (max-width: 1200px) {
+  .bulletin-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .bulletin-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem;
+  }
+
+  .bulletin-card {
+    padding: 1.2rem;
+  }
+
+  .bulletin-title {
+    font-size: 1rem;
+  }
+
+  .bulletin-btn {
+    padding: 0.5em 1.2em;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .bulletin-actions {
+    flex-direction: column;
+  }
+
+  .bulletin-btn {
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .bulletin-grid {
+    gap: 1.5rem;
+  }
+
+  .bulletin-card {
+    padding: 1rem;
+  }
+
+  .bulletin-date {
+    font-size: 0.8rem;
+  }
+
+  .bulletin-title {
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .bulletin-btn {
+    padding: 0.4em 0.8em;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .bulletin .sermon-section-title {
+    font-size: 1rem;
+  }
+
+  .bulletin-grid {
+    gap: 1.2rem;
+  }
+
+  .bulletin-title {
+    margin-bottom: 0.5rem;
+  }
+
+  .bulletin-btn {
+    padding: 0.3em 0.6em;
+    font-size: 0.8rem;
+  }
+
+  .bulletin-note {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .bulletin-card {
+    padding: 0.5rem;
+  }
+
+  .bulletin-date {
+    font-size: 0.7rem;
+  }
+
+  .bulletin-title {
+    font-size: 0.8rem;
+  }
+
+  .bulletin-btn {
+    font-size: 0.75rem;
+  }
+}
