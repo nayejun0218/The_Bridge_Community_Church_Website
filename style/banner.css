@@ -212,6 +212,21 @@
   flex-wrap: wrap;
 }
 
+/* 첫 번째 배너: 위 가운데에 주소, 아래에 전화번호와 예배 시간 (간격은 .hero-info와 같음) */
+.hero-info.hero-contact {
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-contact-row {
+  display: flex;
+  gap: inherit;
+}
+
+.hero-contact .hero-info-item {
+  margin-bottom: 0;
+}
+
 .hero-info-item {
   display: flex;
   align-items: center;
