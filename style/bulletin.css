@@ -10,10 +10,11 @@
 
 .bulletin-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 1.2rem;
   max-height: 600px; /* 목록을 불러오기 전 초기 높이 */
   margin-top: 1.5rem;
+  padding-bottom: 20px; /* 주보가 적은 연도도 다음 제목과 간격을 둔다 */
   overflow: hidden;
   transition: max-height 0.4s ease-in-out;
 }
@@ -83,7 +84,7 @@
 
 @media (max-width: 1200px) {
   .bulletin-grid {
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   }
 }
 

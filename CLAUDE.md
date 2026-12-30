@@ -54,7 +54,7 @@ npm run dev      # http://localhost:3000
 
 - **CSS·JS·이미지 캐시:** `vercel.json`이 1년 `immutable` 캐시를 지정합니다. CSS·JS를 수정해 배포할 때는 모든 HTML의 `?v=날짜`를 새 값으로 함께 바꿉니다. 이미지는 버전 표시가 없으므로 바꿀 때 파일 이름을 새로 짓습니다.
 - **JSON 직접 수정 금지:** `sermons.json`과 `bulletins.json`은 GitHub Actions가 매주 월요일 05:00(KST)에 다시 생성해 `main`에 푸시합니다. 수정이 필요하면 `scripts/`를 고칩니다.
-- **데이터 스크립트 로컬 실행:** 스크립트가 `.env`를 읽지 않습니다. 특히 `npm run update-bulletins`는 키가 없으면 `bulletins.json`을 빈 목록으로 덮어씁니다. 필요하면 `node --env-file=.env scripts/<파일>`로 실행하고 diff를 확인합니다.
+- **데이터 스크립트 로컬 실행:** 스크립트가 `.env`를 읽지 않습니다. 필요하면 `node --env-file=.env scripts/<파일>`로 실행하고 diff를 확인합니다.
 - **로컬과 배포의 차이:** 로컬 서버는 없는 경로에도 `index.html`을 200으로 반환해 깨진 링크가 드러나지 않습니다. `/sermon` 같은 짧은 주소는 `vercel.json`에만 있어 로컬에서는 홈이 나옵니다.
 
 ## 여러 곳을 함께 고쳐야 하는 작업
@@ -64,3 +64,4 @@ npm run dev      # http://localhost:3000
   `npm run generate-sitemap`은 `robots.txt`도 덮어쓰며, 사이트맵 주소가 `www` 없는 주소로 바뀌므로 diff를 확인합니다.
 - **설교 시리즈 추가:** 코드를 고치지 않습니다. `scripts/update_sermons.mjs`가 유튜브 채널의 재생목록을 읽어, 제목이 `[○○ 강해 시리즈]` 형식인 것을 자동으로 추가합니다. 홈 세 번째 배너는 가장 최신 강해로 자동으로 바뀝니다. 홈 슬라이더는 `[주일예배 말씀]` 재생목록의 최신 10편입니다.
   강해가 아닌 재생목록을 추가하려면 `scripts/update_sermons.mjs`와 `page/sermon/sermon.html`의 `OTHER_SERIES`를 함께 고칩니다.
+- **주보 추가:** 코드를 고치지 않습니다. 구글 드라이브 주보 폴더(하위 폴더 포함)에 `2027-01-03-주보.pdf`처럼 날짜로 시작하는 PDF를 올리면, 주보 페이지에 그 연도 목록이 자동으로 생깁니다.

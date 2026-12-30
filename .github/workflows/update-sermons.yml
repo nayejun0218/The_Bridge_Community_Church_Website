@@ -42,7 +42,9 @@ jobs:
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
       
+      # 설교와 주보 중 하나가 실패해도 나머지는 갱신한다 (실패는 빨간색으로 표시됨)
       - name: Update bulletins.json
+        if: ${{ !cancelled() }}
         run: node scripts/update_bulletins.mjs
         env:
           DRIVE_API_KEY: ${{ secrets.DRIVE_API_KEY }}
@@ -50,6 +52,7 @@ jobs:
       
       - name: Check for changes
         id: changes
+        if: ${{ !cancelled() }}
         run: |
           if git diff --quiet sermons.json bulletins.json; then
             echo "변경사항이 없습니다."
@@ -60,7 +63,7 @@ jobs:
           fi
       
       - name: Commit and push changes
-        if: steps.changes.outputs.changed == 'true'
+        if: ${{ !cancelled() && steps.changes.outputs.changed == 'true' }}
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
