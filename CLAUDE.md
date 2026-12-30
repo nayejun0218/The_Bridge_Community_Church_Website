@@ -1,0 +1,67 @@
+# 더브릿지커뮤니티교회 홈페이지
+
+빌드 과정이 없는 정적 사이트(HTML·CSS·순수 JS)입니다. Vercel로 배포하며 주소는 https://www.tbcc.or.kr 입니다.
+README.md와 CSS_CLEANUP_GUIDE.md에는 지금과 다른 경로와 설명이 섞여 있으니, 실제 코드를 기준으로 판단합니다.
+
+## 명령어
+
+```bash
+npm install      # 최초 1회
+npm run dev      # http://localhost:3000
+```
+
+자동 테스트와 린트는 없습니다. 변경 사항은 브라우저에서 직접 확인합니다.
+
+## 구조
+
+| 경로 | 내용 |
+|---|---|
+| `index.html` | 홈. 배너와 설교·1분 말씀 슬라이더의 JS가 파일 안에 있음 |
+| `header.html`, `footer.html` | 모든 페이지가 `fetch`로 불러오는 공통 조각. 메뉴는 `header.html`에서 수정 |
+| `main.js` | 공통 JS: 헤더·푸터 로드, 모바일 메뉴, 스크롤 효과 |
+| `page/church-intro/` | `pastor` 담임목사, `faq` 교회 소개(자주 묻는 질문), `history` 역사, `preview` 미리보기 |
+| `page/sermon/` | `sermon` 설교, `bulletin` 주보 |
+| `page/ministry/` | `worship` 예배, `online` 온라인 사역, `volunteer` 선교지 사역 |
+| `page/contact/` | `contact` 연락처, `location` 오시는 길, `offering` 헌금 |
+| `sermons.json`, `bulletins.json` | 자동 생성되는 설교(YouTube)·주보(Google Drive) 데이터 |
+| `scripts/` | 데이터 갱신, 사이트맵 생성 |
+| `server_simple.js` | 로컬 개발 전용 서버 |
+
+### CSS
+
+- `style/style.css`: 전체 공통, 헤더, FAQ. 모든 페이지에서 사용
+- `style/page.css`: 하위 페이지 공통. 모든 페이지에서 사용
+- `style/banner.css`, `style/home_sermon.css`: 홈 전용
+- `style/sermon.css`: 설교·주보 페이지
+- 일부 페이지와 `footer.html`에는 파일 안에 `<style>`이 있습니다. 스타일이 적용되지 않으면 여기도 확인합니다.
+- 같은 선택자가 여러 파일과 미디어 쿼리에 반복되므로, 수정 전에 `style/` 전체에서 검색합니다.
+
+## 작업 규칙
+
+- 작업은 `With_Claude` 브랜치에서 합니다. `main`에는 직접 커밋하지 않습니다.
+- 커밋과 푸시는 요청받았을 때만 하고, 커밋 메시지는 한국어로 짧게 씁니다.
+- 요청받은 범위만 수정합니다. 프레임워크나 새 라이브러리는 먼저 상의합니다.
+- 교회 정보(주소, 연락처, 계좌, 예배 시간, 성경 구절, 인물 약력)는 추측해서 쓰거나 임의로 바꾸지 않습니다.
+- 내부 링크와 파일 경로는 `/`로 시작하는 절대 경로를 씁니다.
+- 새 스타일은 인라인 `style` 대신 `style/`의 CSS 파일에 넣습니다.
+- 화면을 바꾸면 PC와 모바일(375px) 크기에서 확인합니다. 모바일 메뉴 기준은 768px 이하입니다.
+- `.env`의 내용을 출력하거나 커밋하지 않습니다.
+
+## 주의할 점
+
+- **CSS·JS·이미지 캐시:** `vercel.json`이 1년 `immutable` 캐시를 지정하는데 파일 주소에 버전 표시가 없습니다. 같은 이름으로 수정하면 기존 방문자에게 옛 파일이 보일 수 있으므로, 배포 전에 대응 방법(예: `?v=` 추가)을 상의합니다.
+- **JSON 직접 수정 금지:** `sermons.json`과 `bulletins.json`은 GitHub Actions가 매주 월요일 05:00(KST)에 다시 생성해 `main`에 푸시합니다. 수정이 필요하면 `scripts/`를 고칩니다.
+- **데이터 스크립트 로컬 실행:** 스크립트가 `.env`를 읽지 않습니다. 특히 `npm run update-bulletins`는 키가 없으면 `bulletins.json`을 빈 목록으로 덮어씁니다. 필요하면 `node --env-file=.env scripts/<파일>`로 실행하고 diff를 확인합니다.
+- **헤더 중복 로드:** `main.js`와 대부분의 하위 페이지가 헤더를 각각 불러옵니다. 헤더 로드 코드를 건드리면 모바일 메뉴가 열리고 닫히는지 확인합니다.
+- **로컬과 배포의 차이:** 로컬 서버는 없는 경로에도 `index.html`을 200으로 반환해 깨진 링크가 드러나지 않습니다. `/sermon` 같은 짧은 주소는 `vercel.json`에만 있어 로컬에서는 홈이 나옵니다.
+
+## 여러 곳을 함께 고쳐야 하는 작업
+
+- **교회 정보 변경:** 전화번호, 주소, 계좌, 예배 시간이 여러 HTML에 반복됩니다. `git grep`으로 모두 찾아 함께 수정합니다.
+- **페이지 추가·이름 변경:** `header.html` 메뉴, `scripts/generate_sitemap.mjs`의 목록, `sitemap.xml`, 필요하면 `vercel.json`과 다른 페이지의 링크.
+  `npm run generate-sitemap`은 `robots.txt`도 덮어쓰며, 사이트맵 주소가 `www` 없는 주소로 바뀌므로 diff를 확인합니다.
+- **설교 시리즈 추가:** 다음을 모두 수정합니다. 시리즈 이름은 글자까지 같아야 합니다.
+  1. `scripts/update_sermons.mjs`의 `PLAYLISTS`
+  2. `.github/workflows/update-sermons.yml`의 환경변수와 GitHub Secrets(Secrets는 사용자가 등록)
+  3. `page/sermon/sermon.html`의 제목·버튼·목록 영역과 `sermonSeries`
+  4. `index.html` 세 번째 배너의 "○○ 강해 진행중" 문구. 홈 슬라이더는 이름에 "강해"가 든 최신 시리즈를 자동으로 고릅니다.
