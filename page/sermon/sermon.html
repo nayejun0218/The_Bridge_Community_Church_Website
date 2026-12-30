@@ -17,31 +17,33 @@
   <meta property="og:image" content="https://tbcc.or.kr/images/preview/bridge_entrance.jpg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/style/style.css?v=20261230b">
-  <link rel="stylesheet" href="/style/page.css?v=20261230b">
-  <link rel="stylesheet" href="/style/sermon.css?v=20261230b">
+  <link rel="stylesheet" href="/style/style.css?v=20261230d">
+  <link rel="stylesheet" href="/style/page.css?v=20261230d">
+  <link rel="stylesheet" href="/style/sermon.css?v=20261230d">
 </head>
 <body>
   <div id="header"></div>
   <main>
     <section class="sermon">
       <h2>설교말씀</h2>
-      <div id="sermon-lists"></div>
+      <div id="sermon-lists">
+        <p>설교 목록을 불러오는 중...</p>
+      </div>
     </section>
   </main>
   <div id="footer"></div>
-  <script src="/main.js?v=20261230b"></script>
-  <script src="/js/toggle-list.js?v=20261230b"></script>
+  <script src="/main.js?v=20261230d"></script>
+  <script src="/js/toggle-list.js?v=20261230d"></script>
   <script>
-    // 화면에 보여줄 시리즈 (sermons.json의 series 이름과 같아야 함)
-    const SERIES = [
-      { name: '창세기 강해', hoverText: '강해 바로가기' },
-      { name: '마태복음 강해', hoverText: '강해 바로가기' },
-      { name: '주기도문 강해', hoverText: '강해 바로가기' },
-      { name: '출애굽기 강해', hoverText: '강해 바로가기' },
-      { name: '1분 말씀', hoverText: '쇼츠 바로가기' },
-      { name: '특별주일 설교', hoverText: '강해 바로가기' }
-    ];
+    // 강해가 아닌 시리즈. 강해 뒤에 이 순서로 보여준다 (주일예배 말씀은 강해와 겹쳐서 홈에만 보여준다)
+    const OTHER_SERIES = ['1분 말씀', '특별주일 설교'];
+
+    // 강해는 시작한 순서대로, 그 뒤에 나머지 시리즈. 새 강해는 데이터에 들어오면 자동으로 나온다
+    function seriesOf(sermons) {
+      const names = [...new Set(sermons.map(card => card.series).reverse())]; // 오래된 설교부터 훑어 시작한 순서
+      const expository = names.filter(name => name.endsWith('강해'));
+      return [...expository, ...OTHER_SERIES.filter(name => names.includes(name))];
+    }
 
     function sermonCardHTML(card, hoverText) {
       return `
@@ -61,18 +63,20 @@
       `;
     }
 
-    // 제목과 화살표를 먼저 보여주고, 데이터를 받으면 카드를 채운다
     const container = document.getElementById('sermon-lists');
-    container.innerHTML = SERIES.map(series => toggleListHTML(series.name, 'sermon-series-grid')).join('');
 
     async function loadSermons() {
       const res = await fetch('/sermons.json');
       if (!res.ok) throw new Error(`설교 데이터 로드 실패: ${res.status}`);
       const sermons = await res.json();
 
+      const series = seriesOf(sermons);
+      container.innerHTML = series.map(name => toggleListHTML(name, 'sermon-series-grid')).join('');
+
       const grids = container.querySelectorAll('.sermon-series-grid');
       const buttons = container.querySelectorAll('.toggle-btn');
-      SERIES.forEach(({ name, hoverText }, i) => {
+      series.forEach((name, i) => {
+        const hoverText = name === '1분 말씀' ? '쇼츠 바로가기' : '강해 바로가기';
         grids[i].innerHTML = sermons
           .filter(card => card.series === name)
           .map(card => sermonCardHTML(card, hoverText))
@@ -81,7 +85,10 @@
       });
     }
 
-    loadSermons().catch(console.error);
+    loadSermons().catch(error => {
+      console.error(error);
+      container.innerHTML = '<p>설교 목록을 불러올 수 없습니다. 잠시 후 다시 시도해주세요.</p>';
+    });
   </script>
 </body>
 </html>

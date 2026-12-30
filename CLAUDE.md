@@ -62,8 +62,5 @@ npm run dev      # http://localhost:3000
 - **교회 정보 변경:** 전화번호, 주소, 계좌, 예배 시간이 여러 HTML에 반복됩니다. `git grep`으로 모두 찾아 함께 수정합니다.
 - **페이지 추가·이름 변경:** `header.html` 메뉴, `scripts/generate_sitemap.mjs`의 목록, `sitemap.xml`, 필요하면 `vercel.json`과 다른 페이지의 링크.
   `npm run generate-sitemap`은 `robots.txt`도 덮어쓰며, 사이트맵 주소가 `www` 없는 주소로 바뀌므로 diff를 확인합니다.
-- **설교 시리즈 추가:** 다음을 모두 수정합니다. 시리즈 이름은 글자까지 같아야 합니다.
-  1. `scripts/update_sermons.mjs`의 `PLAYLISTS`
-  2. `.github/workflows/update-sermons.yml`의 환경변수와 GitHub Secrets(Secrets는 사용자가 등록)
-  3. `page/sermon/sermon.html`의 `SERIES` 목록에 한 줄
-  4. `index.html` 세 번째 배너의 "○○ 강해 진행중" 문구. 홈 슬라이더는 이름에 "강해"가 든 최신 시리즈를 자동으로 고릅니다.
+- **설교 시리즈 추가:** 코드를 고치지 않습니다. `scripts/update_sermons.mjs`가 유튜브 채널의 재생목록을 읽어, 제목이 `[○○ 강해 시리즈]` 형식인 것을 자동으로 추가합니다. 홈 세 번째 배너는 가장 최신 강해로 자동으로 바뀝니다. 홈 슬라이더는 `[주일예배 말씀]` 재생목록의 최신 10편입니다.
+  강해가 아닌 재생목록을 추가하려면 `scripts/update_sermons.mjs`와 `page/sermon/sermon.html`의 `OTHER_SERIES`를 함께 고칩니다.

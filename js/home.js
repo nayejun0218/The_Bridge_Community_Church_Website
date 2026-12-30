@@ -1,7 +1,8 @@
 // 홈 화면 스크립트: 배너, 설교·1분 말씀 슬라이더, 스크롤 효과
 
 const SERMON_PAGE = '/page/sermon/sermon.html';
-const MAX_CARDS = 12;
+const MAX_SUNDAY_CARDS = 10;
+const MAX_SHORTS_CARDS = 12;
 
 /* ---------- 배너 ---------- */
 
@@ -186,17 +187,19 @@ async function initSermonSliders() {
   if (!res.ok) throw new Error(`설교 데이터 로드 실패: ${res.status}`);
   const sermons = await res.json(); // 최신순으로 정렬되어 있음
 
-  // 이름에 "강해"가 들어간 시리즈 중 가장 최신 시리즈를 보여준다
-  const series = sermons.find(card => card.series.includes('강해'))?.series ?? '창세기 강해';
-  const cardsOf = (name, hoverText) => sermons
+  // 세 번째 배너: 가장 최신 강해
+  const latest = sermons.find(card => card.series.endsWith('강해'));
+  if (latest) document.getElementById('current-series').textContent = `${latest.series} 진행중`;
+
+  const cardsOf = (name, count, hoverText) => sermons
     .filter(card => card.series === name)
-    .slice(0, MAX_CARDS)
+    .slice(0, count)
     .map(card => sermonCardHTML(card, hoverText))
     .join('');
 
-  createSlider('sermon-cards', cardsOf(series, '강해 바로가기')
-    + moreCardHTML({ icon: '📖', title: series, description: '전체 설교 보기' }));
-  createSlider('shorts-cards', cardsOf('1분 말씀', '쇼츠 바로가기')
+  createSlider('sermon-cards', cardsOf('주일예배 말씀', MAX_SUNDAY_CARDS, '말씀 바로가기')
+    + moreCardHTML({ icon: '📖', title: '주일예배 말씀', description: '전체 설교 보기' }));
+  createSlider('shorts-cards', cardsOf('1분 말씀', MAX_SHORTS_CARDS, '쇼츠 바로가기')
     + moreCardHTML({ icon: '🎬', title: '1분 말씀', description: '전체 쇼츠 보기' }));
 }
 
@@ -205,7 +208,7 @@ async function initSermonSliders() {
 initBanner();
 initSermonSliders().catch(console.error);
 
-['bible-series-title', 'shorts-series-title'].forEach(id => {
+['sunday-series-title', 'shorts-series-title'].forEach(id => {
   document.getElementById(id).addEventListener('click', () => {
     window.location.href = SERMON_PAGE;
   });
