@@ -26,10 +26,12 @@ function setupToggleList(grid, button) {
 
   // 카드 count개가 보이는 데 필요한 높이
   function heightOf(count) {
-    const gap = parseFloat(getComputedStyle(grid).gap) || 0;
-    const perRow = Math.floor(grid.offsetWidth / cards[0].offsetWidth) || 1;
+    const { gap: gapText, gridTemplateColumns } = getComputedStyle(grid);
+    const gap = parseFloat(gapText) || 0;
+    const perRow = gridTemplateColumns.split(' ').length;
     const rows = Math.ceil(count / perRow);
-    return rows * (cards[0].offsetHeight || 250) + (rows - 1) * gap + 20;
+    const cardHeight = cards[0].getBoundingClientRect().height || 250; // 줄이 많으면 소수점 차이도 쌓인다
+    return rows * cardHeight + (rows - 1) * gap + 20;
   }
 
   function update() {

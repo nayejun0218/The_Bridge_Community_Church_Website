@@ -75,12 +75,6 @@ function moreCardHTML({ icon, title, description }) {
   `;
 }
 
-function cardsPerPage() {
-  if (window.innerWidth <= 700) return 1;
-  if (window.innerWidth <= 900) return 2;
-  return 3;
-}
-
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const pointOf = e => e.touches?.[0] ?? e.changedTouches?.[0] ?? e;
 
@@ -99,7 +93,9 @@ function createSlider(containerId, cardsHTML) {
   let dragged = false; // 클릭과 드래그 구분
   let snapTimer = null;
 
-  const cardWidth = () => track.firstElementChild.offsetWidth;
+  // 카드 하나를 넘길 때 움직이는 거리(카드 사이 간격 포함)
+  const cardWidth = () => track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
+  const cardsPerPage = () => Math.max(1, Math.floor(container.clientWidth / cardWidth() + 0.05));
   const maxIndex = () => Math.max(0, track.children.length - cardsPerPage());
 
   function render(position, transition) {
