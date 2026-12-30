@@ -676,7 +676,7 @@ a[href^="mailto:"] {
   align-items: center;
   gap: 10px;
   font-size: 0.95rem;
-  text-align: center;
+  text-align: left;
 }
 
 /* 아이콘의 고정 폭을 주어 다음 줄과 시작점을 맞출 수 있도록 함 */
