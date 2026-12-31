@@ -126,8 +126,6 @@
 .home-guide {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  max-width: none;
-  margin: 0;
   padding: 1.5rem 0;
   border-bottom: 1px solid var(--line);
 }

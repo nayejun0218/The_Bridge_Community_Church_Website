@@ -1,50 +1,47 @@
-<header>
-  <nav>
-    <a href="/index.html" class="logo"><img src="/images/logo/logo.png" alt="더브릿지커뮤니티 교회 로고"></a>
-    
-    <!-- 햄버거 메뉴 버튼 (모바일용) -->
-    <div class="hamburger-menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-    
-    <!-- 모바일 메뉴 오버레이 -->
-    <div class="mobile-menu-overlay"></div>
-    
-    <ul class="nav-links">
-      <li class="dropdown">
-        <a href="#">교회/소개</a>
-        <ul class="dropdown-menu">
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/index.html" class="logo"><img src="/images/logo/logo.png" alt="더브릿지커뮤니티 교회" width="2048" height="417"></a>
+
+    <button type="button" class="menu-toggle" aria-label="메뉴" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span>
+    </button>
+
+    <!-- PC에서는 펼침 메뉴, 모바일에서는 전체 화면 메뉴 -->
+    <nav class="site-menu" id="site-menu" aria-label="전체 메뉴">
+      <div class="menu-group">
+        <button type="button">교회/소개</button>
+        <ul>
           <li><a href="/page/church-intro/pastor.html">담임목사 소개</a></li>
           <li><a href="/page/church-intro/faq.html">교회 소개</a></li>
           <li><a href="/page/church-intro/history.html">교회 역사</a></li>
           <li><a href="/page/church-intro/preview.html">교회 미리보기</a></li>
         </ul>
-      </li>
-      <li class="dropdown">
-        <a href="#">말씀/주보</a>
-        <ul class="dropdown-menu">
+      </div>
+      <div class="menu-group">
+        <button type="button">말씀/주보</button>
+        <ul>
           <li><a href="/page/sermon/sermon.html">설교 말씀</a></li>
           <li><a href="/page/sermon/bulletin.html">교회 주보</a></li>
         </ul>
-      </li>
-      <li class="dropdown">
-        <a href="#">예배/사역</a>
-        <ul class="dropdown-menu">
+      </div>
+      <div class="menu-group">
+        <button type="button">예배/사역</button>
+        <ul>
           <li><a href="/page/ministry/worship.html">예배 사역</a></li>
           <li><a href="/page/ministry/online.html">온라인 사역</a></li>
           <li><a href="/page/ministry/volunteer.html">선교지 사역</a></li>
         </ul>
-      </li>
-      <li class="dropdown">
-        <a href="#">안내/문의</a>
-        <ul class="dropdown-menu">
+      </div>
+      <div class="menu-group">
+        <button type="button">안내/문의</button>
+        <ul>
           <li><a href="/page/contact/contact.html">연락처 안내</a></li>
           <li><a href="/page/contact/location.html">오시는 길 안내</a></li>
           <li><a href="/page/contact/offering.html">온라인 헌금 안내</a></li>
         </ul>
-      </li>
-    </ul>
-  </nav>
-</header> 
+      </div>
+    </nav>
+
+    <a class="header-button" href="/page/contact/location.html">오시는 길</a>
+  </div>
+</header>

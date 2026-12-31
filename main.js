@@ -10,53 +10,42 @@ async function loadPartial(id, url) {
   target.innerHTML = await res.text();
 }
 
-// 모바일 메뉴 (768px 이하)
-function initMobileMenu() {
-  const hamburger = document.querySelector('.hamburger-menu');
-  const navLinks = document.querySelector('.nav-links');
-  const overlay = document.querySelector('.mobile-menu-overlay');
-  const dropdowns = document.querySelectorAll('.dropdown');
-  const isMobile = () => window.innerWidth <= 768;
+function initHeader() {
+  const header = document.querySelector('.site-header');
+  const toggle = header.querySelector('.menu-toggle');
+  const menu = header.querySelector('.site-menu');
 
-  function setMenuOpen(open) {
-    [hamburger, navLinks, overlay].forEach(el => el.classList.toggle('active', open));
-    document.body.style.overflow = open ? 'hidden' : '';
-    if (!open) dropdowns.forEach(dropdown => dropdown.classList.remove('active'));
+  // 지금 보고 있는 페이지 표시
+  for (const link of menu.querySelectorAll('a')) {
+    if (link.pathname !== location.pathname) continue;
+    link.setAttribute('aria-current', 'page');
+    link.closest('.menu-group').classList.add('is-current');
   }
 
-  hamburger.addEventListener('click', () => {
-    setMenuOpen(!navLinks.classList.contains('active'));
-  });
+  // 모바일 메뉴 (768px 이하)
+  function setMenuOpen(open) {
+    menu.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
 
-  // 메뉴 바깥(어두운 배경 포함)을 누르면 닫기
-  document.addEventListener('click', e => {
-    if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) setMenuOpen(false);
+  toggle.addEventListener('click', () => setMenuOpen(!menu.classList.contains('is-open')));
+  menu.addEventListener('click', e => {
+    if (e.target.closest('a')) setMenuOpen(false);
   });
-
-  dropdowns.forEach(dropdown => {
-    // 상위 메뉴: 누른 것만 펼치고 나머지는 접기
-    dropdown.querySelector('a').addEventListener('click', e => {
-      if (!isMobile()) return;
-      e.preventDefault();
-      dropdowns.forEach(other => {
-        other.classList.toggle('active', other === dropdown && !dropdown.classList.contains('active'));
-      });
-    });
-
-    // 하위 메뉴: 페이지로 이동하면서 메뉴 닫기
-    dropdown.querySelectorAll('.dropdown-menu a').forEach(link => {
-      link.addEventListener('click', () => {
-        if (isMobile()) setMenuOpen(false);
-      });
-    });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    setMenuOpen(false);
+    if (menu.contains(document.activeElement)) document.activeElement.blur(); // PC 펼침 메뉴도 닫기
   });
+  // 화면을 넓히면 모바일 메뉴 닫기
+  window.matchMedia('(min-width: 769px)').addEventListener('change', () => setMenuOpen(false));
+
+  // 스크롤하면 헤더에 그림자
+  const updateShadow = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
+  window.addEventListener('scroll', updateShadow, { passive: true });
+  updateShadow();
 }
 
-// 스크롤하면 헤더 그림자를 진하게
-window.addEventListener('scroll', () => {
-  const header = document.querySelector('header');
-  if (header) header.style.boxShadow = window.scrollY > 10 ? '0 2px 8px rgba(44,62,80,0.13)' : '';
-});
-
-loadPartial('header', '/header.html').then(initMobileMenu).catch(console.error);
+loadPartial('header', '/header.html').then(initHeader).catch(console.error);
 loadPartial('footer', '/footer.html').catch(console.error);
