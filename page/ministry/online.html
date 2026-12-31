@@ -7,116 +7,110 @@
   <title>온라인 사역</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/style/style.css?v=20261231a">
-  <link rel="stylesheet" href="/style/page.css?v=20261231a">
-  <link rel="stylesheet" href="/style/ministry.css?v=20261231a">
+  <link rel="stylesheet" href="/style/style.css?v=20261231zd">
+  <link rel="stylesheet" href="/style/info.css?v=20261231zd">
 </head>
 <body>
   <div id="header"></div>
-  <main class="preview-main">
-    <!-- 1. 타이틀/소개 -->
-    <section class="preview-hero">
-      <div class="preview-hero-text">
-        <h1>온라인 사역</h1>
-      </div>
-    </section>
+  <main>
+    <div class="page-head">
+      <h1>온라인 사역</h1>
+      <nav class="page-tabs" aria-label="예배/사역">
+        <a href="/page/ministry/worship.html">예배 사역</a>
+        <a href="/page/ministry/online.html" aria-current="page">온라인 사역</a>
+        <a href="/page/ministry/volunteer.html">선교지 사역</a>
+      </nav>
+    </div>
 
-    <!-- 2. 온라인에서 더 가까이 -->
-    <section class="preview-section">
-      <h2>온라인에서 더 가까이</h2>
-      <div class="ministry-cards">
-        <a href="https://www.youtube.com/@TheBridgeCommunity__Church/videos" target="_blank" class="online-card-link">
-          <div class="ministry-card online-card">
-            <div class="online-logo-title">
-              <img src="/images/logo/youtube-logo.png" alt="유튜브" class="online-logo">
-              <h3>YouTube 채널</h3>
-            </div>
-            <div class="card-text">
-              <p class="card-main">▶ 이번 주 설교 말씀 바로가기</p>
-              <p class="card-sub">매주 업데이트되는 설교 말씀과 특별 영상을 만나보세요</p>
-            </div>
+    <div class="info-page">
+      <!-- 최근 설교와 지난 설교는 sermons.json에서 자동으로 채운다 -->
+      <div class="info-hero">
+        <div class="info-inner lead-hero">
+          <div>
+            <p class="hero-label">가장 최근 설교</p>
+            <h2 class="hero-title" id="latest-title">이번 주 설교 말씀</h2>
+            <p class="hero-text" id="latest-info">매주 새로운 설교가 올라옵니다.</p>
           </div>
-        </a>
-        <a href="https://www.instagram.com/thebridgecommunity__church/" target="_blank" class="online-card-link">
-          <div class="ministry-card online-card">
-            <div class="online-logo-title">
-              <img src="/images/logo/instagram_logo.png" alt="인스타그램" class="online-logo">
-              <h3>Instagram</h3>
-            </div>
-            <div class="card-text">
-              <p class="card-main">❤️ 교회 일상/소식 보기</p>
-              <p class="card-sub">교회의 따뜻한 일상과 최신 소식을 실시간으로 확인하세요</p>
-            </div>
-          </div>
-        </a>
-        <a href="https://blog.naver.com/atomnkt" target="_blank" class="online-card-link">
-          <div class="ministry-card online-card">
-            <div class="online-logo-title">
-              <img src="/images/logo/naverblog_logo.png" alt="네이버 블로그" class="online-logo">
-              <h3>네이버 블로그</h3>
-            </div>
-            <div class="card-text">
-              <p class="card-main">✍️ 교회 소식 및 칼럼</p>
-              <p class="card-sub">목회자의 깊이 있는 설교와 교회 소식을 자세히 읽어보세요</p>
-            </div>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- 3. 온라인 사역 안내 -->
-    <section class="preview-section">
-      <h2>온라인 사역 참여 방법</h2>
-      <div class="preview-twocol">
-        <div class="preview-twocol-desc">
-          <h3>📱 구독 및 알림 설정</h3>
-          <p>YouTube 채널 구독과 Instagram 팔로우로 새로운 콘텐츠를 가장 먼저 만나보세요.</p><br>
-
-          <h3>💬 소통 참여</h3>
-          <p>댓글과 메시지를 통해 궁금한 점을 언제든 문의하고 소통할 수 있습니다.</p><br>
-
-          <h3>🔗 콘텐츠 나눔</h3>
-          <p>좋은 콘텐츠를 가족, 친구들과 함께 나누어 복음을 전하는 일에 동참하세요.</p><br>
-        </div>
-        <div class="preview-twocol-img">
-          <div class="welcome-box">
-            <h3>온라인으로 함께하기</h3>
-            <ul>
-              <li>🔔 YouTube 구독 및 알림 설정</li>
-              <li>❤️ Instagram 팔로우 및 좋아요</li>
-              <li>📖 네이버 블로그 이웃 추가</li>
-              <li>📤 콘텐츠 공유 및 전도</li>
-              <li>💬 댓글로 소통 참여</li>
-            </ul>
-            <div class="contact-info">
-              <p><strong>📧 온라인 문의:</strong> tbcc230709@naver.com</p>
-              <p><strong>⏰ 업데이트:</strong> 매주 정기 업로드</p>
-            </div>
-          </div>
+          <a href="https://www.youtube.com/@TheBridgeCommunity__Church/videos" target="_blank" rel="noopener" class="info-button" id="latest-link"><i class="fas fa-play" aria-hidden="true"></i>설교 보기</a>
         </div>
       </div>
-    </section>
 
-    <!-- 4. 온라인 예배 안내
-    <section class="preview-section">
-      <h2>온라인 예배 참여</h2>
-      <div class="ministry-cards">
-        <div class="ministry-card">
-          <h3>🎥 실시간 예배</h3>
-          <p class="card-main">매주 일요일 오전 11:00</p>
-          <p class="card-sub">YouTube 실시간 스트리밍</p>
-          <p class="card-sub">현장 예배와 동시에 온라인으로 참여 가능</p>
+      <div class="info-inner">
+        <div class="info-section" id="recent-section" hidden>
+          <h2>지난 주일 설교</h2>
+          <ul class="recent-sermons" id="recent-sermons"></ul>
         </div>
-        <div class="ministry-card">
-          <h3>📺 예배 다시보기</h3>
-          <p class="card-main">예배 후 언제든</p>
-          <p class="card-sub">YouTube 채널 업로드</p>
-          <p class="card-sub">놓친 예배나 은혜받은 말씀을 다시 들으실 수 있습니다</p>
+
+        <div class="info-section">
+          <h2>온라인에서도 만나요</h2>
+          <ul class="info-columns">
+            <li>
+              <a href="https://www.youtube.com/@TheBridgeCommunity__Church/videos" target="_blank" rel="noopener" class="channel with-icon">
+                <img src="/images/logo/youtube-logo.png" alt="" width="44" height="44">
+                <h3>유튜브<i class="fas fa-arrow-right" aria-hidden="true"></i></h3>
+                <p>설교 말씀과 특별 영상</p>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/thebridgecommunity__church/" target="_blank" rel="noopener" class="channel with-icon">
+                <img src="/images/logo/instagram_logo.png" alt="" width="44" height="44">
+                <h3>인스타그램<i class="fas fa-arrow-right" aria-hidden="true"></i></h3>
+                <p>교회의 일상과 최근 소식</p>
+              </a>
+            </li>
+            <li>
+              <a href="https://blog.naver.com/atomnkt" target="_blank" rel="noopener" class="channel with-icon">
+                <img src="/images/logo/naverblog_logo.png" alt="" width="44" height="44">
+                <h3>네이버 블로그<i class="fas fa-arrow-right" aria-hidden="true"></i></h3>
+                <p>목회자의 칼럼과 교회 소식</p>
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
-    </section> -->
+    </div>
   </main>
   <div id="footer"></div>
-  <script src="/main.js?v=20261231a"></script>
+  <script src="/main.js?v=20261231zd"></script>
+  <script src="/js/sermon-title.js?v=20261231zd"></script>
+  <script>
+    function recentItem(sermon) {
+      const { name, passage } = parseTitle(sermon.title);
+      const link = document.createElement('a');
+      link.href = sermon.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+
+      for (const [tag, text] of [['span', sermon.date], ['strong', name], ['span', passage]]) {
+        const element = document.createElement(tag);
+        element.textContent = text;
+        link.append(element);
+      }
+
+      const item = document.createElement('li');
+      item.append(link);
+      return item;
+    }
+
+    // 주일예배 말씀 최신 네 편을 보여준다. 실패하면 유튜브 채널로 가는 기본 문구가 그대로 남는다
+    async function loadSermons() {
+      const res = await fetch('/sermons.json');
+      if (!res.ok) throw new Error(`설교 데이터 로드 실패: ${res.status}`);
+      const [latest, ...recent] = (await res.json()) // 최신순으로 정렬되어 있음
+        .filter(card => card.series === '주일예배 말씀')
+        .slice(0, 4);
+      if (!latest) return;
+
+      const { name, series, passage } = parseTitle(latest.title);
+      document.getElementById('latest-link').href = latest.url;
+      document.getElementById('latest-title').textContent = name;
+      document.getElementById('latest-info').textContent = [series, passage, latest.date].filter(Boolean).join(' · ');
+
+      document.getElementById('recent-sermons').append(...recent.map(recentItem));
+      document.getElementById('recent-section').hidden = recent.length === 0;
+    }
+
+    loadSermons().catch(console.error);
+  </script>
 </body>
 </html>

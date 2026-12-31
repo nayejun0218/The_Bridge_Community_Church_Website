@@ -1,3 +1,14 @@
+/* 홈페이지 테마 색: 남색 + 주황. 색을 바꿀 때는 여기만 고친다 */
+:root {
+  --navy: #222567;
+  --navy-light: #565ab1;
+  --orange: #f0a045; /* 아이콘·선·점에만 쓴다. 흰 바탕의 글자로는 흐리다 */
+  --orange-light: #ffc98a; /* 남색 바탕 위의 글자·버튼 */
+  --orange-soft: #ffd9a3; /* 버튼·강조 바탕. 글자는 남색 */
+  --cream: #fdf4e6; /* 넓은 바탕: 예배/사역 */
+  --sky: #f1f8fd; /* 넓은 바탕: 안내/문의 */
+}
+
 /* 전체 스타일 리셋 */
 * {
   margin: 0;
@@ -490,7 +501,7 @@ li {
 
 .bridge-social-card:hover {
   box-shadow: 0 6px 32px rgba(44,62,80,0.13);
-  background: #565ab1;
+  background: var(--navy-light);
   color: #ffffff;
   transform: translateY(-3px) scale(1.015);
 }
@@ -593,7 +604,7 @@ a[href^="mailto:"] {
 }
 
 .footer {
-  background: linear-gradient(135deg, #222567 0%, #2a2d7a 100%);
+  background: linear-gradient(135deg, var(--navy) 0%, #2a2d7a 100%);
   color: white;
   padding: 60px 0 20px;
   position: relative;
@@ -1015,5 +1026,88 @@ a[href^="mailto:"] {
 
   .denomination-logo {
     height: 25px;
+  }
+}
+
+/* ===== 하위 페이지 제목과 탭: 같은 메뉴의 페이지끼리 오간다 ===== */
+
+.page-head {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.5rem 24px 0;
+}
+
+.page-head h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--navy);
+}
+
+.page-tabs {
+  /* 위쪽 메뉴(nav) 스타일을 쓰지 않는다 */
+  justify-content: flex-start;
+  gap: 1.75rem;
+  max-width: none;
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  line-height: 1.6;
+  border-bottom: 1px solid #d5dcea;
+}
+
+.page-tabs a {
+  margin-bottom: -1px;
+  padding: 0.6rem 0;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #5a6878;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.page-tabs a:hover {
+  color: var(--navy);
+}
+
+.page-tabs a[aria-current] {
+  font-weight: 700;
+  color: var(--navy);
+  border-bottom-color: var(--navy);
+}
+
+.page-tabs a:focus-visible {
+  outline: 2px solid var(--navy-light);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .page-head {
+    padding: 1.4rem 18px 0;
+  }
+
+  .page-head h1 {
+    font-size: 1.6rem;
+  }
+
+  .page-tabs {
+    margin: 0.6rem 0 1.1rem;
+    padding: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-tabs {
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .page-tabs {
+    gap: 0.8rem;
+  }
+
+  .page-tabs a {
+    font-size: 0.92rem;
   }
 }

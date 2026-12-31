@@ -20,7 +20,9 @@ npm run dev      # http://localhost:3000
 | `header.html`, `footer.html` | 모든 페이지가 `fetch`로 불러오는 공통 조각. 메뉴는 `header.html`에서 수정 |
 | `main.js` | 공통 JS: 헤더·푸터 로드, 모바일 메뉴, 스크롤 효과 |
 | `js/home.js` | 홈 전용: 배너, 설교·1분 말씀 슬라이더 |
-| `js/toggle-list.js` | 설교·주보 페이지의 펼치고 접는 목록 |
+| `js/location-map.js` | 오시는 길 지도. 네이버 지도 Client ID를 넣는 곳 |
+| `js/copy-account.js` | 온라인 헌금·선교지 사역의 계좌번호 복사 버튼 |
+| `js/sermon-title.js` | 설교 말씀·온라인 사역에서 유튜브 제목을 제목·시리즈·본문으로 나누는 함수 |
 | `page/church-intro/` | `pastor` 담임목사, `faq` 교회 소개(자주 묻는 질문), `history` 역사, `preview` 미리보기 |
 | `page/sermon/` | `sermon` 설교, `bulletin` 주보 |
 | `page/ministry/` | `worship` 예배, `online` 온라인 사역, `volunteer` 선교지 사역 |
@@ -31,12 +33,13 @@ npm run dev      # http://localhost:3000
 
 ### CSS
 
-- `style/style.css`: 전체 공통, 헤더, 푸터. 모든 페이지에서 사용
-- `style/page.css`: 하위 페이지 공통
+- `style/style.css`: 전체 공통, 헤더, 푸터, 하위 페이지 제목·탭(`.page-head`, `.page-tabs`). 모든 페이지에서 사용
+- 테마 색은 남색과 주황입니다. `style/style.css` 맨 위의 변수(`--navy`, `--navy-light`, `--orange`, `--orange-light`, `--orange-soft`, `--cream`, `--sky`)를 쓰고, 색상값을 직접 적지 않습니다.
+- `style/page.css`: 교회/소개 페이지 공통
 - `style/home.css`, `style/banner.css`, `style/home_sermon.css`: 홈 전용(본문, 배너, 슬라이더)
-- `style/sermon.css`: 설교 카드와 펼치는 목록. 홈·설교·주보에서 사용
-- `style/bulletin.css` 주보, `style/faq.css` 교회 소개, `style/ministry.css` 예배/사역 세 페이지
-- `history.html`, `contact.html`에는 파일 안에 `<style>`이 있습니다. 스타일이 적용되지 않으면 여기도 확인합니다.
+- `style/sermon.css`: 홈 슬라이더의 설교 카드
+- `style/faq.css` 교회 소개, `style/info.css` 예배/사역·안내/문의·말씀/주보 여덟 페이지, `style/archive.css` 말씀/주보 두 페이지
+- `history.html`에는 파일 안에 `<style>`이 있습니다. 스타일이 적용되지 않으면 여기도 확인합니다.
 - 같은 선택자가 여러 파일과 미디어 쿼리에 반복되므로, 수정 전에 `style/` 전체에서 검색합니다.
 
 ## 작업 규칙
@@ -60,7 +63,7 @@ npm run dev      # http://localhost:3000
 ## 여러 곳을 함께 고쳐야 하는 작업
 
 - **교회 정보 변경:** 전화번호, 주소, 계좌, 예배 시간이 여러 HTML에 반복됩니다. `git grep`으로 모두 찾아 함께 수정합니다.
-- **페이지 추가·이름 변경:** `header.html` 메뉴, `scripts/generate_sitemap.mjs`의 목록, `sitemap.xml`, 필요하면 `vercel.json`과 다른 페이지의 링크.
+- **페이지 추가·이름 변경:** `header.html` 메뉴, 같은 메뉴에 속한 모든 페이지의 탭(`.page-tabs`), `scripts/generate_sitemap.mjs`의 목록, `sitemap.xml`, 필요하면 `vercel.json`과 다른 페이지의 링크.
   `npm run generate-sitemap`은 `robots.txt`도 덮어쓰며, 사이트맵 주소가 `www` 없는 주소로 바뀌므로 diff를 확인합니다.
 - **설교 시리즈 추가:** 코드를 고치지 않습니다. `scripts/update_sermons.mjs`가 유튜브 채널의 재생목록을 읽어, 제목이 `[○○ 강해 시리즈]` 형식인 것을 자동으로 추가합니다. 홈 세 번째 배너는 가장 최신 강해로 자동으로 바뀝니다. 홈 슬라이더는 `[주일예배 말씀]` 재생목록의 최신 10편입니다.
   강해가 아닌 재생목록을 추가하려면 `scripts/update_sermons.mjs`와 `page/sermon/sermon.html`의 `OTHER_SERIES`를 함께 고칩니다.

@@ -50,12 +50,12 @@
   width: 100%;
   height: 100%;
   /* background: linear-gradient(135deg,
-   #222567 0%,
+   var(--navy) 0%,
    #94A2D4 25%,
    #BCC4F1 50%,
    #CED7FF 75%,
    #DAE1FF 100%); */
-  background: linear-gradient(135deg, #2a2d63 0%, #7175b5 25%, #94A2D4 50%, #565ab1 75%, #222567 100%);
+  background: linear-gradient(135deg, #2a2d63 0%, #7175b5 25%, #94A2D4 50%, var(--navy-light) 75%, var(--navy) 100%);
   opacity: 0.95;
 }
 
@@ -119,7 +119,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(45deg, #464991 0%, #565ab1 20%, #7175b5 40%, #94A2D4 60%, #6469ab 80%, #222567 100%);
+  background: linear-gradient(45deg, #464991 0%, var(--navy-light) 20%, #7175b5 40%, #94A2D4 60%, #6469ab 80%, var(--navy) 100%);
   opacity: 0.92;
 }
 
@@ -321,13 +321,13 @@
 }
 
 .hero-btn.primary {
-  background: linear-gradient(45deg, #565ab1, #222567);
+  background: linear-gradient(45deg, var(--navy-light), var(--navy));
   color: white;
   box-shadow: 0 5px 15px rgba(86,90,177,0.4);
 }
 
 .hero-btn.primary:hover {
-  background: linear-gradient(45deg, #222567, #565ab1);
+  background: linear-gradient(45deg, var(--navy), var(--navy-light));
   transform: translateY(-3px);
   box-shadow: 0 8px 25px rgba(34,37,103,0.6);
 }

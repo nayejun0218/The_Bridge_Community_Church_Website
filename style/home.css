@@ -88,7 +88,7 @@
   top: 0;
   bottom: 0;
   width: 4px;
-  background: linear-gradient(135deg, #565ab1 0%, #222567 100%);
+  background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy) 100%);
   border-radius: 2px;
 }
 
@@ -139,7 +139,7 @@
 
 .guide-card:hover {
   box-shadow: 0 6px 32px rgba(44,62,80,0.13);
-  background: #565ab1;
+  background: var(--navy-light);
   color: #ffffff;
   transform: translateY(-3px) scale(1.015);
 }

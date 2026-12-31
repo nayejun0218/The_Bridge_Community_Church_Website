@@ -17,77 +17,196 @@
   <meta property="og:image" content="https://tbcc.or.kr/images/preview/bridge_entrance.jpg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/style/style.css?v=20261231a">
-  <link rel="stylesheet" href="/style/page.css?v=20261231a">
-  <link rel="stylesheet" href="/style/sermon.css?v=20261231a">
+  <link rel="stylesheet" href="/style/style.css?v=20261231zd">
+  <link rel="stylesheet" href="/style/info.css?v=20261231zd">
+  <link rel="stylesheet" href="/style/archive.css?v=20261231zd">
 </head>
 <body>
   <div id="header"></div>
-  <main>
-    <section class="sermon">
-      <h2>설교말씀</h2>
-      <div id="sermon-lists">
-        <p>설교 목록을 불러오는 중...</p>
+  <main class="info-page">
+    <div class="page-head">
+      <h1>설교 말씀</h1>
+      <nav class="page-tabs" aria-label="말씀/주보">
+        <a href="/page/sermon/sermon.html" aria-current="page">설교 말씀</a>
+        <a href="/page/sermon/bulletin.html">교회 주보</a>
+      </nav>
+    </div>
+
+    <!-- 최신 설교. 불러오지 못하면 유튜브 채널로 가는 기본 문구가 남는다 -->
+    <div class="info-hero is-word">
+      <div class="info-inner word-hero">
+        <div>
+          <p class="hero-label">최신 설교</p>
+          <h2 class="hero-title word-title" id="latest-title">더브릿지커뮤니티교회 말씀</h2>
+          <p class="hero-text" id="latest-info">유튜브에서 설교 영상을 보실 수 있습니다.</p>
+          <a class="info-button" id="latest-link" href="https://www.youtube.com/@TheBridgeCommunity__Church/videos" target="_blank" rel="noopener"><i class="fas fa-play" aria-hidden="true"></i>말씀 보기</a>
+        </div>
+        <a class="sermon-image" id="latest-image" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" hidden><img alt=""><i class="fas fa-play"></i></a>
       </div>
-    </section>
+    </div>
+
+    <div class="info-inner">
+      <section class="info-section">
+        <div class="sermon-tools">
+          <div class="choices" id="series-choices" role="group" aria-label="설교 시리즈"></div>
+          <label class="sermon-search">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <input type="search" id="sermon-search" placeholder="제목이나 성경 본문 검색" aria-label="설교 검색">
+          </label>
+        </div>
+
+        <h2 class="archive-title" id="list-title" aria-live="polite"></h2>
+        <ul class="sermon-list" id="sermon-list"></ul>
+        <p class="archive-message" id="list-message">설교 목록을 불러오는 중...</p>
+        <button type="button" class="info-button is-light more-button" id="more-button" hidden>더 보기</button>
+      </section>
+    </div>
   </main>
   <div id="footer"></div>
-  <script src="/main.js?v=20261231a"></script>
-  <script src="/js/toggle-list.js?v=20261231a"></script>
+  <script src="/main.js?v=20261231zd"></script>
+  <script src="/js/sermon-title.js?v=20261231zd"></script>
   <script>
     // 강해가 아닌 시리즈. 강해 뒤에 이 순서로 보여준다 (주일예배 말씀은 강해와 겹쳐서 홈에만 보여준다)
-    const OTHER_SERIES = ['1분 말씀', '특별주일 설교'];
+    const OTHER_SERIES = ['특별주일 설교', '1분 말씀'];
+    const SHORTS = '1분 말씀';
+    const PAGE_SIZE = 12;
 
-    // 강해는 시작한 순서대로, 그 뒤에 나머지 시리즈. 새 강해는 데이터에 들어오면 자동으로 나온다
+    const listTitle = document.getElementById('list-title');
+    const list = document.getElementById('sermon-list');
+    const message = document.getElementById('list-message');
+    const choices = document.getElementById('series-choices');
+    const search = document.getElementById('sermon-search');
+    const moreButton = document.getElementById('more-button');
+
+    let shown = []; // 지금 고른 시리즈나 검색 결과
+
+    // 최신 강해부터, 그 뒤에 나머지 시리즈. 새 강해는 데이터에 들어오면 자동으로 나온다
     function seriesOf(sermons) {
-      const names = [...new Set(sermons.map(card => card.series).reverse())]; // 오래된 설교부터 훑어 시작한 순서
+      const names = [...new Set(sermons.map(card => card.series))]; // 최신순으로 정렬되어 있음
       const expository = names.filter(name => name.endsWith('강해'));
       return [...expository, ...OTHER_SERIES.filter(name => names.includes(name))];
     }
 
-    function sermonCardHTML(card, hoverText) {
-      return `
-        <a href="${card.url}" target="_blank" class="sermon-card-link">
-          <div class="sermon-card">
-            <div class="sermon-thumb-wrap">
-              <img class="sermon-thumb" src="${card.thumb}" alt="썸네일" loading="lazy">
-              <img class="youtube-logo" src="/images/logo/youtube-logo.png" alt="YouTube Logo">
-            </div>
-            <div class="sermon-info">
-              <div class="sermon-title">${card.title}</div>
-              <div class="sermon-date">${card.date}</div>
-            </div>
-            <span class="hover-text">${hoverText}</span>
-          </div>
-        </a>
-      `;
+    function add(parent, tag, text) {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      parent.append(element);
+      return element;
     }
 
-    const container = document.getElementById('sermon-lists');
+    function sermonItem(card) {
+      const { name, series, passage } = parseTitle(card.title);
+      const item = document.createElement('li');
+      const link = add(item, 'a', '');
+      link.href = card.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+
+      const image = add(link, 'span', '');
+      image.className = 'sermon-image';
+      if (card.series === SHORTS) {
+        // 쇼츠 썸네일은 대부분 검은 화면이라 재생 표시로 대신한다
+        image.classList.add('is-short');
+        add(image, 'i', '').className = 'fas fa-play';
+      } else {
+        const thumb = add(image, 'img', '');
+        thumb.loading = 'lazy';
+        thumb.alt = '';
+        thumb.src = card.thumb;
+      }
+
+      const text = add(link, 'div', '');
+      add(text, 'small', series || card.series);
+      add(text, 'h3', name);
+      add(text, 'p', [passage, card.date].filter(Boolean).join(' · '));
+      return item;
+    }
+
+    function showMore() {
+      const next = shown.slice(list.children.length, list.children.length + PAGE_SIZE);
+      list.append(...next.map(sermonItem));
+      moreButton.hidden = list.children.length >= shown.length;
+    }
+
+    function show(title, sermons) {
+      shown = sermons;
+      listTitle.textContent = `${title} `;
+      add(listTitle, 'span', `${sermons.length}편`);
+      message.textContent = '찾으시는 설교가 없습니다. 다른 낱말로 검색해 보세요.';
+      message.hidden = sermons.length > 0;
+      list.classList.toggle('is-shorts', sermons.length > 0 && sermons.every(card => card.series === SHORTS));
+      list.replaceChildren();
+      showMore();
+    }
+
+    function showLatest(latest) {
+      const { name, series, passage } = parseTitle(latest.title);
+      document.getElementById('latest-title').textContent = name;
+      document.getElementById('latest-info').textContent = [series, passage, latest.date].filter(Boolean).join(' · ');
+      document.getElementById('latest-link').href = latest.url;
+
+      const image = document.getElementById('latest-image');
+      const img = image.querySelector('img');
+      image.href = latest.url;
+      image.hidden = false;
+      img.src = latest.thumb;
+
+      // 큰 썸네일이 있으면 바꾼다. 없으면 유튜브가 120px짜리 빈 그림을 준다
+      const large = new Image();
+      large.onload = () => {
+        if (large.naturalWidth > 120) img.src = large.src;
+      };
+      large.src = latest.thumb.replace('hqdefault', 'maxresdefault');
+    }
 
     async function loadSermons() {
       const res = await fetch('/sermons.json');
       if (!res.ok) throw new Error(`설교 데이터 로드 실패: ${res.status}`);
       const sermons = await res.json();
-
       const series = seriesOf(sermons);
-      container.innerHTML = series.map(name => toggleListHTML(name, 'sermon-series-grid')).join('');
+      const searchable = sermons.filter(card => series.includes(card.series));
 
-      const grids = container.querySelectorAll('.sermon-series-grid');
-      const buttons = container.querySelectorAll('.toggle-btn');
-      series.forEach((name, i) => {
-        const hoverText = name === '1분 말씀' ? '쇼츠 바로가기' : '강해 바로가기';
-        grids[i].innerHTML = sermons
-          .filter(card => card.series === name)
-          .map(card => sermonCardHTML(card, hoverText))
-          .join('');
-        setupToggleList(grids[i], buttons[i]);
+      const latest = sermons.find(card => card.series === '주일예배 말씀');
+      if (latest) showLatest(latest);
+
+      function choose(name) {
+        search.value = '';
+        for (const button of choices.children) {
+          button.setAttribute('aria-pressed', button.textContent === name);
+        }
+        show(name, sermons.filter(card => card.series === name));
+      }
+
+      for (const name of series) {
+        const button = add(choices, 'button', name);
+        button.type = 'button';
+        button.addEventListener('click', () => choose(name));
+      }
+
+      search.addEventListener('input', () => {
+        const words = search.value.trim().normalize().toLowerCase().split(/\s+/);
+        if (!words[0]) {
+          choose(series[0]);
+          return;
+        }
+        for (const button of choices.children) button.setAttribute('aria-pressed', false);
+        show(`'${search.value.trim()}' 검색 결과`, searchable.filter(card => {
+          const text = `${card.title} ${card.series} ${card.date}`.normalize().toLowerCase();
+          return words.every(word => text.includes(word));
+        }));
       });
+
+      moreButton.addEventListener('click', () => {
+        const count = list.children.length;
+        showMore();
+        list.children[count].querySelector('a').focus({ preventScroll: true }); // 키보드로 이어서 볼 수 있게
+      });
+      choose(series[0]);
     }
 
     loadSermons().catch(error => {
       console.error(error);
-      container.innerHTML = '<p>설교 목록을 불러올 수 없습니다. 잠시 후 다시 시도해주세요.</p>';
+      message.textContent = '설교 목록을 불러올 수 없습니다. 잠시 후 다시 시도해주세요.';
     });
   </script>
 </body>

@@ -1,32 +1,3 @@
-.preview-hero {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 48px;
-  padding: 4rem 5%;
-}
-
-.preview-hero-text {
-  flex: 1;
-}
-
-.preview-hero-text h1 {
-  font-size: 2rem;
-  color: #222f3e;
-  text-align: center;
-  font-weight: 800;
-  letter-spacing: -1px;
-  margin-bottom: 2.5rem;
-}
-
-.preview-hero-text p {
-  font-size: 1.1rem;
-  color: #000000;
-  line-height: 1.7;
-  margin-bottom: 0;
-}
-
 .preview-section {
   max-width: 1200px;
   margin: 0 auto;
@@ -138,22 +109,8 @@
 
 /* 반응형 디자인 */
 @media (max-width: 1200px) {
-  .preview-hero {
-    gap: 40px;
-    padding: 3.5rem 3%;
-  }
-
   .preview-section {
     padding: 3.5rem 3%;
-  }
-
-  .preview-hero-text h1 {
-    font-size: 1.8rem;
-    margin-bottom: 2rem;
-  }
-
-  .preview-hero-text p {
-    font-size: 1rem;
   }
 
   .preview-section h2 {
@@ -191,22 +148,8 @@
 }
 
 @media (max-width: 1024px) {
-  .preview-hero {
-    gap: 32px;
-    padding: 3rem 3%;
-  }
-
   .preview-section {
     padding: 3rem 3%;
-  }
-
-  .preview-hero-text h1 {
-    font-size: 1.6rem;
-    margin-bottom: 1.8rem;
-  }
-
-  .preview-hero-text p {
-    font-size: 0.95rem;
   }
 
   .preview-section h2 {
@@ -244,25 +187,8 @@
 }
 
 @media (max-width: 900px) {
-  .preview-hero,
   .preview-section {
     padding: 3rem 5%;
-  }
-
-  .preview-hero {
-    flex-direction: column;
-    gap: 2rem;
-    text-align: center;
-  }
-
-  .preview-hero-text h1 {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .preview-hero-text p {
-    font-size: 0.9rem;
-    text-align: center;
   }
 
   .preview-section h2 {
@@ -315,21 +241,8 @@
 }
 
 @media (max-width: 768px) {
-  .preview-hero,
   .preview-section {
     padding: 2.5rem 4%;
-  }
-
-  .preview-hero {
-    gap: 1.5rem;
-  }
-
-  .preview-hero-text h1 {
-    margin-bottom: 1.2rem;
-  }
-
-  .preview-hero-text p {
-    font-size: 0.85rem;
   }
 
   .preview-section h2 {
@@ -378,28 +291,8 @@
 }
 
 @media (max-width: 600px) {
-  .preview-hero,
   .preview-section {
     padding: 2rem 5%;
-  }
-
-  .preview-hero {
-    gap: 1.2rem;
-  }
-
-  .preview-hero p {
-    font-size: 0.8rem !important;
-    text-align: left !important;
-  }
-
-  .preview-hero-text h1 {
-    font-size: 1.5rem !important;
-    margin-bottom: 0.7rem !important;
-    text-align: left !important;
-  }
-
-  .preview-hero-text p {
-    font-size: 0.8rem;
   }
 
   .preview-section h2 {
@@ -482,29 +375,11 @@
     margin-top: 0 !important;
     margin-bottom: 0.3em !important;
   }
-
-  .offering-quote {
-    font-size: 0.8rem !important;
-    padding: 0 0.2rem;
-  }
-
-  .offering-quote-author {
-    font-size: 0.7rem !important;
-  }
 }
 
 @media (max-width: 480px) {
-  .preview-hero,
   .preview-section {
     padding: 1.5rem 5%;
-  }
-
-  .preview-hero {
-    gap: 1rem;
-  }
-
-  .preview-hero-text p {
-    font-size: 0.75rem;
   }
 
   .preview-section h2 {
@@ -537,23 +412,6 @@
   }
 }
 
-.offering-quote {
-  text-align: center;
-  font-size: 1.2rem;
-  color: #8c8682;
-  font-style: italic;
-  margin: 3.5rem auto 2.5rem auto;
-  max-width: 900px;
-}
-
-.offering-quote-author {
-  display: inline-block;
-  margin-top: 1.2rem;
-  font-size: 0.8rem;
-  color: #6ca77a;
-  font-style: normal;
-}
-
 /* 목사님 약력 타임라인 스타일 */
 .career-timeline {
   position: relative;
@@ -568,7 +426,7 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(to bottom, #565ab1, #222567);
+  background: linear-gradient(to bottom, var(--navy-light), var(--navy));
 }
 
 .career-item {
@@ -585,14 +443,14 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #565ab1;
+  background: var(--navy-light);
   border: 3px solid #ffffff;
   box-shadow: 0 0 0 2px #296722;
 }
 
 .career-item.highlight::before {
-  background: #222567;
-  box-shadow: 0 0 0 2px #222567;
+  background: var(--navy);
+  box-shadow: 0 0 0 2px var(--navy);
   width: 16px;
   height: 16px;
   left: -10px;
@@ -607,7 +465,7 @@
 }
 
 .career-item.highlight .career-year {
-  color: #222567;
+  color: var(--navy);
   font-size: 1.2rem;
 }
 
@@ -657,33 +515,35 @@
   }
 }
 
-/* 헌금 안내 */
-.offering p {
-  color: inherit !important;
+/* 본문 너비를 위쪽 제목·탭(.page-head)과 맞춘다 */
+main > .preview-section,
+main > .faq-section {
+  max-width: 1080px;
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
-.preview-section .offering-guide {
-  margin-bottom: 2.5rem;
+main > .faq-section {
+  padding-top: 0;
 }
 
-.offering-cards {
-  grid-template-columns: 1fr;
-  max-width: 480px;
-  margin: 2.5rem auto 2rem auto;
-}
+@media (max-width: 768px) {
+  main > .preview-section,
+  main > .faq-section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
 
-.account-number {
-  color: inherit;
-  transition: color 0.3s ease;
-}
+  /* 소제목을 제목·탭과 같은 줄에 맞추고 탭 바로 아래 여백을 줄인다 */
+  main > .preview-section h2 {
+    padding-left: 0 !important;
+  }
 
-.bridge-social-card-link:hover .account-number {
-  color: #4CAF50 !important;
-}
+  .page-head + .preview-section {
+    padding-top: 0;
+  }
 
-/* 오시는 길: 지도 바로가기 */
-.map-cards {
-  grid-template-columns: repeat(2, 1fr);
-  max-width: 600px;
-  margin: 2.5rem auto 0 auto;
+  .page-head + .preview-section h2 {
+    margin-top: 0;
+  }
 }

@@ -1,4 +1,4 @@
-/* ===== 설교 카드 (홈·설교 페이지 공통) ===== */
+/* ===== 설교 카드 (홈) ===== */
 
 .sermon-card-link {
   display: block;
@@ -144,91 +144,11 @@
   opacity: 0;
 }
 
-/* ===== 펼치고 접는 목록 (설교·주보 페이지 공통) ===== */
-
-.sermon-section-title-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.sermon-series-grid + .sermon-section-title-wrap {
-  margin-top: 2.5rem;
-}
-
-.sermon-section-title {
-  margin: 2.2rem 0 1.2rem 0;
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: -1px;
-  color: #2c3e50;
-}
-
-.toggle-btn {
-  padding: 0 0.5rem;
-  font-size: 2rem;
-  line-height: 1;
-  color: #2c3e50;
-  background: none;
-  border: none;
-  outline: none;
-  cursor: pointer;
-  transition: color 0.2s;
-}
-
-.toggle-arrow {
-  display: inline-block;
-  transition: transform 0.3s;
-}
-
-.toggle-btn.open .toggle-arrow {
-  transform: rotate(180deg);
-}
-
-.section-divider {
-  width: 100%;
-  height: 0;
-  margin: 0 0 2.2rem 0;
-  border: none;
-  border-top: 2px solid #e3e8ee;
-}
-
-.sermon-series-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2.2rem;
-  margin-bottom: 1.5rem;
-  overflow: hidden;
-  transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1);
-}
-
 /* ===== 반응형 ===== */
-
-@media (max-width: 1200px) {
-  .sermon-section-title {
-    font-size: 1.8rem;
-    margin: 2rem 0 1rem 0;
-  }
-
-  .sermon-series-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-  }
-}
 
 @media (max-width: 1024px) {
   .sermon-card-link {
     max-width: 260px;
-  }
-
-  .sermon-section-title {
-    font-size: 1.6rem;
-    margin: 1.8rem 0 1rem 0;
-  }
-
-  .sermon-series-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.8rem;
   }
 }
 
@@ -257,14 +177,5 @@
   .sermon-card .hover-text {
     min-height: 30px;
     font-size: 0.7rem;
-  }
-
-  .sermon-section-title {
-    font-size: 1.2rem;
-    margin: 0.8rem 0 0.5rem 0;
-  }
-
-  .sermon-series-grid {
-    gap: 1.5rem;
   }
 }

@@ -1,0 +1,513 @@
+/* ===== 말씀/주보 두 페이지 (공통 모양은 info.css) ===== */
+
+/* 하늘색에서 크림색으로 이어지는 바탕. 위쪽은 흰색으로 탭과 잇는다 */
+.info-hero.is-word {
+  background:
+    linear-gradient(#ffffff, rgba(255, 255, 255, 0)),
+    linear-gradient(90deg, var(--sky), var(--cream));
+}
+
+/* 왼쪽 글, 오른쪽 그림 */
+.word-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.info-page .word-title {
+  font-size: 2.3rem !important;
+  line-height: 1.35;
+}
+
+.word-hero .info-button {
+  margin-top: 1.5rem;
+}
+
+.word-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+}
+
+.info-button.is-light {
+  color: var(--navy);
+  background: var(--orange-soft);
+}
+
+.info-button.is-light:hover {
+  background: var(--orange-light);
+}
+
+/* 고르는 버튼 (설교 시리즈, 주보 연도) */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choices button {
+  min-height: 44px;
+  padding: 0 1rem;
+  font: inherit;
+  font-weight: 500;
+  color: var(--navy);
+  background: var(--sky);
+  border: 0;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.choices button:hover {
+  background: var(--orange-soft);
+}
+
+.choices button[aria-pressed="true"] {
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--navy);
+}
+
+.archive-message {
+  padding: 1.5rem 0;
+  color: var(--muted);
+}
+
+/* ----- 설교 말씀 ----- */
+
+.sermon-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--sky);
+  border-radius: 10px;
+}
+
+.sermon-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+a:hover > .sermon-image img,
+a.sermon-image:hover img {
+  transform: scale(1.04);
+}
+
+.word-hero .sermon-image {
+  border-radius: 14px;
+}
+
+/* 재생 표시 */
+.word-hero .sermon-image i {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  width: 60px;
+  height: 60px;
+  padding-left: 4px;
+  font-size: 1.4rem;
+  line-height: 60px;
+  text-align: center;
+  color: var(--navy);
+  background: var(--orange-light);
+  border-radius: 50%;
+}
+
+.sermon-tools {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.sermon-search {
+  position: relative;
+  flex: 0 0 230px;
+}
+
+.sermon-search i {
+  position: absolute;
+  top: 50%;
+  left: 0.2rem;
+  color: var(--orange);
+  transform: translateY(-50%);
+}
+
+.sermon-search input {
+  width: 100%;
+  height: 44px;
+  padding: 0 0.3rem 0 2rem;
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--navy);
+  border-radius: 0;
+}
+
+.sermon-search input::placeholder {
+  color: var(--muted);
+}
+
+.sermon-search input:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--orange);
+  box-shadow: 0 1px 0 var(--orange);
+}
+
+.info-page .archive-title {
+  margin: 2.25rem 0 1.25rem;
+}
+
+.archive-title span {
+  margin-left: 0.4rem;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.sermon-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 1.75rem;
+  list-style: none;
+}
+
+.sermon-list a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sermon-list .sermon-image {
+  margin-bottom: 0.9rem;
+}
+
+.sermon-list small {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy-light);
+}
+
+.sermon-list h3 {
+  overflow-wrap: anywhere;
+}
+
+.sermon-list a:hover h3 {
+  color: var(--navy-light);
+}
+
+.sermon-list p {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* 1분 말씀: 사진 대신 재생 표시 */
+.sermon-image.is-short {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, var(--sky), var(--cream));
+}
+
+.is-short i {
+  width: 44px;
+  height: 44px;
+  padding-left: 3px;
+  line-height: 44px;
+  text-align: center;
+  color: var(--navy);
+  background: var(--orange-soft);
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+a:hover .is-short i {
+  background: var(--orange);
+}
+
+/* 1분 말씀만 있을 때는 제목이 바로 읽히는 목록 */
+.sermon-list.is-shorts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3rem;
+}
+
+.is-shorts li {
+  border-top: 1px solid var(--line);
+}
+
+.is-shorts a {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 1rem;
+  align-items: center;
+  height: 100%;
+  padding: 1rem 0;
+}
+
+.is-shorts .sermon-image {
+  margin: 0;
+  aspect-ratio: auto;
+  background: none;
+  border-radius: 50%;
+}
+
+.is-shorts small {
+  display: none;
+}
+
+.more-button {
+  display: flex;
+  margin: 2.5rem auto 0;
+}
+
+.more-button[hidden] {
+  display: none;
+}
+
+/* ----- 교회 주보 ----- */
+
+/* 최신 주보 첫 장 */
+.bulletin-cover {
+  display: block;
+  justify-self: center;
+}
+
+.bulletin-cover img {
+  display: block;
+  max-width: 100%;
+  max-height: 340px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgba(34, 37, 103, 0.16);
+  transition: transform 0.3s;
+}
+
+.bulletin-cover:hover img {
+  transform: translateY(-4px);
+}
+
+/* 한 줄에 두 달씩 */
+.month-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 3rem;
+  margin-top: 1.5rem;
+}
+
+.month-list > div {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.month-list dt {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.month-list dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* 날짜는 보기, 화살표는 다운로드 */
+.bulletin-day {
+  display: flex;
+  overflow: hidden;
+  background: var(--sky);
+  border-radius: 10px;
+}
+
+.bulletin-day.is-special {
+  background: var(--orange-soft);
+}
+
+.bulletin-day a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 46px;
+  color: var(--navy);
+  text-decoration: none;
+  transition: color 0.2s, background 0.2s;
+}
+
+.bulletin-day a:first-child {
+  min-width: 3.6rem;
+  padding: 0 0.1rem 0 0.7rem;
+  font-weight: 700;
+}
+
+.bulletin-day a + a {
+  font-size: 0.9rem;
+  color: var(--navy-light);
+}
+
+.bulletin-day a:hover {
+  color: #ffffff;
+  background: var(--navy);
+}
+
+.info-page .bulletin-day a:focus-visible {
+  outline-offset: -3px;
+}
+
+.bulletin-guide {
+  padding-top: 1.25rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.bulletin-guide i {
+  margin: 0 0.15rem;
+  font-size: 0.9rem;
+  color: var(--navy-light);
+}
+
+/* ===== 반응형 ===== */
+
+@media (max-width: 900px) {
+  .word-hero {
+    gap: 2rem;
+  }
+
+  .info-page .word-title {
+    font-size: 1.9rem !important;
+  }
+
+  .sermon-tools {
+    flex-direction: column-reverse;
+  }
+
+  .sermon-search {
+    flex: none;
+    width: 100%;
+  }
+
+  .sermon-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .month-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 그림을 위로 */
+  .word-hero {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .word-hero > :last-child {
+    order: -1;
+  }
+
+  .info-page .word-title {
+    font-size: 1.6rem !important;
+  }
+
+  .word-hero .info-button {
+    margin-top: 1rem;
+  }
+
+  .word-hero .sermon-image i {
+    right: 0.8rem;
+    bottom: 0.8rem;
+    width: 48px;
+    height: 48px;
+    font-size: 1.1rem;
+    line-height: 48px;
+  }
+
+  .choices button {
+    padding: 0 0.95rem;
+  }
+
+  .info-page .archive-title {
+    margin: 1.75rem 0 0.5rem;
+  }
+
+  .bulletin-cover img {
+    max-height: 260px;
+  }
+
+  .month-list > div {
+    grid-template-columns: 3.3rem 1fr;
+  }
+
+  .month-list dt {
+    font-size: 1.15rem;
+  }
+
+  .month-list dd {
+    gap: 0.35rem;
+  }
+
+  .bulletin-day a,
+  .bulletin-day a:first-child {
+    min-width: 44px;
+  }
+
+  .bulletin-day a:first-child {
+    padding: 0 0 0 0.45rem;
+  }
+}
+
+@media (max-width: 600px) {
+  /* 사진은 왼쪽, 글은 오른쪽에 한 줄씩 */
+  .sermon-list,
+  .sermon-list.is-shorts {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .sermon-list li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .sermon-list a {
+    display: grid;
+    grid-template-columns: 8.2rem 1fr;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.9rem 0;
+  }
+
+  .sermon-list.is-shorts a {
+    grid-template-columns: 44px 1fr;
+  }
+
+  .sermon-list .sermon-image {
+    margin: 0;
+    border-radius: 8px;
+  }
+
+  .sermon-list h3 {
+    font-size: 1.02rem;
+    line-height: 1.4;
+  }
+
+  .sermon-list small,
+  .sermon-list p {
+    font-size: 0.85rem;
+  }
+
+  .more-button {
+    margin-top: 1.5rem;
+  }
+}

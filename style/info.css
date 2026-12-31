@@ -1,0 +1,688 @@
+/* ===== 예배/사역, 안내/문의, 말씀/주보 여덟 페이지 ===== */
+
+.info-page {
+  --ink: #2c3e50;
+  --muted: #5a6878;
+  --line: #e3e6ee;
+
+  line-height: 1.6;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+/* 제목·탭(.page-head)과 같은 너비 */
+.info-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.info-page h2,
+.info-page h3 {
+  margin: 0;
+  padding: 0 !important; /* 공통 모바일 h2 들여쓰기 해제 */
+  text-align: left;
+  color: var(--navy);
+}
+
+.info-page h2 {
+  font-size: 1.5rem !important;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.info-page h3 {
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+/* 맨 위 인사: 흰색에서 따뜻한 크림색으로 번지는 바탕 */
+.info-hero {
+  margin-top: -1.5rem; /* 탭 아래 선과 붙인다 */
+  padding: 3rem 0;
+  background: linear-gradient(#ffffff, var(--cream));
+}
+
+.info-page .hero-title {
+  font-size: 3rem !important;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.hero-label {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  color: var(--navy-light);
+}
+
+.hero-text {
+  margin-top: 0.9rem;
+  font-size: 1.1rem;
+}
+
+.info-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 50px;
+  padding: 0 1.6rem;
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--navy);
+  border: 0;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.info-button:hover {
+  background: var(--navy-light);
+}
+
+.info-page a:focus-visible,
+.info-page button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* 글자는 왼쪽, 버튼은 오른쪽 */
+.lead-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* 안내/문의는 하늘색, 예배/사역은 크림색으로 분위기를 나눈다 */
+.info-hero.is-sky {
+  background: linear-gradient(#ffffff, var(--sky));
+}
+
+.is-sky .hero-label {
+  color: var(--navy);
+}
+
+.info-section {
+  padding: 3rem 0;
+}
+
+.info-section + .info-section {
+  padding-top: 0;
+}
+
+.info-section > h2 {
+  margin-bottom: 1.25rem;
+}
+
+/* 가는 선으로만 나눈 칸 */
+.info-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+}
+
+.info-columns > * {
+  padding: 0 2rem;
+}
+
+.info-columns > :first-child {
+  padding-left: 0;
+}
+
+.info-columns > * + * {
+  border-left: 1px solid var(--line);
+}
+
+.info-columns p {
+  margin-top: 0.3rem;
+  color: var(--muted);
+}
+
+.info-columns i {
+  margin-bottom: 0.8rem;
+  font-size: 1.5rem;
+  color: var(--orange);
+}
+
+.info-columns.is-two {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ----- 예배 사역 ----- */
+
+.week-list {
+  list-style: none;
+}
+
+.week-list li {
+  display: grid;
+  grid-template-columns: 9rem 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.week-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.week-time {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.week-days {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.week-days span {
+  width: 36px;
+  height: 36px;
+  font-size: 0.95rem;
+  line-height: 36px;
+  text-align: center;
+  color: #a3abba;
+  border-radius: 50%;
+}
+
+.week-days .on {
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--orange-soft);
+}
+
+/* ----- 온라인 사역 ----- */
+
+.recent-sermons {
+  list-style: none;
+}
+
+.recent-sermons li + li {
+  border-top: 1px solid var(--line);
+}
+
+.recent-sermons a {
+  display: grid;
+  grid-template-columns: 7rem 1fr auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.85rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.recent-sermons strong {
+  font-size: 1.1rem;
+}
+
+.recent-sermons span {
+  color: var(--muted);
+}
+
+.recent-sermons a:hover strong {
+  color: var(--navy-light);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.channel {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.channel img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.7rem;
+  object-fit: contain;
+}
+
+.channel .fa-arrow-right {
+  margin: 0 0 0 0.4rem;
+  font-size: 0.9rem;
+  color: var(--navy-light);
+  transition: transform 0.2s;
+}
+
+.channel:hover h3 {
+  color: var(--navy-light);
+}
+
+.channel:hover .fa-arrow-right {
+  transform: translateX(4px);
+}
+
+/* ----- 선교지 사역 ----- */
+
+/* 세종 - 베트남 - 캄보디아를 잇는 다리 */
+.info-page .mission-title {
+  font-size: 1.9rem !important;
+}
+
+.mission-bridge {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2.5rem;
+  list-style: none;
+  text-align: center;
+}
+
+.mission-bridge li {
+  position: relative;
+  padding-top: 98px;
+}
+
+/* 점 */
+.mission-bridge li::before {
+  content: '';
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  box-sizing: border-box;
+  margin-left: -13px;
+  background: var(--navy);
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--orange);
+}
+
+/* 앞의 점과 잇는 아치 */
+.mission-bridge li + li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 50%;
+  width: 100%;
+  height: 71px;
+  border: 3px solid var(--orange);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.mission-bridge h3 {
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.mission-account {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--navy) !important;
+}
+
+.mission-account + p {
+  margin-top: 0;
+}
+
+.info-columns .info-button {
+  margin-top: 1rem;
+}
+
+.mission-story {
+  padding-bottom: 3rem;
+  color: var(--muted);
+}
+
+/* ----- 연락처 ----- */
+
+/* 공통 전화 링크 색보다 우선 */
+.info-button[href^="tel:"] {
+  color: #ffffff !important;
+}
+
+.info-columns .channel p {
+  overflow-wrap: anywhere;
+}
+
+/* ----- 오시는 길 ----- */
+
+.info-page .location-title {
+  font-size: 2.2rem !important;
+}
+
+.location-links {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.6rem;
+}
+
+/* 지도 로고가 잘 보이도록 바탕은 흰색 */
+.location-links .info-button {
+  color: var(--navy);
+  background: #ffffff;
+}
+
+.location-links .info-button:hover {
+  color: #ffffff;
+  background: var(--navy);
+}
+
+.location-links img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* 본문 너비에 맞춘 지도. 배경색은 지도를 불러오는 동안 보인다 */
+.location-map {
+  height: 340px;
+  margin-top: 2.5rem;
+  overflow: hidden;
+  background: var(--sky);
+  border-radius: 12px;
+}
+
+.location-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.info-columns a[href^="tel:"] {
+  color: var(--navy-light) !important;
+  text-decoration: underline 1px !important;
+  text-underline-offset: 0.2em;
+}
+
+/* ----- 온라인 헌금 ----- */
+
+/* 헌금 종류마다 한 칸: 위에는 종류, 아래에는 적을 이름 */
+.sender-names {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.sender-names > div {
+  padding: 0.25rem 1.75rem;
+  border-left: 1px solid var(--line);
+}
+
+.sender-names > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.sender-names dt {
+  color: var(--muted);
+}
+
+.sender-names i {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-size: 1.5rem;
+  color: var(--orange);
+}
+
+.sender-names dd {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--navy);
+}
+
+.sender-note {
+  margin-top: 1.25rem;
+  color: var(--muted);
+}
+
+.receipt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.receipt p {
+  color: var(--muted);
+}
+
+.text-link {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.text-link i {
+  margin-left: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--orange);
+  transition: transform 0.2s;
+}
+
+.text-link:hover i {
+  transform: translateX(4px);
+}
+
+.offering-verse {
+  padding-bottom: 3rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.8;
+  text-align: center;
+  color: var(--navy);
+}
+
+.offering-verse cite {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ===== 반응형 ===== */
+
+@media (max-width: 900px) {
+  .week-list li {
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+  }
+
+  .week-days {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .info-inner {
+    padding: 0 18px;
+  }
+
+  .info-page h2 {
+    font-size: 1.3rem !important;
+  }
+
+  .info-hero {
+    margin-top: -1.1rem;
+    padding: 2rem 0;
+  }
+
+  .info-page .hero-title {
+    font-size: 2rem !important;
+  }
+
+  .hero-text {
+    font-size: 1rem;
+  }
+
+  .lead-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .info-section {
+    padding: 2rem 0;
+  }
+
+  .info-section > h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .info-columns,
+  .info-columns.is-two {
+    grid-template-columns: 1fr;
+  }
+
+  .info-columns > * {
+    padding: 1.1rem 0;
+  }
+
+  .info-columns > :first-child {
+    padding-top: 0;
+  }
+
+  .info-columns > * + * {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  /* 아이콘을 왼쪽에 두어 길이를 줄인다 */
+  .info-columns .with-icon {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 0.9rem;
+    align-items: center;
+  }
+
+  .with-icon > i,
+  .with-icon > img {
+    grid-row: 1 / 3;
+    margin: 0;
+    text-align: center;
+  }
+
+  .info-columns .with-icon p {
+    margin-top: 0;
+  }
+
+  .recent-sermons a {
+    grid-template-columns: 1fr auto;
+    gap: 0 1rem;
+  }
+
+  .recent-sermons strong {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .recent-sermons span {
+    font-size: 0.95rem;
+  }
+
+  .info-page .mission-title {
+    font-size: 1.4rem !important;
+  }
+
+  .week-list h3,
+  .week-time {
+    font-size: 1.08rem;
+  }
+
+  .mission-bridge {
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .mission-bridge li {
+    padding-top: 78px;
+  }
+
+  .mission-bridge li::before {
+    top: 42px;
+  }
+
+  .mission-bridge li + li::after {
+    height: 51px;
+  }
+
+  .mission-bridge h3 {
+    font-size: 1.15rem;
+  }
+
+  .mission-account {
+    font-size: 1.3rem;
+  }
+
+  .mission-story {
+    padding-bottom: 2rem;
+  }
+
+  .info-page .location-title {
+    font-size: 1.4rem !important;
+  }
+
+  .location-links .info-button {
+    padding: 0 1.1rem;
+  }
+
+  .location-map {
+    height: 240px;
+    margin-top: 1.5rem;
+  }
+
+  /* 종류는 왼쪽, 적을 이름은 오른쪽에 한 줄씩 */
+  .sender-names {
+    grid-template-columns: 1fr;
+  }
+
+  .sender-names > div,
+  .sender-names > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 0;
+    border-left: 0;
+  }
+
+  .sender-names > div + div {
+    border-top: 1px solid var(--line);
+  }
+
+  .sender-names i {
+    display: inline-block;
+    width: 1.6rem;
+    margin: 0 0.8rem 0 0;
+    font-size: 1.2rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .sender-names dd {
+    font-size: 1.2rem;
+  }
+
+  .sender-note {
+    margin-top: 0.75rem;
+  }
+
+  .receipt {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .offering-verse {
+    padding-bottom: 2rem;
+    font-size: 1.08rem;
+  }
+}

@@ -6,78 +6,149 @@
   <title>주보 안내</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/style/style.css?v=20261231a">
-  <link rel="stylesheet" href="/style/page.css?v=20261231a">
-  <link rel="stylesheet" href="/style/sermon.css?v=20261231a">
-  <link rel="stylesheet" href="/style/bulletin.css?v=20261231a">
+  <link rel="stylesheet" href="/style/style.css?v=20261231zd">
+  <link rel="stylesheet" href="/style/info.css?v=20261231zd">
+  <link rel="stylesheet" href="/style/archive.css?v=20261231zd">
 </head>
 <body>
   <div id="header"></div>
-  <main>
-    <section class="bulletin">
-      <h2>교회 주보</h2>
-      <div class="bulletin-content">
-        <!-- 연도별 목록이 자동으로 여기에 생성됩니다 -->
-        <div id="bulletin-years">
-          <p>주보 데이터를 불러오는 중...</p>
-        </div>
+  <main class="info-page">
+    <div class="page-head">
+      <h1>교회 주보</h1>
+      <nav class="page-tabs" aria-label="말씀/주보">
+        <a href="/page/sermon/sermon.html">설교 말씀</a>
+        <a href="/page/sermon/bulletin.html" aria-current="page">교회 주보</a>
+      </nav>
+    </div>
 
-        <p class="bulletin-note">
-          💡 주간/월간 교회 주보를 PDF로 확인하실 수 있습니다. <br>
-          💡 주보가 보이지 않으시면 브라우저에서 PDF 뷰어를 활성화해주세요.
-        </p>
-      </div>
-    </section>
-  </main>
-  <div id="footer"></div>
-  <script src="/main.js?v=20261231a"></script>
-  <script src="/js/toggle-list.js?v=20261231a"></script>
-  <script>
-    function bulletinCardHTML(bulletin) {
-      return `
-        <div class="bulletin-card">
-          <div class="bulletin-date">${bulletin.date}</div>
-          <h3 class="bulletin-title">${bulletin.name}</h3>
-          <div class="bulletin-actions">
-            <a href="${bulletin.viewLink}" target="_blank" class="bulletin-btn view-btn">📖 보기</a>
-            <a href="${bulletin.downloadLink}" target="_blank" class="bulletin-btn download-btn">📥 다운로드</a>
+    <!-- 최신 주보 -->
+    <div class="info-hero is-word" id="latest" hidden>
+      <div class="info-inner word-hero">
+        <div>
+          <p class="hero-label">최신 주보</p>
+          <h2 class="hero-title word-title" id="latest-title"></h2>
+          <div class="word-buttons">
+            <a class="info-button" id="latest-view" target="_blank" rel="noopener"><i class="fas fa-book-open" aria-hidden="true"></i>주보 보기</a>
+            <a class="info-button is-light" id="latest-download" target="_blank" rel="noopener"><i class="fas fa-download" aria-hidden="true"></i>다운로드</a>
           </div>
         </div>
-      `;
+        <a class="bulletin-cover" id="latest-cover" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" hidden><img alt=""></a>
+      </div>
+    </div>
+
+    <div class="info-inner">
+      <section class="info-section">
+        <h2>연도별 주보</h2>
+        <!-- 연도와 달별 목록이 자동으로 여기에 생성됩니다 -->
+        <div class="choices" id="year-choices" role="group" aria-label="연도"></div>
+        <dl class="month-list" id="month-list"></dl>
+        <p class="archive-message" id="list-message">주보 데이터를 불러오는 중...</p>
+
+        <p class="bulletin-guide">
+          날짜를 누르면 주보가 PDF로 열리고, <i class="fas fa-download" aria-label="화살표"></i>를 누르면 내려받습니다.<br>
+          주보가 보이지 않으시면 브라우저에서 PDF 뷰어를 활성화해주세요.
+        </p>
+      </section>
+    </div>
+  </main>
+  <div id="footer"></div>
+  <script src="/main.js?v=20261231zd"></script>
+  <script>
+    const choices = document.getElementById('year-choices');
+    const monthList = document.getElementById('month-list');
+    const message = document.getElementById('list-message');
+
+    // 파일 이름에서 날짜와 '주보'를 뺀 나머지. "2026-12-25(성탄절).pdf" → "성탄절"
+    function occasionOf(bulletin) {
+      return bulletin.name
+        .replace(/\.pdf$/i, '')
+        .replace(/^\d{4}[-.]\d{1,2}[-.]\d{1,2}/, '')
+        .replace(/주보|[-_()]/g, ' ')
+        .trim();
+    }
+
+    function addLink(parent, href, label) {
+      const link = document.createElement('a');
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.setAttribute('aria-label', label);
+      parent.append(link);
+      return link;
+    }
+
+    function bulletinDay(bulletin) {
+      const [year, month, day] = bulletin.date.split('.').map(Number);
+      const occasion = occasionOf(bulletin);
+      const label = `${year}년 ${month}월 ${day}일 ${occasion} 주보`.replace('  ', ' ');
+
+      const box = document.createElement('div');
+      box.className = occasion ? 'bulletin-day is-special' : 'bulletin-day';
+      addLink(box, bulletin.viewLink, `${label} 보기`).textContent = `${day}일 ${occasion}`.trim();
+      addLink(box, bulletin.downloadLink, `${label} 다운로드`).innerHTML = '<i class="fas fa-download" aria-hidden="true"></i>';
+      return box;
+    }
+
+    function showLatest(bulletin) {
+      const [year, month, day] = bulletin.date.split('.').map(Number);
+      document.getElementById('latest-title').textContent = `${year}년 ${month}월 ${day}일 ${occasionOf(bulletin)}`.trim();
+      document.getElementById('latest-view').href = bulletin.viewLink;
+      document.getElementById('latest-download').href = bulletin.downloadLink;
+      document.getElementById('latest').hidden = false;
+
+      // 첫 장 미리보기. 구글 드라이브에서 받지 못하면 보여주지 않는다
+      const cover = document.getElementById('latest-cover');
+      const img = cover.querySelector('img');
+      cover.href = bulletin.viewLink;
+      img.onload = () => { cover.hidden = false; };
+      img.src = `https://drive.google.com/thumbnail?id=${bulletin.id}&sz=w1000`;
     }
 
     async function loadBulletins() {
-      const container = document.getElementById('bulletin-years');
       const res = await fetch('/bulletins.json');
       if (!res.ok) throw new Error(`주보 데이터 로드 실패: ${res.status}`);
       const bulletins = await res.json(); // 최신순으로 정렬되어 있음
 
       if (bulletins.length === 0) {
-        container.innerHTML = '<p>등록된 주보가 없습니다.</p>';
+        message.textContent = '등록된 주보가 없습니다.';
         return;
       }
+      message.hidden = true;
+      showLatest(bulletins[0]);
 
-      // "2026.02.15"의 앞 네 자리로 연도별로 묶는다
+      function chooseYear(year) {
+        for (const button of choices.children) {
+          button.setAttribute('aria-pressed', button.textContent === `${year}년`);
+        }
+
+        // "2026.02.15"의 앞 일곱 자리로 달마다 묶는다
+        const ofYear = bulletins.filter(bulletin => bulletin.date.startsWith(year));
+        const months = [...new Set(ofYear.map(bulletin => bulletin.date.slice(0, 7)))];
+        monthList.replaceChildren(...months.map(month => {
+          const row = document.createElement('div');
+          const name = document.createElement('dt');
+          const days = document.createElement('dd');
+          name.textContent = `${Number(month.slice(5))}월`;
+          days.append(...ofYear.filter(bulletin => bulletin.date.startsWith(month)).reverse().map(bulletinDay));
+          row.append(name, days);
+          return row;
+        }));
+      }
+
       const years = [...new Set(bulletins.map(bulletin => bulletin.date.slice(0, 4)))];
-      container.innerHTML = years
-        .map(year => `<div>${toggleListHTML(`${year}년 주보`, 'bulletin-grid')}</div>`)
-        .join('');
-
-      const grids = container.querySelectorAll('.bulletin-grid');
-      const buttons = container.querySelectorAll('.toggle-btn');
-      years.forEach((year, i) => {
-        grids[i].innerHTML = bulletins
-          .filter(bulletin => bulletin.date.startsWith(year))
-          .map(bulletinCardHTML)
-          .join('');
-        setupToggleList(grids[i], buttons[i]);
-      });
+      for (const year of years) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = `${year}년`;
+        button.addEventListener('click', () => chooseYear(year));
+        choices.append(button);
+      }
+      chooseYear(years[0]);
     }
 
     loadBulletins().catch(error => {
       console.error(error);
-      document.getElementById('bulletin-years').innerHTML =
-        '<p>주보 데이터를 불러올 수 없습니다. 잠시 후 다시 시도해주세요.</p>';
+      message.textContent = '주보 데이터를 불러올 수 없습니다. 잠시 후 다시 시도해주세요.';
     });
   </script>
 </body>

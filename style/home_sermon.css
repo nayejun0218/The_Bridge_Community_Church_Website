@@ -55,12 +55,12 @@
 
 /* "더 보러가기" 카드 */
 .bible-series-slider .more-card {
-  background: linear-gradient(135deg, #565ab1 0%, #222567 100%);
-  border: 2px solid #565ab1;
+  background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy) 100%);
+  border: 2px solid var(--navy-light);
 }
 
 .bible-series-slider .more-card:hover {
-  border-color: #565ab1;
+  border-color: var(--navy-light);
   transform: translateY(-3px) scale(1.02);
 }
 
@@ -139,7 +139,7 @@
 .slider-next:hover,
 .slider-prev-shorts:hover,
 .slider-next-shorts:hover {
-  background: #565ab1;
+  background: var(--navy-light);
   color: #fff;
   box-shadow: 0 4px 16px rgba(44,62,80,0.18);
   transform: scale(1.08);
