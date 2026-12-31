@@ -23,6 +23,8 @@ npm run dev      # http://localhost:3000
 | `js/location-map.js` | 오시는 길 지도. 네이버 지도 Client ID를 넣는 곳 |
 | `js/copy-account.js` | 온라인 헌금·선교지 사역의 계좌번호 복사 버튼 |
 | `js/sermon-title.js` | 홈·설교 말씀·온라인 사역 공통. 유튜브 제목을 제목·시리즈·본문으로 나누고, 설교 목록의 한 칸을 만드는 함수 |
+| `js/content.js` | 관리자 화면에서 고친 글·사진(`content/*.json`)을 페이지에 채움. 지금은 교회 미리보기만 사용 |
+| `content/`, `images/upload/` | 관리자 화면(Pages CMS)이 고치는 글과 사진. 고칠 수 있는 칸은 `.pages.yml`에서 정함 |
 | `page/church-intro/` | `pastor` 담임목사, `faq` 교회 소개(자주 묻는 질문), `history` 역사, `preview` 미리보기 |
 | `page/sermon/` | `sermon` 설교, `bulletin` 주보 |
 | `page/ministry/` | `worship` 예배, `online` 온라인 사역, `volunteer` 선교지 사역 |
@@ -36,7 +38,7 @@ npm run dev      # http://localhost:3000
 - `style/style.css`: 전체 공통, 헤더, 푸터, 하위 페이지 제목·탭(`.page-head`, `.page-tabs`). 모든 페이지에서 사용
 - 테마 색은 남색과 주황입니다. `style/style.css` 맨 위의 변수(`--navy`, `--navy-light`, `--orange`, `--orange-light`, `--orange-soft`, `--cream`, `--sky`)를 쓰고, 색상값을 직접 적지 않습니다. 홈에서는 넓은 면을 남색·하늘로 채우고, 주황은 아이콘·버튼 같은 포인트에만 씁니다.
 - `style/info.css`: 홈과 모든 하위 페이지 공통. 그 위에 `style/intro.css`는 교회/소개, `style/archive.css`는 말씀/주보와 홈(설교 목록), `style/home.css`는 홈에서만 사용
-- `images/intro/`: 교회/소개에 쓰는 화면용 사진(긴 변 1100~1300px). 원본은 `images/preview/`, `images/history/`, `images/pastor.jpg`
+- `images/intro/`: 교회/소개에 쓰는 화면용 사진(긴 변 1100~1300px). 원본은 `images/preview/`, `images/history/`, `images/pastor.jpg`. 교회 미리보기 사진만 `images/upload/`에 있음
 - 같은 선택자가 여러 파일과 미디어 쿼리에 반복되므로, 수정 전에 `style/` 전체에서 검색합니다.
 
 ## 작업 규칙
@@ -62,6 +64,7 @@ npm run dev      # http://localhost:3000
 - **교회 정보 변경:** 전화번호, 주소, 계좌, 예배 시간이 여러 HTML에 반복됩니다. `git grep`으로 모두 찾아 함께 수정합니다.
 - **페이지 추가·이름 변경:** `header.html` 메뉴, 같은 메뉴에 속한 모든 페이지의 탭(`.page-tabs`), `scripts/generate_sitemap.mjs`의 목록, `sitemap.xml`, 필요하면 `vercel.json`과 다른 페이지의 링크.
   `npm run generate-sitemap`은 `robots.txt`도 덮어쓰며, 사이트맵 주소가 `www` 없는 주소로 바뀌므로 diff를 확인합니다.
+- **관리자 화면에서 고칠 칸 추가:** `content/*.json`, `.pages.yml`, 페이지의 `data-title`·`data-text`·`data-photo`를 함께 고칩니다. `.pages.yml`에 없는 칸은 저장할 때 JSON에서 지워집니다. 올린 사진은 `.github/workflows/shrink-photos.yml`이 긴 변 1600px로 줄입니다.
 - **설교 시리즈 추가:** 코드를 고치지 않습니다. `scripts/update_sermons.mjs`가 유튜브 채널의 재생목록을 읽어, 제목이 `[○○ 강해 시리즈]` 형식인 것을 자동으로 추가합니다. 홈의 '성경 강해 시리즈' 안내는 가장 최신 강해로 자동으로 바뀝니다. 홈 첫 화면은 `[주일예배 말씀]` 재생목록의 최신 설교이고, '지난 주일예배 말씀'은 그다음 10편입니다.
   강해가 아닌 재생목록을 추가하려면 `scripts/update_sermons.mjs`와 `page/sermon/sermon.html`의 `OTHER_SERIES`를 함께 고칩니다.
 - **주보 추가:** 코드를 고치지 않습니다. 구글 드라이브 주보 폴더(하위 폴더 포함)에 `2027-01-03-주보.pdf`처럼 날짜로 시작하는 PDF를 올리면, 주보 페이지에 그 연도 목록이 자동으로 생깁니다.

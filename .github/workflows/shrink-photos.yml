@@ -1,0 +1,45 @@
+name: Shrink uploaded photos
+
+# 관리자 화면에서 올린 휴대폰 사진을 화면에 맞는 크기로 줄인다
+on:
+  push:
+    paths:
+      - 'images/upload/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shrink-photos-${{ github.ref }}
+
+jobs:
+  shrink:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Install ImageMagick
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+
+      # 긴 쪽이 1600px보다 큰 사진만 줄인다. 사진 방향을 바로잡고, 촬영 위치 같은 정보는 지운다(색상 정보는 남김)
+      - name: Shrink photos
+        run: |
+          find images/upload -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0 |
+          while IFS= read -r -d '' photo; do
+            long=$(identify -format '%[fx:max(w,h)]' "$photo") || { echo "::warning::읽을 수 없는 사진: $photo"; continue; }
+            if [ "$long" -gt 1600 ]; then
+              mogrify -auto-orient -resize '1600x1600>' -quality 82 +profile '!icc,*' "$photo"
+              echo "줄임: $photo (${long}px)"
+            fi
+          done
+
+      - name: Commit
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: 올린 사진 크기 줄임"
+          git pull --rebase
+          git push

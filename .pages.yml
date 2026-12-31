@@ -1,0 +1,85 @@
+# 관리자 화면(Pages CMS, https://app.pagescms.org) 설정: 고칠 수 있는 글과 사진 칸
+media:
+  - name: photos
+    label: 사진 보관함
+    input: images/upload
+    output: /images/upload
+    # HEIC는 크롬에서 보이지 않아 받지 않는다. 아이폰은 올릴 때 JPG로 바꿔 준다
+    extensions: [jpg, jpeg, png, webp]
+    # 이미지는 1년 캐시되므로 새 사진은 항상 새 이름으로 저장한다
+    rename: random
+    maxsize: 20MB
+
+settings:
+  commit:
+    identity: app # 저장소가 공개라서 고친 사람의 이름·이메일을 남기지 않는다
+    templates:
+      create: '관리자 화면에서 추가: {filename}'
+      update: '관리자 화면에서 수정: {filename}'
+      delete: '관리자 화면에서 삭제: {filename}'
+  site:
+    branches:
+      main:
+        url: https://www.tbcc.or.kr
+
+content:
+  - name: preview
+    label: 교회 미리보기
+    type: file
+    path: content/preview.json
+    operations: false
+    site:
+      path: /page/church-intro/preview.html
+    fields:
+      - name: entrance
+        label: 1. 입구
+        type: object
+        fields:
+          - { name: title, label: 제목, type: string, required: true, options: { maxlength: 40 } }
+          - name: text
+            label: 글
+            description: 빈 줄을 넣으면 문단이 나뉩니다.
+            type: text
+            required: true
+          - { name: photo1, label: 첫 번째 사진, type: image, required: true }
+          - { name: photo2, label: 두 번째 사진, type: image, required: true }
+      - name: words
+        label: 2. 말씀 액자
+        type: object
+        fields:
+          - { name: title, label: 제목, type: string, required: true, options: { maxlength: 40 } }
+          - name: text
+            label: 글
+            description: 빈 줄을 넣으면 문단이 나뉩니다.
+            type: text
+            required: true
+          - { name: photo1, label: 첫 번째 사진, type: image, required: true }
+          - { name: photo2, label: 두 번째 사진, type: image, required: true }
+      - name: hall
+        label: 3. 예배당
+        type: object
+        fields:
+          - { name: title, label: 제목, type: string, required: true, options: { maxlength: 40 } }
+          - name: text
+            label: 글
+            description: 빈 줄을 넣으면 문단이 나뉩니다.
+            type: text
+            required: true
+          - { name: photo1, label: 첫 번째 사진, type: image, required: true }
+          - { name: photo2, label: 두 번째 사진, type: image, required: true }
+      - name: fellowship
+        label: 4. 교제 공간
+        type: object
+        fields:
+          - { name: title, label: 제목, type: string, required: true, options: { maxlength: 40 } }
+          - name: text
+            label: 글
+            description: 빈 줄을 넣으면 문단이 나뉩니다.
+            type: text
+            required: true
+          - { name: photo1, label: 사진, type: image, required: true }
+      - name: closing
+        label: 5. 마지막 인사말
+        type: object
+        fields:
+          - { name: text, label: 글, type: text, required: true }

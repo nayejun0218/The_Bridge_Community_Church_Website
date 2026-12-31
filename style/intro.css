@@ -350,6 +350,12 @@
   margin-bottom: 0.8rem;
 }
 
+/* 관리자 화면에서 고친 내용을 불러오지 못했을 때 */
+.content-error {
+  padding: 2rem 24px;
+  text-align: center;
+}
+
 /* ===== 반응형 ===== */
 
 @media (max-width: 900px) {
