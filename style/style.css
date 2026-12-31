@@ -685,6 +685,20 @@ a[href^="mailto:"] {
   text-align: center;
 }
 
+/* 두 줄 주소: 아이콘을 첫 줄에 맞춤 */
+.footer-contact .footer-address {
+  align-items: flex-start;
+}
+
+.footer-contact .footer-address i {
+  line-height: inherit;
+}
+
+/* 줄이 바뀔 때 건물 이름이 중간에서 나뉘지 않게 함 */
+.address-building {
+  white-space: nowrap;
+}
+
 /* 위 줄의 아이콘(20px) + gap(10px) 만큼 들여쓰기 */
 .footer-contact .bank-holder {
   padding-left: 30px;
