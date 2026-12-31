@@ -1,0 +1,480 @@
+/* ===== 교회/소개 네 페이지 (공통 모양은 info.css) ===== */
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto; /* HTML의 height 대신 비율을 따른다 */
+  object-fit: cover;
+  background: var(--sky);
+  border-radius: 14px;
+}
+
+.reading p {
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+.reading p + p {
+  margin-top: 1.2rem;
+}
+
+/* 소제목은 왼쪽, 내용은 오른쪽 */
+.side-title {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: 2rem 3rem;
+  align-items: start;
+}
+
+/* ----- 담임목사 ----- */
+
+.pastor-hero {
+  grid-template-columns: 1fr 22rem;
+}
+
+.pastor-hero .photo {
+  aspect-ratio: 6 / 7;
+}
+
+.pastor-name small {
+  margin-right: 0.3rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.letter-sign {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.career > div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1rem;
+  padding: 0.95rem 0;
+}
+
+.career > div:first-child {
+  padding-top: 0.2rem;
+}
+
+.career > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.career dt {
+  color: var(--muted);
+}
+
+.career dd {
+  font-size: 1.08rem;
+  font-weight: 500;
+}
+
+/* 더브릿지커뮤니티교회에서의 걸음 */
+.career .is-now dt,
+.career .is-now dd {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.career .is-now dt::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 0.6rem;
+  vertical-align: 0.1em;
+  background: var(--orange);
+  border-radius: 50%;
+}
+
+/* ----- 교회 소개 ----- */
+
+.vision-hero {
+  padding-top: 1rem;
+  padding-bottom: 1.5rem;
+  text-align: center;
+}
+
+.info-page .vision-hero h2 {
+  text-align: center;
+}
+
+.vision-hero .hero-text {
+  max-width: 38rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.four-bridges {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.four-bridges > * {
+  padding: 0 1.5rem;
+}
+
+.question-list {
+  margin-top: 1.5rem;
+}
+
+.question-list details {
+  border-top: 1px solid var(--line);
+}
+
+.question-list details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.question-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.15rem 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--navy);
+  list-style: none;
+  cursor: pointer;
+}
+
+.question-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.question-list summary:hover {
+  color: var(--navy-light);
+}
+
+.info-page summary:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.question-list summary i {
+  flex-shrink: 0;
+  color: var(--orange);
+  transition: transform 0.25s;
+}
+
+.question-list [open] summary i {
+  transform: rotate(180deg);
+}
+
+.answer {
+  max-width: 46rem;
+  padding: 0 0 1.6rem;
+}
+
+.answer p {
+  line-height: 1.8;
+}
+
+.answer p + p {
+  margin-top: 0.8rem;
+}
+
+.answer h4 {
+  color: var(--navy);
+}
+
+.answer p + h4 {
+  margin-top: 1.1rem;
+}
+
+/* 고른 갈래만 보여준다 */
+.question-group[hidden] {
+  display: none;
+}
+
+/* 남은 문의나 초대 문구 */
+.intro-invite {
+  max-width: none;
+  margin: 1rem 0 0;
+  padding: 3rem 0;
+  text-align: center;
+  background: linear-gradient(90deg, var(--sky), var(--cream));
+}
+
+.info-page .intro-invite h2 {
+  margin-bottom: 0.4rem;
+  text-align: center;
+}
+
+.intro-invite p {
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+.intro-invite .word-buttons {
+  justify-content: center;
+  margin-top: 1.4rem;
+}
+
+/* ----- 교회 역사 ----- */
+
+/* 네 번의 걸음을 잇는 다리 (모양은 info.css의 .mission-bridge) */
+.history-bridge {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 0;
+}
+
+.history-bridge a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.history-bridge strong {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: var(--navy);
+}
+
+.history-bridge a:hover strong {
+  color: var(--navy-light);
+}
+
+.history-step {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3rem;
+  align-items: start;
+  padding: 3.5rem 0;
+  scroll-margin-top: 80px; /* 고정된 위쪽 메뉴에 가리지 않게 */
+}
+
+.history-step + .history-step {
+  border-top: 1px solid var(--line);
+}
+
+.history-step.is-text {
+  display: block;
+}
+
+.history-step .info-button {
+  margin-top: 1.2rem;
+}
+
+.history-photos {
+  display: grid;
+  gap: 1rem;
+}
+
+.history-photos .photo {
+  aspect-ratio: 4 / 3;
+}
+
+.step-date {
+  font-weight: 700;
+  color: var(--navy-light);
+}
+
+.history-step h2 {
+  margin-bottom: 1rem;
+}
+
+.history-step .reading p {
+  font-size: 1.03rem;
+}
+
+.history-step .channel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 0;
+}
+
+.history-channels {
+  list-style: none;
+}
+
+.history-channels li + li {
+  border-top: 1px solid var(--line);
+}
+
+.history-channels .channel img {
+  margin: 0;
+}
+
+/* ----- 미리보기 ----- */
+
+.garden-hero {
+  grid-template-columns: 1fr 1.25fr;
+}
+
+.photo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.photo-pair .photo {
+  aspect-ratio: 4 / 3;
+}
+
+.garden-hero .photo {
+  aspect-ratio: 3 / 4;
+}
+
+.preview-block {
+  padding: 3.5rem 0;
+}
+
+.preview-block + .preview-block {
+  padding-top: 0;
+}
+
+.preview-block .side-title {
+  grid-template-columns: 20rem 1fr;
+  margin-top: 1.5rem;
+}
+
+/* 사진이 한 장일 때는 글과 나란히 */
+.preview-single {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.preview-single .photo {
+  aspect-ratio: 4 / 3;
+}
+
+.preview-single h2 {
+  margin-bottom: 0.8rem;
+}
+
+/* ===== 반응형 ===== */
+
+@media (max-width: 900px) {
+  .side-title,
+  .preview-block .side-title {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .pastor-hero {
+    grid-template-columns: 1fr 16rem;
+  }
+
+  .history-step {
+    gap: 2rem;
+  }
+
+  .preview-single {
+    gap: 2rem;
+  }
+
+  .four-bridges {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem 0;
+  }
+
+  .four-bridges > :nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .reading p,
+  .intro-invite p {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .word-hero.pastor-hero,
+  .word-hero.garden-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .pastor-hero .photo {
+    aspect-ratio: 1;
+    object-position: 50% 30%;
+  }
+
+  .vision-hero {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .career > div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .history-bridge li {
+    padding-right: 0.2rem;
+    padding-left: 0.2rem;
+  }
+
+  .history-bridge strong {
+    font-size: 0.95rem;
+    letter-spacing: -0.03em;
+  }
+
+  .history-bridge span {
+    display: block;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .history-step {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 2.25rem 0;
+  }
+
+  .history-photos {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .history-photos .photo,
+  .photo-pair .photo,
+  .preview-single .photo {
+    border-radius: 10px;
+  }
+
+  .history-step .reading p {
+    font-size: 1rem;
+  }
+
+  .photo-pair {
+    gap: 0.6rem;
+  }
+
+  .preview-block {
+    padding: 2.25rem 0;
+  }
+
+  .preview-single {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .question-list summary {
+    font-size: 1.03rem;
+  }
+
+  .intro-invite {
+    padding: 2.25rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-columns.four-bridges {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .info-columns.four-bridges > * {
+    padding: 0.9rem 0;
+  }
+}

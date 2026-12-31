@@ -35,11 +35,10 @@ npm run dev      # http://localhost:3000
 
 - `style/style.css`: 전체 공통, 헤더, 푸터, 하위 페이지 제목·탭(`.page-head`, `.page-tabs`). 모든 페이지에서 사용
 - 테마 색은 남색과 주황입니다. `style/style.css` 맨 위의 변수(`--navy`, `--navy-light`, `--orange`, `--orange-light`, `--orange-soft`, `--cream`, `--sky`)를 쓰고, 색상값을 직접 적지 않습니다.
-- `style/page.css`: 교회/소개 페이지 공통
 - `style/home.css`, `style/banner.css`, `style/home_sermon.css`: 홈 전용(본문, 배너, 슬라이더)
 - `style/sermon.css`: 홈 슬라이더의 설교 카드
-- `style/faq.css` 교회 소개, `style/info.css` 예배/사역·안내/문의·말씀/주보 여덟 페이지, `style/archive.css` 말씀/주보 두 페이지
-- `history.html`에는 파일 안에 `<style>`이 있습니다. 스타일이 적용되지 않으면 여기도 확인합니다.
+- `style/info.css`: 모든 하위 페이지 공통. 그 위에 `style/intro.css`는 교회/소개, `style/archive.css`는 말씀/주보에서만 사용
+- `images/intro/`: 교회/소개에 쓰는 화면용 사진(긴 변 1100~1300px). 원본은 `images/preview/`, `images/history/`, `images/pastor.jpg`
 - 같은 선택자가 여러 파일과 미디어 쿼리에 반복되므로, 수정 전에 `style/` 전체에서 검색합니다.
 
 ## 작업 규칙
