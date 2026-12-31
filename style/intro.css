@@ -218,8 +218,12 @@
 
 /* 네 번의 걸음을 잇는 다리 (모양은 info.css의 .mission-bridge) */
 .history-bridge {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 0;
+}
+
+/* 다섯 칸부터는 날짜가 겹치지 않게 칸을 넓힌다 */
+.history-bridge:has(li:nth-child(5)) {
+  grid-auto-columns: minmax(92px, 1fr);
 }
 
 .history-bridge a {
@@ -362,12 +366,6 @@
 .preview-block .photo-pair:has(.photo:only-child) + .side-title {
   display: block;
   margin-top: 0;
-}
-
-/* 관리자 화면에서 고친 내용을 불러오지 못했을 때 */
-.content-error {
-  padding: 2rem 24px;
-  text-align: center;
 }
 
 /* ===== 반응형 ===== */

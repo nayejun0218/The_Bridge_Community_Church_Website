@@ -9,6 +9,7 @@
     "dev": "node --watch server_simple.js",
     "update-sermons": "node scripts/update_sermons.mjs",
     "update-bulletins": "node scripts/update_bulletins.mjs",
+    "fill-content": "node scripts/fill_content.mjs",
     "generate-sitemap": "node scripts/generate_sitemap.mjs",
     "postbuild": "node scripts/generate_sitemap.mjs"
   },

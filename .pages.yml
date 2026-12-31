@@ -23,63 +23,356 @@ settings:
         url: https://www.tbcc.or.kr
 
 content:
-  - name: preview
-    label: 교회 미리보기
+  - name: church
+    label: 교회 기본 정보 (주소·전화·계좌)
     type: file
-    path: content/preview.json
+    path: content/church.json
     operations: false
     site:
-      path: /page/church-intro/preview.html
+      path: /index.html
     fields:
-      - name: entrance
-        label: 1. 입구
-        type: object
+      - { name: phone, label: 전화번호, description: '홈, 푸터, 연락처, 오시는 길에 함께 바뀝니다.', type: string, required: true, pattern: { regex: '^[0-9]{2,4}-[0-9]{3,4}-[0-9]{4}$', message: '042-000-0000처럼 적어 주세요.' } }
+      - { name: email, label: 이메일, type: string, required: true, pattern: { regex: '^[^@ ]+@[^@ ]+[.][^@ ]+$', message: 이메일 주소를 확인해 주세요. } }
+      - { name: street, label: 도로명 주소, description: 지도도 이 주소로 찾습니다. 층과 호수는 아래 칸에 적어 주세요., type: string, required: true, options: { maxlength: 60 } }
+      - { name: room, label: 호수 (선택), type: string, options: { maxlength: 20 } }
+      - { name: building, label: 건물 이름과 층 (선택), description: 괄호는 자동으로 붙습니다., type: string, options: { maxlength: 30 } }
+      - { name: sundayTime, label: 주일예배 시간, description: 홈과 예배 사역에 함께 바뀝니다., type: string, required: true, options: { maxlength: 20 } }
+      - { name: bank, label: 헌금 계좌 은행, type: string, required: true, options: { maxlength: 20 } }
+      - { name: account, label: 헌금 계좌번호, description: '푸터, 온라인 헌금, 선교지 사역, 복사 버튼에 함께 바뀝니다. 저장하기 전에 꼭 다시 확인해 주세요.', type: string, required: true, pattern: { regex: '^[0-9]+(-[0-9]+)*$', message: 숫자와 - 만 적어 주세요. } }
+      - { name: holder, label: 예금주, type: string, required: true, options: { maxlength: 30 } }
+  - name: intro
+    label: 교회/소개
+    type: group
+    items:
+      - name: pastor
+        label: 담임목사
+        type: file
+        path: content/pastor.json
+        operations: false
+        site:
+          path: /page/church-intro/pastor.html
         fields:
-          - { name: title, label: 제목, type: string, required: true, options: { maxlength: 40 } }
-          - name: text
-            label: 글
-            description: 빈 줄을 넣으면 문단이 나뉩니다.
-            type: text
+          - { name: name, label: 이름, type: string, required: true, options: { maxlength: 20 } }
+          - { name: welcome, label: 첫인사, type: text, required: true }
+          - { name: photo, label: 사진, description: 세로로 찍은 사진이 잘 어울립니다., type: image, required: true }
+          - { name: letter, label: 인사말, description: 빈 줄을 넣으면 문단이 나뉩니다., type: text, required: true }
+          - { name: sign, label: 인사말 끝 이름, type: string, required: true, options: { maxlength: 40 } }
+          - name: career
+            label: 약력
+            type: object
             required: true
-          - { name: photo1, label: 첫 번째 사진, type: image, required: true }
-          - { name: photo2, label: 두 번째 사진 (선택), description: 비우면 첫 번째 사진만 나옵니다., type: image }
-      - name: words
-        label: 2. 말씀 액자
-        type: object
+            list:
+              min: 1
+              max: 30
+              collapsible: { collapsed: true, summary: '{when} {what}' }
+            fields:
+              - { name: when, label: 기간, type: string, required: true, options: { maxlength: 40 } }
+              - { name: what, label: 내용, type: string, required: true, options: { maxlength: 80 } }
+              - { name: now, label: 굵게 강조, type: boolean }
+      - name: faq
+        label: 교회 소개
+        type: file
+        path: content/faq.json
+        operations: false
+        site:
+          path: /page/church-intro/faq.html
         fields:
-          - { name: title, label: 제목, type: string, required: true, options: { maxlength: 40 } }
-          - name: text
-            label: 글
-            description: 빈 줄을 넣으면 문단이 나뉩니다.
-            type: text
+          - name: vision
+            label: 1. 교회 비전
+            type: object
+            fields:
+              - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+              - { name: text, label: 글, type: text, required: true }
+          - name: axes
+            label: 2. 4가지 핵심축
+            type: object
+            fields:
+              - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+              - name: worship
+                label: 예배
+                type: object
+                fields:
+                  - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+                  - { name: text, label: 글, type: text, required: true }
+              - name: word
+                label: 말씀
+                type: object
+                fields:
+                  - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+                  - { name: text, label: 글, type: text, required: true }
+              - name: prayer
+                label: 기도
+                type: object
+                fields:
+                  - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+                  - { name: text, label: 글, type: text, required: true }
+              - name: serving
+                label: 섬김
+                type: object
+                fields:
+                  - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+                  - { name: text, label: 글, type: text, required: true }
+          - name: groups
+            label: 3. 자주 묻는 질문
+            type: object
             required: true
-          - { name: photo1, label: 첫 번째 사진, type: image, required: true }
-          - { name: photo2, label: 두 번째 사진 (선택), description: 비우면 첫 번째 사진만 나옵니다., type: image }
-      - name: hall
-        label: 3. 예배당
-        type: object
+            list:
+              min: 1
+              max: 12
+              collapsible: { collapsed: true, summary: '{index}. {name}' }
+            fields:
+              - { name: name, label: 갈래 이름, type: string, required: true, options: { maxlength: 20 } }
+              - name: questions
+                label: 질문
+                type: object
+                required: true
+                list:
+                  min: 1
+                  max: 20
+                  collapsible: { collapsed: true, summary: '{index}. {question}' }
+                fields:
+                  - { name: question, label: 질문, type: string, required: true, options: { maxlength: 120 } }
+                  - { name: answer, label: 답, description: '빈 줄을 넣으면 문단이 나뉩니다. 줄 맨 앞에 "# "을 쓰면 소제목이 됩니다.', type: text, required: true }
+          - name: invite
+            label: 4. 마지막 안내
+            type: object
+            fields:
+              - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+              - { name: text, label: 글, type: text, required: true }
+      - name: history
+        label: 교회 역사
+        type: file
+        path: content/history.json
+        operations: false
+        site:
+          path: /page/church-intro/history.html
         fields:
-          - { name: title, label: 제목, type: string, required: true, options: { maxlength: 40 } }
-          - name: text
-            label: 글
-            description: 빈 줄을 넣으면 문단이 나뉩니다.
-            type: text
+          - name: steps
+            label: 역사
+            type: object
             required: true
-          - { name: photo1, label: 첫 번째 사진, type: image, required: true }
-          - { name: photo2, label: 두 번째 사진 (선택), description: 비우면 첫 번째 사진만 나옵니다., type: image }
-      - name: fellowship
-        label: 4. 교제 공간
-        type: object
+            list:
+              min: 1
+              max: 8
+              collapsible: { collapsed: true, summary: '{date} {title}' }
+            fields:
+              - { name: date, label: 날짜, description: '2026.10.06처럼 적어 주세요.', type: string, required: true, pattern: { regex: '^[0-9]{4}[.][0-9]{2}[.][0-9]{2}$', message: '2026.10.06처럼 적어 주세요.' } }
+              - { name: title, label: 제목, type: string, required: true, options: { maxlength: 30 } }
+              - { name: text, label: 글, description: 빈 줄을 넣으면 문단이 나뉩니다., type: text, required: true }
+              - { name: photo1, label: 첫 번째 사진 (선택), type: image }
+              - { name: photo2, label: 두 번째 사진 (선택), type: image }
+              - name: extra
+                label: 함께 보일 것
+                description: 사진을 넣으면 온라인 채널 대신 사진이 나옵니다.
+                type: select
+                options:
+                  values:
+                    - { value: none, label: 없음 }
+                    - { value: channels, label: 온라인 채널 세 개 }
+                    - { value: directions, label: 오시는 길 버튼 }
+      - name: preview
+        label: 교회 미리보기
+        type: file
+        path: content/preview.json
+        operations: false
+        site:
+          path: /page/church-intro/preview.html
         fields:
-          - { name: title, label: 제목, type: string, required: true, options: { maxlength: 40 } }
-          - name: text
-            label: 글
-            description: 빈 줄을 넣으면 문단이 나뉩니다.
-            type: text
+          - name: entrance
+            label: 1. 입구
+            type: object
+            fields:
+              - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+              - { name: text, label: 글, description: 빈 줄을 넣으면 문단이 나뉩니다., type: text, required: true }
+              - { name: photo1, label: 첫 번째 사진, type: image, required: true }
+              - { name: photo2, label: 두 번째 사진 (선택), description: 비우면 첫 번째 사진만 나옵니다., type: image }
+          - name: words
+            label: 2. 말씀 액자
+            type: object
+            fields:
+              - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+              - { name: text, label: 글, description: 빈 줄을 넣으면 문단이 나뉩니다., type: text, required: true }
+              - { name: photo1, label: 첫 번째 사진, type: image, required: true }
+              - { name: photo2, label: 두 번째 사진 (선택), description: 비우면 첫 번째 사진만 나옵니다., type: image }
+          - name: hall
+            label: 3. 예배당
+            type: object
+            fields:
+              - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+              - { name: text, label: 글, description: 빈 줄을 넣으면 문단이 나뉩니다., type: text, required: true }
+              - { name: photo1, label: 첫 번째 사진, type: image, required: true }
+              - { name: photo2, label: 두 번째 사진 (선택), description: 비우면 첫 번째 사진만 나옵니다., type: image }
+          - name: fellowship
+            label: 4. 교제 공간
+            type: object
+            fields:
+              - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+              - { name: text, label: 글, description: 빈 줄을 넣으면 문단이 나뉩니다., type: text, required: true }
+              - { name: photo1, label: 사진, type: image, required: true }
+          - name: closing
+            label: 5. 마지막 인사말
+            type: object
+            fields:
+              - { name: text, label: 글, type: text, required: true }
+  - name: ministry
+    label: 예배/사역
+    type: group
+    items:
+      - name: worship
+        label: 예배 사역
+        type: file
+        path: content/worship.json
+        operations: false
+        site:
+          path: /page/ministry/worship.html
+        fields:
+          - { name: welcome, label: 주일 예배 안내, type: text, required: true }
+          - name: meetings
+            label: 그 밖의 예배와 기도
+            description: 주일 예배 시간은 '교회 기본 정보'에서 고칩니다.
+            type: object
             required: true
-          - { name: photo1, label: 사진, type: image, required: true }
-      - name: closing
-        label: 5. 마지막 인사말
-        type: object
+            list:
+              min: 1
+              max: 8
+              collapsible: { collapsed: true, summary: '{name} {when}' }
+            fields:
+              - { name: name, label: 이름, type: string, required: true, options: { maxlength: 30 } }
+              - name: days
+                label: 요일
+                type: select
+                required: true
+                options:
+                  multiple: true
+                  values: [일, 월, 화, 수, 목, 금, 토]
+              - { name: when, label: 시간, description: '화면에 나오는 글입니다. 예) 금요일 오후 9:00', type: string, required: true, options: { maxlength: 40 } }
+          - name: guide
+            label: 처음 오시나요?
+            type: object
+            fields:
+              - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+              - name: arrive
+                label: 1. 도착
+                type: object
+                fields:
+                  - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+                  - { name: text, label: 글, type: text, required: true }
+              - name: clothes
+                label: 2. 옷차림
+                type: object
+                fields:
+                  - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+                  - { name: text, label: 글, type: text, required: true }
+              - name: parking
+                label: 3. 주차
+                type: object
+                fields:
+                  - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+                  - { name: text, label: 글, type: text, required: true }
+      - name: online
+        label: 온라인 사역
+        type: file
+        path: content/online.json
+        operations: false
+        site:
+          path: /page/ministry/online.html
         fields:
-          - { name: text, label: 글, type: text, required: true }
+          - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+          - { name: youtube, label: 유튜브 설명, description: 교회 역사 페이지에도 함께 바뀝니다. 설교 목록은 유튜브에서 자동으로 가져옵니다., type: string, required: true, options: { maxlength: 60 } }
+          - { name: instagram, label: 인스타그램 설명, type: string, required: true, options: { maxlength: 60 } }
+          - { name: blog, label: 네이버 블로그 설명, type: string, required: true, options: { maxlength: 60 } }
+      - name: mission
+        label: 선교지 사역
+        type: file
+        path: content/mission.json
+        operations: false
+        site:
+          path: /page/ministry/volunteer.html
+        fields:
+          - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+          - name: places
+            label: 선교지
+            type: object
+            required: true
+            list:
+              min: 1
+              max: 6
+              collapsible: { collapsed: true, summary: '{place}' }
+            fields:
+              - { name: place, label: 지역, type: string, required: true, options: { maxlength: 20 } }
+              - { name: people, label: 이름, description: 공개된 화면에 나옵니다. 선교사님 이름은 지금처럼 가려서 적어 주세요., type: text, required: true }
+          - name: prayer
+            label: 기도로
+            type: object
+            fields:
+              - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+              - { name: text, label: 글, type: text, required: true }
+          - name: giving
+            label: 헌금으로
+            type: object
+            fields:
+              - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+              - { name: text, label: 글, type: text, required: true }
+          - { name: story, label: 마지막 글, type: text, required: true }
+  - name: guide
+    label: 안내/문의
+    type: group
+    items:
+      - name: contact
+        label: 연락처
+        type: file
+        path: content/contact.json
+        operations: false
+        site:
+          path: /page/contact/contact.html
+        fields:
+          - { name: phoneNote, label: 전화 안내, type: text, required: true }
+          - { name: emailNote, label: 이메일 안내, type: string, required: true, options: { maxlength: 80 } }
+          - { name: instagramNote, label: 인스타그램 안내, type: string, required: true, options: { maxlength: 80 } }
+      - name: location
+        label: 오시는 길
+        type: file
+        path: content/location.json
+        operations: false
+        site:
+          path: /page/contact/location.html
+        fields:
+          - { name: parking, label: 주차, type: string, required: true, options: { maxlength: 80 } }
+          - name: notice
+            label: 알림
+            type: object
+            fields:
+              - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+              - { name: text, label: 글, type: text, required: true }
+      - name: offering
+        label: 온라인 헌금
+        type: file
+        path: content/offering.json
+        operations: false
+        site:
+          path: /page/contact/offering.html
+        fields:
+          - name: senders
+            label: 보내는 분 적는 법
+            type: object
+            required: true
+            list:
+              min: 1
+              max: 8
+              collapsible: { collapsed: true, summary: '{kind} {example}' }
+            fields:
+              - { name: kind, label: 헌금 종류, type: string, required: true, options: { maxlength: 20 } }
+              - { name: example, label: 예시, type: string, required: true, options: { maxlength: 30 } }
+          - { name: senderNote, label: 적는 법 안내, type: text, required: true }
+          - name: receipt
+            label: 기부금 영수증
+            type: object
+            fields:
+              - { name: title, label: 제목, type: string, required: true, options: { maxlength: 60 } }
+              - { name: text, label: 글, type: text, required: true }
+          - name: verse
+            label: 성경 구절
+            type: object
+            fields:
+              - { name: text, label: 글, type: text, required: true }
+              - { name: reference, label: 출처, type: string, required: true, options: { maxlength: 30 } }

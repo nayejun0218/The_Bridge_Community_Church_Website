@@ -2,7 +2,7 @@
 const copyButton = document.querySelector('.copy-account');
 
 copyButton.addEventListener('click', async () => {
-  const accountNumber = '551-910004-61705';
+  const accountNumber = copyButton.dataset.account;
 
   try {
     await navigator.clipboard.writeText(accountNumber);

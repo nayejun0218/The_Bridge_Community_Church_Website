@@ -7,8 +7,8 @@
   <title>선교지 후원</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/style/style.css?v=20261231zp">
-  <link rel="stylesheet" href="/style/info.css?v=20261231zp">
+  <link rel="stylesheet" href="/style/style.css?v=20261231zq">
+  <link rel="stylesheet" href="/style/info.css?v=20261231zq">
 </head>
 <body>
   <div id="header"></div>
@@ -25,8 +25,9 @@
     <div class="info-page">
       <div class="info-hero">
         <div class="info-inner">
-          <h2 class="mission-title">기도와 후원으로 선교지와 이어집니다</h2>
+          <h2 class="mission-title" data-fill="mission.title">기도와 후원으로 선교지와 이어집니다</h2>
           <ol class="mission-bridge">
+            <!-- fill:missions -->
             <li>
               <h3>세종</h3>
               <p>더브릿지<wbr>커뮤니티교회</p>
@@ -39,6 +40,7 @@
               <h3>캄보디아</h3>
               <p>오○○ 선교사님</p>
             </li>
+            <!-- /fill -->
           </ol>
         </div>
       </div>
@@ -49,25 +51,25 @@
           <div class="info-columns is-two">
             <div>
               <i class="fas fa-praying-hands" aria-hidden="true"></i>
-              <h3>기도로</h3>
-              <p>선교사님들과 선교지를 위해 기도해 주세요. 기도도 소중한 후원입니다. 선교사님의 편지와 소식도 함께 나눕니다.</p>
+              <h3 data-fill="mission.prayer.title">기도로</h3>
+              <p data-fill="mission.prayer.text">선교사님들과 선교지를 위해 기도해 주세요. 기도도 소중한 후원입니다. 선교사님의 편지와 소식도 함께 나눕니다.</p>
             </div>
             <div>
               <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
-              <h3>헌금으로</h3>
-              <p class="mission-account">하나은행 551-910004-61705</p>
-              <p>예금주 더브릿지커뮤니티 교회</p>
-              <p>헌금 봉투에 ‘선교 후원’이라고 적어 주셔도 됩니다.</p>
-              <button type="button" class="info-button copy-account" aria-live="polite">계좌번호 복사</button>
+              <h3 data-fill="mission.giving.title">헌금으로</h3>
+              <p class="mission-account" data-fill="church.bankAccount">하나은행 551-910004-61705</p>
+              <p data-fill="church.holderLine">예금주 더브릿지커뮤니티 교회</p>
+              <p data-fill="mission.giving.text">헌금 봉투에 ‘선교 후원’이라고 적어 주셔도 됩니다.</p>
+              <button type="button" class="info-button copy-account" data-account="551-910004-61705" data-set="data-account:church.account" aria-live="polite">계좌번호 복사</button>
             </div>
           </div>
         </div>
-        <p class="mission-story">2023년 7월 9일 교인 하나 없이 시작한 때부터, 선교사님들을 먼저 후원해 왔습니다.</p>
+        <p class="mission-story" data-fill="mission.story">2023년 7월 9일 교인 하나 없이 시작한 때부터, 선교사님들을 먼저 후원해 왔습니다.</p>
       </div>
     </div>
   </main>
   <div id="footer"></div>
-  <script src="/main.js?v=20261231zp"></script>
-  <script src="/js/copy-account.js?v=20261231zp"></script>
+  <script src="/main.js?v=20261231zq"></script>
+  <script src="/js/copy-account.js?v=20261231zq"></script>
 </body>
 </html>

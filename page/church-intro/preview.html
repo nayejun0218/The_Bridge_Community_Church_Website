@@ -17,14 +17,13 @@
   <meta property="og:image" content="https://tbcc.or.kr/images/preview/bridge_entrance.jpg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/style/style.css?v=20261231zp">
-  <link rel="stylesheet" href="/style/info.css?v=20261231zp">
-  <link rel="stylesheet" href="/style/intro.css?v=20261231zp">
+  <link rel="stylesheet" href="/style/style.css?v=20261231zq">
+  <link rel="stylesheet" href="/style/info.css?v=20261231zq">
+  <link rel="stylesheet" href="/style/intro.css?v=20261231zq">
 </head>
 <body>
   <div id="header"></div>
-  <!-- 글과 사진은 content/preview.json에 있다. 관리자 화면(Pages CMS)에서 고친다 -->
-  <main class="info-page" data-content="/content/preview.json">
+  <main class="info-page">
     <div class="page-head">
       <h1>교회 미리보기</h1>
       <nav class="page-tabs" aria-label="교회/소개">
@@ -38,12 +37,16 @@
     <div class="info-hero is-word">
       <div class="info-inner word-hero garden-hero">
         <div class="reading">
-          <h2 class="hero-title word-title" data-title="entrance"></h2>
-          <div class="hero-text" data-text="entrance"></div>
+          <h2 class="hero-title word-title" data-fill="preview.entrance.title">푸릇푸릇한 정원이 반기는 입구</h2>
+          <!-- fill:paragraphs preview.entrance.text hero-text -->
+          <p class="hero-text">더브릿지커뮤니티교회에 오시면 가장 먼저 작은 정원이 여러분을 맞이합니다. 계절마다 사랑으로 가꾸는 공간이에요.</p>
+          <p class="hero-text">이곳을 찾는 모든 분들의 삶에도 하나님의 생명력이 가득하기를 소망하는 마음을 담아, 매일 물을 주고 잎을 닦으며 여러분을 기다리고 있습니다.</p>
+          <!-- /fill -->
         </div>
         <div class="photo-pair">
-          <img class="photo" data-photo="entrance.photo1" alt="" width="900" height="1200">
-          <img class="photo" data-photo="entrance.photo2" alt="" width="900" height="1200">
+          <!-- fill:photos preview.entrance eager -->
+          <img class="photo" src="/images/upload/garden1.jpg" alt="나무와 화분 사이로 보이는 교회 간판" width="900" height="1200">
+          <!-- /fill -->
         </div>
       </div>
     </div>
@@ -51,38 +54,57 @@
     <div class="info-inner">
       <section class="preview-block">
         <div class="photo-pair">
-          <img class="photo" data-photo="words.photo1" alt="" width="1300" height="975" loading="lazy">
-          <img class="photo" data-photo="words.photo2" alt="" width="1300" height="975" loading="lazy">
+          <!-- fill:photos preview.words -->
+          <img class="photo" src="/images/upload/word1.jpg" alt="벽에 걸린 말씀 액자들" width="1300" height="975" loading="lazy">
+          <img class="photo" src="/images/upload/word2.jpg" alt="계단 옆 벽의 말씀 액자들" width="1300" height="975" loading="lazy">
+          <!-- /fill -->
         </div>
         <div class="side-title">
-          <h2 data-title="words"></h2>
-          <div class="reading" data-text="words"></div>
+          <h2 data-fill="preview.words.title">말씀과 함께 걷는 길</h2>
+          <div class="reading">
+            <!-- fill:paragraphs preview.words.text -->
+            <p>예배당으로 내려오는 길목에는 어두울 수 있는 공간을 밝히는 말씀 액자들이 걸려있어요.</p>
+            <p>예배의 자리로 오는 모든 걸음이 하나님의 말씀 위에 굳건히 서기를 바라는 마음입니다.</p>
+            <!-- /fill -->
+          </div>
         </div>
       </section>
 
       <section class="preview-block">
         <div class="photo-pair">
-          <img class="photo" data-photo="hall.photo1" alt="" width="1300" height="975" loading="lazy">
-          <img class="photo" data-photo="hall.photo2" alt="" width="1300" height="975" loading="lazy">
+          <!-- fill:photos preview.hall -->
+          <img class="photo" src="/images/upload/hall1.jpg" alt="강대상과 앞쪽 의자가 보이는 예배당" width="1300" height="975" loading="lazy">
+          <img class="photo" src="/images/upload/hall2.jpg" alt="뒤쪽에서 바라본 예배당" width="1300" height="975" loading="lazy">
+          <!-- /fill -->
         </div>
         <div class="side-title">
-          <h2 data-title="hall"></h2>
-          <div class="reading" data-text="hall"></div>
+          <h2 data-fill="preview.hall.title">단정하고 따뜻한 예배당</h2>
+          <div class="reading">
+            <!-- fill:paragraphs preview.hall.text -->
+            <p>이곳이 저희 예배당이에요. 화려함보다는 오직 하나님께만 집중하는 단정하고 편안한 공간을 만들고 싶었어요.</p>
+            <p>말씀을 듣는 강대상, 마음을 다해 찬양하는 피아노, 뜨겁게 부르짖는 기도의 자리까지.</p>
+            <p>이 모든 공간에 하나님의 임재가 가득하기를, 이곳을 찾는 모든 분들이 참된 평안을 얻으시길 늘 기도합니다.</p>
+            <!-- /fill -->
+          </div>
         </div>
       </section>
 
       <section class="preview-block preview-single">
-        <img class="photo" data-photo="fellowship.photo1" alt="" width="1300" height="975" loading="lazy">
+        <!-- fill:photos preview.fellowship -->
+        <img class="photo" src="/images/upload/snack.jpg" alt="차와 간식이 놓인 테이블" width="1300" height="975" loading="lazy">
+        <!-- /fill -->
         <div class="reading">
-          <h2 data-title="fellowship"></h2>
-          <div data-text="fellowship"></div>
+          <h2 data-fill="preview.fellowship.title">따뜻한 교제의 공간</h2>
+          <!-- fill:paragraphs preview.fellowship.text -->
+          <p>예배 후에는 다과와 함께 교제의 시간이 이어집니다. 따뜻한 차 한 잔, 작은 간식, 그리고 나눔이 있는 공간에서 사랑을 경험해보세요.</p>
+          <!-- /fill -->
         </div>
       </section>
     </div>
 
     <section class="intro-invite">
       <div class="info-inner">
-        <div data-text="closing"></div>
+        <p data-fill="preview.closing.text">사진으로는 다 담을 수 없는 사랑과 따뜻함이 있는 곳이에요.<br>언제든 편안한 마음으로 문을 두드려주세요.<br>따뜻한 차 한 잔 내려놓고, 여러분의 이야기를 기다리고 있겠습니다. 😊</p>
         <div class="word-buttons">
           <a href="/page/contact/location.html" class="info-button">오시는 길</a>
           <a href="/page/ministry/worship.html" class="info-button is-light">예배 시간</a>
@@ -91,7 +113,6 @@
     </section>
   </main>
   <div id="footer"></div>
-  <script src="/main.js?v=20261231zp"></script>
-  <script src="/js/content.js?v=20261231zp"></script>
+  <script src="/main.js?v=20261231zq"></script>
 </body>
 </html>

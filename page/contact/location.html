@@ -7,19 +7,19 @@
   <title>찾아오시는 길</title>
 
   <!-- SEO 메타 태그 -->
-  <meta name="description" content="더브릿지커뮤니티교회 찾아오시는 길 안내입니다. 세종특별자치시 호려울로 19 402호 (스마트허브3 4층) 위치와 교통편, 주차 정보를 확인하실 수 있습니다.">
+  <meta name="description" data-set="content:church.locationDescription" content="더브릿지커뮤니티교회 찾아오시는 길 안내입니다. 세종특별자치시 호려울로 19 402호 (스마트허브3 4층) 위치와 교통편, 주차 정보를 확인하실 수 있습니다.">
   <meta name="keywords" content="교회 위치, 찾아오시는 길, 더브릿지커뮤니티교회, 세종시 호려울로, 교통편">
 
   <!-- Open Graph 메타 태그 -->
   <meta property="og:title" content="찾아오시는 길 - 더브릿지커뮤니티교회">
-  <meta property="og:description" content="세종특별자치시 호려울로 19 402호 (스마트허브3 4층) 위치와 교통편, 주차 정보를 확인하실 수 있습니다.">
+  <meta property="og:description" data-set="content:church.locationShare" content="세종특별자치시 호려울로 19 402호 (스마트허브3 4층) 위치와 교통편, 주차 정보를 확인하실 수 있습니다.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tbcc.or.kr/page/contact/location.html">
   <meta property="og:image" content="https://tbcc.or.kr/images/preview/bridge_entrance.jpg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/style/style.css?v=20261231zp">
-  <link rel="stylesheet" href="/style/info.css?v=20261231zp">
+  <link rel="stylesheet" href="/style/style.css?v=20261231zq">
+  <link rel="stylesheet" href="/style/info.css?v=20261231zq">
 </head>
 <body>
   <div id="header"></div>
@@ -38,34 +38,34 @@
         <div class="info-inner lead-hero">
           <div>
             <p class="hero-label">주소</p>
-            <h2 class="hero-title location-title">세종특별자치시 호려울로 19 402호 <span class="address-building">(스마트허브3 4층)</span></h2>
+            <h2 class="hero-title location-title"><span data-fill="church.address">세종특별자치시 호려울로 19 402호</span> <span class="address-building" data-fill="church.buildingNote">(스마트허브3 4층)</span></h2>
           </div>
           <div class="location-links">
-            <a href="https://map.naver.com/p/search/%EC%84%B8%EC%A2%85%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EC%8B%9C%20%ED%98%B8%EB%A0%A4%EC%9A%B8%EB%A1%9C%2019" target="_blank" rel="noopener" class="info-button"><img src="/images/logo/Naver_map.png" alt="" width="22" height="22">네이버 지도</a>
-            <a href="https://map.kakao.com/link/search/%EC%84%B8%EC%A2%85%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EC%8B%9C%20%ED%98%B8%EB%A0%A4%EC%9A%B8%EB%A1%9C%2019" target="_blank" rel="noopener" class="info-button"><img src="/images/logo/Kakao_map.png" alt="" width="22" height="22">카카오맵</a>
+            <a data-set="href:church.naverMap" href="https://map.naver.com/p/search/%EC%84%B8%EC%A2%85%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EC%8B%9C%20%ED%98%B8%EB%A0%A4%EC%9A%B8%EB%A1%9C%2019" target="_blank" rel="noopener" class="info-button"><img src="/images/logo/Naver_map.png" alt="" width="22" height="22">네이버 지도</a>
+            <a data-set="href:church.kakaoMap" href="https://map.kakao.com/link/search/%EC%84%B8%EC%A2%85%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EC%8B%9C%20%ED%98%B8%EB%A0%A4%EC%9A%B8%EB%A1%9C%2019" target="_blank" rel="noopener" class="info-button"><img src="/images/logo/Kakao_map.png" alt="" width="22" height="22">카카오맵</a>
           </div>
         </div>
       </div>
 
       <div class="info-inner">
-        <div class="location-map" id="location-map"></div>
+        <div class="location-map" id="location-map" data-address="세종특별자치시 호려울로 19" data-set="data-address:church.street"></div>
 
         <div class="info-section">
           <ul class="info-columns">
           <li class="with-icon">
             <i class="fas fa-parking" aria-hidden="true"></i>
             <h3>주차</h3>
-            <p>건물 지하 주차장 2시간 무료</p>
+            <p data-fill="location.parking">건물 지하 주차장 2시간 무료</p>
           </li>
           <li class="with-icon">
             <i class="fas fa-phone" aria-hidden="true"></i>
             <h3>전화</h3>
-            <p><a href="tel:042-364-5877">042-364-5877</a></p>
+            <p><a href="tel:042-364-5877" data-set="href:church.tel" data-fill="church.phone">042-364-5877</a></p>
           </li>
           <li class="with-icon">
             <i class="fas fa-truck-moving" aria-hidden="true"></i>
-            <h3>교회 이전</h3>
-            <p>2026년 10월 6일에 세종 아름동에서 이곳으로 이전했습니다.</p>
+            <h3 data-fill="location.notice.title">교회 이전</h3>
+            <p data-fill="location.notice.text">2026년 10월 6일에 세종 아름동에서 이곳으로 이전했습니다.</p>
           </li>
           </ul>
         </div>
@@ -73,7 +73,7 @@
     </div>
   </main>
   <div id="footer"></div>
-  <script src="/main.js?v=20261231zp"></script>
-  <script src="/js/location-map.js?v=20261231zp"></script>
+  <script src="/main.js?v=20261231zq"></script>
+  <script src="/js/location-map.js?v=20261231zq"></script>
 </body>
 </html>

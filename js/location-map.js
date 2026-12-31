@@ -3,14 +3,15 @@
 // 이 값은 등록한 주소(tbcc.or.kr)에서만 동작하는 공개용 값이다. Client Secret은 넣지 않는다.
 const NAVER_MAP_CLIENT_ID = '';
 
+const mapBox = document.getElementById('location-map');
+
+// 주소는 관리자 화면의 '교회 기본 정보'에서 온다. 교회를 옮기면 lat, lng도 함께 고친다
 const CHURCH = {
   name: '더브릿지커뮤니티교회',
-  address: '세종특별자치시 호려울로 19',
+  address: mapBox.dataset.address,
   lat: 36.4773617,
   lng: 127.2889044
 };
-
-const mapBox = document.getElementById('location-map');
 
 // 네이버 지도를 쓸 수 없을 때 빈칸 대신 보여 주는 지도
 function showGoogleMap() {

@@ -7,8 +7,8 @@
   <title>온라인 사역</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/style/style.css?v=20261231zp">
-  <link rel="stylesheet" href="/style/info.css?v=20261231zp">
+  <link rel="stylesheet" href="/style/style.css?v=20261231zq">
+  <link rel="stylesheet" href="/style/info.css?v=20261231zq">
 </head>
 <body>
   <div id="header"></div>
@@ -42,27 +42,27 @@
         </div>
 
         <div class="info-section">
-          <h2>온라인에서도 만나요</h2>
+          <h2 data-fill="online.title">온라인에서도 만나요</h2>
           <ul class="info-columns">
             <li>
               <a href="https://www.youtube.com/@TheBridgeCommunity__Church/videos" target="_blank" rel="noopener" class="channel with-icon">
                 <img src="/images/logo/youtube-logo.png" alt="" width="44" height="44">
                 <h3>유튜브<i class="fas fa-arrow-right" aria-hidden="true"></i></h3>
-                <p>설교 말씀과 특별 영상</p>
+                <p data-fill="online.youtube">설교 말씀과 특별 영상</p>
               </a>
             </li>
             <li>
               <a href="https://www.instagram.com/thebridgecommunity__church/" target="_blank" rel="noopener" class="channel with-icon">
                 <img src="/images/logo/instagram_logo.png" alt="" width="44" height="44">
                 <h3>인스타그램<i class="fas fa-arrow-right" aria-hidden="true"></i></h3>
-                <p>교회의 일상과 최근 소식</p>
+                <p data-fill="online.instagram">교회의 일상과 최근 소식</p>
               </a>
             </li>
             <li>
               <a href="https://blog.naver.com/atomnkt" target="_blank" rel="noopener" class="channel with-icon">
                 <img src="/images/logo/naverblog_logo.png" alt="" width="44" height="44">
                 <h3>네이버 블로그<i class="fas fa-arrow-right" aria-hidden="true"></i></h3>
-                <p>목회자의 칼럼과 교회 소식</p>
+                <p data-fill="online.blog">목회자의 칼럼과 교회 소식</p>
               </a>
             </li>
           </ul>
@@ -71,8 +71,8 @@
     </div>
   </main>
   <div id="footer"></div>
-  <script src="/main.js?v=20261231zp"></script>
-  <script src="/js/sermon-title.js?v=20261231zp"></script>
+  <script src="/main.js?v=20261231zq"></script>
+  <script src="/js/sermon-title.js?v=20261231zq"></script>
   <script>
     function recentItem(sermon) {
       const { name, passage } = parseTitle(sermon.title);
