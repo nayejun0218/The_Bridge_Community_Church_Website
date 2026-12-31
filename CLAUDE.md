@@ -17,7 +17,7 @@ npm run dev      # http://localhost:3000
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 홈 |
-| `header.html`, `footer.html` | 모든 페이지가 `fetch`로 불러오는 공통 조각. 메뉴는 `header.html`에서 수정. 홈(`<body class="is-home">`)은 남색 헤더, 하위 페이지는 흰색 헤더 |
+| `header.html`, `footer.html` | 모든 페이지가 `fetch`로 불러오는 공통 조각. 메뉴는 `header.html`에서 수정. |
 | `main.js` | 공통 JS: 헤더·푸터 로드, 모바일 메뉴, 현재 페이지 표시, 스크롤 그림자 |
 | `js/home.js` | 홈 전용: 첫 화면의 이번 주 말씀, 지난 주일예배 말씀 넘기기, 1분 말씀 목록, 지금 하는 강해 이름 |
 | `js/location-map.js` | 오시는 길 지도. 네이버 지도 Client ID를 넣는 곳 |

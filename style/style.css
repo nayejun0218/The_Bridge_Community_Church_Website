@@ -153,30 +153,6 @@ body {
   outline-offset: 2px;
 }
 
-/* 홈은 첫 화면과 이어지는 남색 헤더. 헤더를 불러오는 동안에도 자리를 남색으로 채운다 */
-.is-home {
-  background: linear-gradient(var(--navy), var(--navy)) 0 0 / 100% var(--header-height) no-repeat;
-}
-
-.is-home .site-header {
-  color: #ffffff;
-  background: var(--navy);
-  border-bottom-color: rgba(255, 255, 255, 0.14);
-}
-
-.is-home .logo img {
-  filter: brightness(0) invert(1);
-}
-
-.is-home .header-button {
-  color: var(--navy);
-  background: var(--orange-light);
-}
-
-.is-home .header-button:hover {
-  background: var(--orange-soft);
-}
-
 /* ----- PC: 펼침 메뉴 ----- */
 @media (min-width: 769px) {
   .menu-group ul {
