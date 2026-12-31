@@ -312,11 +312,6 @@ footer a:hover {
   footer a {
     font-size: 0.8rem !important;
   }
-
-  .bridge-social-cards {
-    grid-template-columns: 1fr !important;
-    gap: 0.5rem !important;
-  }
 }
 
 @media (max-width: 600px) {
@@ -359,10 +354,6 @@ footer a:hover {
 
   footer a {
     font-size: 0.6rem !important;
-  }
-
-  .bridge-social-card {
-    min-height: 60px !important;
   }
 }
 
@@ -448,13 +439,6 @@ li {
   word-break: keep-all;
 }
 
-/* 브릿지 소셜 섹션 */
-.bridge-social-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.2rem;
-}
-
 /* 추가 공통 스타일 */
 .contact-info-content {
   display: flex;
@@ -466,108 +450,6 @@ li {
 .contact-info-text {
   font-weight: 700;
   font-size: 1.1rem;
-}
-
-/* 브릿지 소셜 카드 스타일 */
-.bridge-social-card-link {
-  text-decoration: none;
-  color: inherit;
-  display: block;
-  cursor: pointer;
-}
-
-.bridge-social-card-link:visited {
-  text-decoration: none;
-  color: inherit;
-}
-
-.bridge-social-card {
-  background: #f0f4ff;
-  border-radius: 18px;
-  box-shadow: 0 2px 16px rgba(44,62,80,0.07);
-  overflow: hidden;
-  min-width: 0;
-  width: 100%;
-  max-width: 380px;
-  min-height: 90px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 1.1em;
-  padding: 1.1em 1.5em;
-  margin: 0 auto;
-  transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
-}
-
-.bridge-social-card:hover {
-  box-shadow: 0 6px 32px rgba(44,62,80,0.13);
-  background: var(--navy-light);
-  color: #ffffff;
-  transform: translateY(-3px) scale(1.015);
-}
-
-.bridge-social-card:hover .bridge-social-text {
-  color: #ffffff;
-}
-
-.bridge-social-logo {
-  width: 50px;
-  height: 50px;
-  border-radius: 12px;
-  object-fit: contain;
-  background: #f0f4ff;
-  padding: 6px;
-}
-
-.bridge-social-text {
-  font-size: 1rem;
-  font-weight: 500;
-  color: #222;
-  margin-left: 0rem;
-  vertical-align: middle;
-  word-break: keep-all;
-}
-
-/* 반응형 디자인 - 홈페이지 전용 */
-@media (max-width: 900px) {
-  .bridge-social-text {
-    font-size: 0.95rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .bridge-social-text {
-    font-size: 0.9rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .bridge-social-logo {
-    width: 42px;
-    height: 42px;
-    padding: 5px;
-  }
-
-  .bridge-social-text {
-    font-size: 0.85rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .bridge-social-card {
-    padding: 0.5em 0.5em;
-    gap: 0.5em;
-  }
-
-  .bridge-social-logo {
-    width: 38px;
-    height: 38px;
-    padding: 4px;
-  }
-
-  .bridge-social-text {
-    font-size: 0.8rem;
-  }
 }
 
 /* 데스크탑에서 호버 드롭다운 완전히 제거 */

@@ -17,9 +17,9 @@
   <meta property="og:image" content="https://tbcc.or.kr/images/preview/bridge_entrance.jpg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/style/style.css?v=20261231zf">
-  <link rel="stylesheet" href="/style/info.css?v=20261231zf">
-  <link rel="stylesheet" href="/style/archive.css?v=20261231zf">
+  <link rel="stylesheet" href="/style/style.css?v=20261231zj">
+  <link rel="stylesheet" href="/style/info.css?v=20261231zj">
+  <link rel="stylesheet" href="/style/archive.css?v=20261231zj">
 </head>
 <body>
   <div id="header"></div>
@@ -63,12 +63,11 @@
     </div>
   </main>
   <div id="footer"></div>
-  <script src="/main.js?v=20261231zf"></script>
-  <script src="/js/sermon-title.js?v=20261231zf"></script>
+  <script src="/main.js?v=20261231zj"></script>
+  <script src="/js/sermon-title.js?v=20261231zj"></script>
   <script>
     // 강해가 아닌 시리즈. 강해 뒤에 이 순서로 보여준다 (주일예배 말씀은 강해와 겹쳐서 홈에만 보여준다)
     const OTHER_SERIES = ['특별주일 설교', '1분 말씀'];
-    const SHORTS = '1분 말씀';
     const PAGE_SIZE = 12;
 
     const listTitle = document.getElementById('list-title');
@@ -85,41 +84,6 @@
       const names = [...new Set(sermons.map(card => card.series))]; // 최신순으로 정렬되어 있음
       const expository = names.filter(name => name.endsWith('강해'));
       return [...expository, ...OTHER_SERIES.filter(name => names.includes(name))];
-    }
-
-    function add(parent, tag, text) {
-      const element = document.createElement(tag);
-      element.textContent = text;
-      parent.append(element);
-      return element;
-    }
-
-    function sermonItem(card) {
-      const { name, series, passage } = parseTitle(card.title);
-      const item = document.createElement('li');
-      const link = add(item, 'a', '');
-      link.href = card.url;
-      link.target = '_blank';
-      link.rel = 'noopener';
-
-      const image = add(link, 'span', '');
-      image.className = 'sermon-image';
-      if (card.series === SHORTS) {
-        // 쇼츠 썸네일은 대부분 검은 화면이라 재생 표시로 대신한다
-        image.classList.add('is-short');
-        add(image, 'i', '').className = 'fas fa-play';
-      } else {
-        const thumb = add(image, 'img', '');
-        thumb.loading = 'lazy';
-        thumb.alt = '';
-        thumb.src = card.thumb;
-      }
-
-      const text = add(link, 'div', '');
-      add(text, 'small', series || card.series);
-      add(text, 'h3', name);
-      add(text, 'p', [passage, card.date].filter(Boolean).join(' · '));
-      return item;
     }
 
     function showMore() {
@@ -201,7 +165,10 @@
         showMore();
         list.children[count].querySelector('a').focus({ preventScroll: true }); // 키보드로 이어서 볼 수 있게
       });
-      choose(series[0]);
+
+      // sermon.html#1분 말씀 처럼 시리즈를 정해서 열 수 있다
+      const wanted = decodeURIComponent(location.hash.slice(1));
+      choose(series.includes(wanted) ? wanted : series[0]);
     }
 
     loadSermons().catch(error => {

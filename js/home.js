@@ -1,220 +1,60 @@
-// 홈 화면 스크립트: 배너, 설교·1분 말씀 슬라이더, 스크롤 효과
+// 홈: 이번 주 말씀, 지난 주일예배 말씀, 1분 말씀, 지금 하는 강해 이름
 
-const SERMON_PAGE = '/page/sermon/sermon.html';
-const MAX_SUNDAY_CARDS = 10;
-const MAX_SHORTS_CARDS = 12;
+const SUNDAY = '주일예배 말씀';
+const SUNDAY_COUNT = 10;
+const SHORTS_COUNT = 6;
 
-/* ---------- 배너 ---------- */
+// 화살표를 누르면 한 칸씩 넘긴다. 손가락·트랙패드로는 그냥 밀면 된다
+function initSlideButtons(list, box) {
+  const [prev, next] = box.children;
+  const step = () => list.children[1].offsetLeft - list.children[0].offsetLeft;
 
-function initBanner() {
-  const slider = document.querySelector('.hero-banner-slider');
-  const banners = slider.querySelectorAll('.hero-banner');
-  const dots = slider.querySelectorAll('.nav-dot');
-  let current = 0;
-  let timer = null;
-
-  function show(index) {
-    current = index;
-    banners.forEach((banner, i) => banner.classList.toggle('active', i === index));
-    dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+  function update() {
+    prev.disabled = list.scrollLeft < 5;
+    next.disabled = list.scrollLeft > list.scrollWidth - list.clientWidth - 5;
   }
 
-  function stop() {
-    clearInterval(timer);
-  }
-
-  function start() {
-    stop();
-    timer = setInterval(() => show((current + 1) % banners.length), 7000);
-  }
-
-  dots.forEach((dot, i) => {
-    dot.addEventListener('click', () => {
-      show(i);
-      start();
-    });
-  });
-
-  // 마우스를 올리면 자동 넘김을 잠시 멈춤
-  slider.addEventListener('mouseenter', stop);
-  slider.addEventListener('mouseleave', start);
-  start();
+  prev.addEventListener('click', () => list.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => list.scrollBy({ left: step(), behavior: 'smooth' }));
+  list.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  box.hidden = false;
+  update();
 }
 
-/* ---------- 카드 슬라이더 (버튼, 드래그, 휠) ---------- */
-
-function sermonCardHTML(card, hoverText) {
-  return `
-    <a href="${card.url}" target="_blank" class="sermon-card-link">
-      <div class="sermon-card">
-        <div class="sermon-thumb-wrap">
-          <img class="sermon-thumb" src="${card.thumb}" alt="썸네일" draggable="false">
-          <img class="youtube-logo" src="/images/logo/youtube-logo.png" alt="YouTube Logo" draggable="false">
-        </div>
-        <div class="sermon-info">
-          <div class="sermon-title">${card.title}</div>
-          <div class="sermon-date">${card.date}</div>
-        </div>
-        <span class="hover-text">${hoverText}</span>
-      </div>
-    </a>
-  `;
+// 첫 화면. 제목이 긴 주에는 글자를 줄인다
+function showLatest(card) {
+  const { name, series, passage } = parseTitle(card.title);
+  const title = document.getElementById('latest-title');
+  title.textContent = name;
+  title.classList.toggle('is-long', name.length > 9);
+  title.classList.toggle('is-longer', name.length > 18);
+  document.getElementById('latest-info').textContent = [series, passage, card.date].filter(Boolean).join(' · ');
+  document.getElementById('latest-link').href = card.url;
 }
 
-function moreCardHTML({ icon, title, description }) {
-  return `
-    <a href="${SERMON_PAGE}" class="sermon-card-link more-card-link">
-      <div class="sermon-card more-card">
-        <div class="more-card-content">
-          <div class="more-icon">${icon}</div>
-          <div class="more-title">${title}<br>더 보러가기</div>
-          <div class="more-description">${description}</div>
-        </div>
-      </div>
-    </a>
-  `;
-}
-
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-const pointOf = e => e.touches?.[0] ?? e.changedTouches?.[0] ?? e;
-
-function createSlider(containerId, cardsHTML) {
-  const DRAG_THRESHOLD = 5; // 5px 이상 움직여야 드래그로 판단
-  const container = document.getElementById(containerId);
-  const prevButton = container.previousElementSibling;
-  const nextButton = container.nextElementSibling;
-
-  container.innerHTML = `<div class="bible-series-slider-track">${cardsHTML}</div>`;
-  const track = container.firstElementChild;
-
-  let index = 0;       // 맨 왼쪽에 보이는 카드 번호
-  let offset = 0;      // 현재 이동 거리(px)
-  let dragStart = null;
-  let dragged = false; // 클릭과 드래그 구분
-  let snapTimer = null;
-
-  // 카드 하나를 넘길 때 움직이는 거리(카드 사이 간격 포함)
-  const cardWidth = () => track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
-  const cardsPerPage = () => Math.max(1, Math.floor(container.clientWidth / cardWidth() + 0.05));
-  const maxIndex = () => Math.max(0, track.children.length - cardsPerPage());
-
-  function render(position, transition) {
-    track.style.transition = transition;
-    track.style.transform = `translateX(${-position}px)`;
-  }
-
-  function setIndex(newIndex) {
-    index = clamp(newIndex, 0, maxIndex());
-    prevButton.disabled = index === 0;
-    nextButton.disabled = index >= maxIndex();
-  }
-
-  function goTo(newIndex, transition = 'transform 0.5s ease-in-out') {
-    setIndex(newIndex);
-    offset = index * cardWidth();
-    render(offset, transition);
-  }
-
-  prevButton.addEventListener('click', () => goTo(index - 1));
-  nextButton.addEventListener('click', () => goTo(index + 1));
-  window.addEventListener('resize', () => goTo(index, 'none'));
-
-  // 드래그
-  function startDrag(e) {
-    const { pageX, pageY } = pointOf(e);
-    dragStart = { x: pageX, y: pageY };
-    dragged = false;
-  }
-
-  function moveDrag(e) {
-    if (!dragStart) return;
-    if (e.cancelable) e.preventDefault(); // 드래그 중 페이지 스크롤 방지
-
-    const { pageX, pageY } = pointOf(e);
-    const deltaX = pageX - dragStart.x;
-    if (!dragged && Math.hypot(deltaX, pageY - dragStart.y) <= DRAG_THRESHOLD) return;
-    dragged = true;
-    container.classList.add('dragging');
-
-    // 양 끝을 넘어가면 덜 움직이게 해서 저항감을 준다
-    const target = index - Math.round(deltaX / cardWidth());
-    const atEdge = (deltaX > 0 && target <= 0) || (deltaX < 0 && target >= maxIndex());
-    render(index * cardWidth() - deltaX * (atEdge ? 0.3 : 1), 'none');
-  }
-
-  function endDrag(e) {
-    if (!dragStart) return;
-    const deltaX = pointOf(e).pageX - dragStart.x;
-    dragStart = null;
-    container.classList.remove('dragging');
-    if (dragged) goTo(index - Math.round(deltaX / cardWidth()));
-  }
-
-  container.addEventListener('mousedown', startDrag);
-  container.addEventListener('touchstart', startDrag, { passive: true });
-  document.addEventListener('mousemove', moveDrag);
-  document.addEventListener('touchmove', moveDrag, { passive: false });
-  document.addEventListener('mouseup', endDrag);
-  document.addEventListener('touchend', endDrag);
-
-  // 링크 자체가 끌려가거나, 드래그를 끝낼 때 링크가 열리는 것을 막는다
-  container.addEventListener('dragstart', e => e.preventDefault());
-  container.addEventListener('click', e => {
-    if (dragged) e.preventDefault();
-  });
-
-  // 휠: 바로 움직이고, 멈추면 가장 가까운 카드에 맞춘다
-  container.addEventListener('wheel', e => {
-    e.preventDefault();
-    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    offset = clamp(offset + delta, 0, maxIndex() * cardWidth());
-    render(offset, 'none');
-    setIndex(Math.round(offset / cardWidth()));
-
-    clearTimeout(snapTimer);
-    snapTimer = setTimeout(() => goTo(index, 'transform 0.3s ease-out'), 150);
-  }, { passive: false });
-
-  goTo(0);
-}
-
-async function initSermonSliders() {
+async function loadSermons() {
   const res = await fetch('/sermons.json');
   if (!res.ok) throw new Error(`설교 데이터 로드 실패: ${res.status}`);
   const sermons = await res.json(); // 최신순으로 정렬되어 있음
 
-  // 세 번째 배너: 가장 최신 강해
-  const latest = sermons.find(card => card.series.endsWith('강해'));
-  if (latest) document.getElementById('current-series').textContent = `${latest.series} 진행중`;
+  const expository = sermons.find(card => card.series.endsWith('강해'));
+  if (expository) document.getElementById('current-series').textContent = expository.series;
 
-  const cardsOf = (name, count, hoverText) => sermons
-    .filter(card => card.series === name)
-    .slice(0, count)
-    .map(card => sermonCardHTML(card, hoverText))
-    .join('');
+  const [latest, ...past] = sermons.filter(card => card.series === SUNDAY);
+  if (latest) showLatest(latest);
+  if (past.length > 1) {
+    const list = document.getElementById('sunday-list');
+    list.replaceChildren(...past.slice(0, SUNDAY_COUNT).map(sermonItem));
+    initSlideButtons(list, document.getElementById('sunday-buttons'));
+  }
 
-  createSlider('sermon-cards', cardsOf('주일예배 말씀', MAX_SUNDAY_CARDS, '말씀 바로가기')
-    + moreCardHTML({ icon: '📖', title: '주일예배 말씀', description: '전체 설교 보기' }));
-  createSlider('shorts-cards', cardsOf('1분 말씀', MAX_SHORTS_CARDS, '쇼츠 바로가기')
-    + moreCardHTML({ icon: '🎬', title: '1분 말씀', description: '전체 쇼츠 보기' }));
+  const shorts = sermons.filter(card => card.series === SHORTS).slice(0, SHORTS_COUNT).map(sermonItem);
+  document.getElementById('shorts-list').append(...shorts);
+  document.getElementById('shorts-section').hidden = shorts.length === 0;
 }
 
-/* ---------- 실행 ---------- */
-
-initBanner();
-initSermonSliders().catch(console.error);
-
-['sunday-series-title', 'shorts-series-title'].forEach(id => {
-  document.getElementById(id).addEventListener('click', () => {
-    window.location.href = SERMON_PAGE;
-  });
-});
-
-// 화면 맨 위 스크롤 진행 막대
-window.addEventListener('scroll', () => {
-  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  document.getElementById('scroll-progress').style.width = `${(window.scrollY / scrollable) * 100}%`;
-});
-
-// 스크롤 애니메이션 라이브러리
-if (window.AOS) AOS.init({ duration: 800, once: true });
+// 불러오는 동안 기본 문구가 잠깐 보였다 바뀌지 않게 가려 둔다
+const latestBox = document.getElementById('latest');
+latestBox.classList.add('is-loading');
+loadSermons().catch(console.error).finally(() => latestBox.classList.remove('is-loading'));
