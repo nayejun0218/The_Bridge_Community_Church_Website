@@ -53,7 +53,7 @@ npm run dev      # http://localhost:3000
 ## 주의할 점
 
 - **CSS·JS·이미지 캐시:** `vercel.json`이 1년 `immutable` 캐시를 지정합니다. CSS·JS를 수정해 배포할 때는 모든 HTML의 `?v=날짜`를 새 값으로 함께 바꿉니다. 이미지는 버전 표시가 없으므로 바꿀 때 파일 이름을 새로 짓습니다.
-- **JSON 직접 수정 금지:** `sermons.json`과 `bulletins.json`은 GitHub Actions가 매주 월요일 05:00(KST)에 다시 생성해 `main`에 푸시합니다. 수정이 필요하면 `scripts/`를 고칩니다.
+- **JSON 직접 수정 금지:** `sermons.json`과 `bulletins.json`은 GitHub Actions가 매일 23:17(KST, 몇 시간 늦을 수 있음)에 다시 생성해, 바뀐 내용이 있으면 `main`에 푸시합니다. 수정이 필요하면 `scripts/`를 고칩니다.
 - **데이터 스크립트 로컬 실행:** 스크립트가 `.env`를 읽지 않습니다. 필요하면 `node --env-file=.env scripts/<파일>`로 실행하고 diff를 확인합니다.
 - **로컬과 배포의 차이:** 로컬 서버는 없는 경로에도 `index.html`을 200으로 반환해 깨진 링크가 드러나지 않습니다. `/sermon` 같은 짧은 주소는 `vercel.json`에만 있어 로컬에서는 홈이 나옵니다.
 
