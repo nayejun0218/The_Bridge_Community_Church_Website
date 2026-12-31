@@ -42,7 +42,7 @@ content:
             type: text
             required: true
           - { name: photo1, label: 첫 번째 사진, type: image, required: true }
-          - { name: photo2, label: 두 번째 사진, type: image, required: true }
+          - { name: photo2, label: 두 번째 사진 (선택), description: 비우면 첫 번째 사진만 나옵니다., type: image }
       - name: words
         label: 2. 말씀 액자
         type: object
@@ -54,7 +54,7 @@ content:
             type: text
             required: true
           - { name: photo1, label: 첫 번째 사진, type: image, required: true }
-          - { name: photo2, label: 두 번째 사진, type: image, required: true }
+          - { name: photo2, label: 두 번째 사진 (선택), description: 비우면 첫 번째 사진만 나옵니다., type: image }
       - name: hall
         label: 3. 예배당
         type: object
@@ -66,7 +66,7 @@ content:
             type: text
             required: true
           - { name: photo1, label: 첫 번째 사진, type: image, required: true }
-          - { name: photo2, label: 두 번째 사진, type: image, required: true }
+          - { name: photo2, label: 두 번째 사진 (선택), description: 비우면 첫 번째 사진만 나옵니다., type: image }
       - name: fellowship
         label: 4. 교제 공간
         type: object

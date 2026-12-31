@@ -321,6 +321,12 @@
   aspect-ratio: 3 / 4;
 }
 
+/* 사진을 한 장만 올렸을 때 */
+.photo-pair .photo:only-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 4 / 3;
+}
+
 .preview-block {
   padding: 3.5rem 0;
 }
@@ -335,7 +341,9 @@
 }
 
 /* 사진이 한 장일 때는 글과 나란히 */
-.preview-single {
+/* 사진이 한 장인 구역: 왼쪽 사진, 오른쪽 글 */
+.preview-single,
+.preview-block:has(.photo-pair .photo:only-child) {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
   gap: 3rem;
@@ -346,8 +354,14 @@
   aspect-ratio: 4 / 3;
 }
 
-.preview-single h2 {
+.preview-single h2,
+.photo-pair:has(.photo:only-child) + .side-title h2 {
   margin-bottom: 0.8rem;
+}
+
+.preview-block .photo-pair:has(.photo:only-child) + .side-title {
+  display: block;
+  margin-top: 0;
 }
 
 /* 관리자 화면에서 고친 내용을 불러오지 못했을 때 */
@@ -460,7 +474,8 @@
     padding: 2.25rem 0;
   }
 
-  .preview-single {
+  .preview-single,
+  .preview-block:has(.photo-pair .photo:only-child) {
     grid-template-columns: 1fr;
     gap: 1.1rem;
   }

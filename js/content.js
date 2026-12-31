@@ -25,7 +25,10 @@ async function loadContent(main) {
   for (const img of main.querySelectorAll('[data-photo]')) {
     const [name, key] = img.dataset.photo.split('.');
     const src = content[name]?.[key];
-    if (!src) continue; // 빈 칸은 연한 바탕으로 남는다
+    if (!src) {
+      img.remove(); // 비운 사진 칸은 없애고, 남은 한 장을 크게 보여준다
+      continue;
+    }
     img.alt = `${content[name].title ?? ''} 사진`.trim();
     img.src = src;
   }
