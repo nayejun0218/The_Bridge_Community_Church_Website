@@ -511,6 +511,13 @@ a[href^="mailto:"] {
   color: var(--orange-light);
 }
 
+.footer-info dt i {
+  width: 1.1rem;
+  margin-right: 0.4rem;
+  text-align: center;
+  color: var(--orange);
+}
+
 .footer-info dd {
   line-height: 1.75;
 }
@@ -569,7 +576,7 @@ a[href^="mailto:"] {
   /* 왼쪽에 이름, 오른쪽에 내용: 모바일 메뉴와 같은 모양 */
   .footer-info div {
     display: grid;
-    grid-template-columns: 5.5rem 1fr;
+    grid-template-columns: 6.2rem 1fr;
   }
 
   .footer-info dt {
@@ -610,6 +617,10 @@ a[href^="mailto:"] {
     flex: auto;
   }
 
+  .footer-info dd {
+    font-size: 0.95rem;
+  }
+
   .footer-social a {
     justify-content: center;
     gap: 0.35rem;
@@ -625,12 +636,17 @@ a[href^="mailto:"] {
   }
 
   .footer-info div {
-    grid-template-columns: 4.1rem 1fr;
-    font-size: 0.88rem;
+    grid-template-columns: 5.2rem 1fr;
   }
 
-  .footer-info dt {
-    font-size: inherit;
+  .footer-info dt,
+  .footer-info dd {
+    font-size: 0.85rem;
+  }
+
+  .footer-info dt i {
+    width: 1rem;
+    margin-right: 0.25rem;
   }
 }
 
